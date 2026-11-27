@@ -5,6 +5,14 @@ const NON_ENGLISH_MARKERS =
 
 const NON_ENGLISH_DIACRITICS = /[àáâãéêíóôõúç]/i
 
+/** Chrome listing titles often use YT / IG — expand for public UI. */
+export function expandPlatformAbbreviations(text) {
+  if (!text || typeof text !== 'string') return ''
+  return text
+    .replace(/\bYT\b/g, 'YouTube')
+    .replace(/\bIG\b/g, 'Instagram')
+}
+
 export function isLikelyEnglish(text) {
   if (!text || typeof text !== 'string') return false
   const trimmed = text.trim()
@@ -54,8 +62,16 @@ export function resolveEnglishTagline(app, options = {}) {
 export function resolveEnglishFilterLabel(app) {
   const name = app?.name ?? ''
   const short = name.split(':')[0]?.trim()
-  if (short && isLikelyEnglish(short)) return short
-  if (name && isLikelyEnglish(name)) return name.trim()
-  if (short) return short
-  return name.trim() || app?.slug || 'Extension'
+  let label = ''
+  if (short && isLikelyEnglish(short)) label = short
+  else if (name && isLikelyEnglish(name)) label = name.trim()
+  else if (short) label = short
+  else label = name.trim() || app?.slug || 'Extension'
+  return expandPlatformAbbreviations(label)
+}
+
+/** Full Chrome listing title with platform abbreviations expanded. */
+export function resolveEnglishDisplayName(app) {
+  const name = expandPlatformAbbreviations((app?.name ?? '').trim())
+  return name || app?.slug || 'Extension'
 }

@@ -36,8 +36,8 @@
   --CC__space-section: clamp(3rem, 6vw, 5.5rem);
   --CC__container-gutter: var(--CC__space-md);
   --CC__container-padding: var(--CC__container-gutter);
-  /* Height of the sticky announcement bar + header, so nested sticky bars can clear it. */
-  --CC__sticky-offset: 4.375rem;
+  /* Set from SiteHeader (measured .CC__site-top height) for sticky subnav bars. */
+  --CC__sticky-offset: 3.05rem;
 
   --CC__radius: 4px;
   --CC__radius-sm: 4px;

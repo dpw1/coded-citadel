@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { appFilterLabel, getAppsForPlatform } from '../utils/apps'
 import { isPluginsPath, pluginsIndexPath } from '../utils/plugins'
@@ -19,11 +19,6 @@ const PLATFORM_MENU_GROUPS = [
   { id: 'youtube', label: 'YouTube' },
 ]
 
-function navAppDisplayLabel(app) {
-  const label = appFilterLabel(app)
-  return label.replace(/\bYT\b/g, 'YouTube').replace(/\bIG\b/g, 'Instagram')
-}
-
 function ChevronIcon({ className = 'CC__nav-dropdown__chevron' }) {
   return (
     <svg
@@ -41,7 +36,15 @@ function ChevronIcon({ className = 'CC__nav-dropdown__chevron' }) {
   )
 }
 
+function syncGlobalStickyOffset(siteTopEl) {
+  if (!siteTopEl) return
+  const { height } = siteTopEl.getBoundingClientRect()
+  if (!height) return
+  document.documentElement.style.setProperty('--CC__sticky-offset', `${height}px`)
+}
+
 export default function SiteHeader() {
+  const siteTopRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [appsOpen, setAppsOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
@@ -101,6 +104,38 @@ export default function SiteHeader() {
   }, [pathname, hash])
 
   useEffect(() => {
+    const node = siteTopRef.current
+    if (!node) return undefined
+
+    const sync = () => syncGlobalStickyOffset(node)
+    sync()
+    requestAnimationFrame(() => requestAnimationFrame(sync))
+    window.addEventListener('load', sync)
+    document.fonts?.ready?.then(sync).catch(() => {})
+
+    node.querySelectorAll('img').forEach((img) => {
+      if (!img.complete) img.addEventListener('load', sync, { once: true })
+    })
+
+    const ro = new ResizeObserver(sync)
+    ro.observe(node)
+
+    const onResize = sync
+    window.addEventListener('resize', onResize)
+
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('load', sync)
+    }
+  }, [pathname])
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    syncGlobalStickyOffset(siteTopRef.current)
+  }, [menuOpen])
+
+  useEffect(() => {
     if (!menuOpen) {
       setAppsOpen(false)
       setAboutOpen(false)
@@ -136,7 +171,7 @@ export default function SiteHeader() {
       {menuOpen ? (
         <button type="button" className="CC__nav-backdrop" aria-label="Close menu" onClick={closeMenu} />
       ) : null}
-      <div className="CC__site-top">
+      <div className="CC__site-top" ref={siteTopRef}>
         {/* {!workNavActive ? <AnnouncementBar /> : null} */}
         <header className="CC__header CC__container">
           <div className="CC__header-brand">
@@ -251,7 +286,7 @@ export default function SiteHeader() {
                               }`}
                               onClick={closeMenu}
                             >
-                              {navAppDisplayLabel(app)}
+                              {appFilterLabel(app)}
                             </Link>
                           )
                         })}

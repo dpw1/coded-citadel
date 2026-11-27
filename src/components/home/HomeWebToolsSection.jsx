@@ -19,9 +19,6 @@ export default function HomeWebToolsSection() {
                 aria-hidden="true"
               >
                 <div className="CC__home-featured__card-media">
-                  {tool.badge ? (
-                    <span className="CC__badge CC__home-featured__card-badge">{tool.badge}</span>
-                  ) : null}
                   <span className="CC__home-featured__card-thumb CC__home-featured__card-thumb--placeholder" />
                 </div>
                 <div className="CC__home-featured__card-body">
@@ -45,9 +42,6 @@ export default function HomeWebToolsSection() {
               role="listitem"
             >
               <div className="CC__home-featured__card-media">
-                {tool.badge ? (
-                  <span className="CC__badge CC__home-featured__card-badge">{tool.badge}</span>
-                ) : null}
                 {imageSrc ? (
                   <img
                     className="CC__home-featured__card-thumb"

@@ -64,16 +64,40 @@
               <span class="admin__sidebar-group-chevron" aria-hidden="true"></span>
             </button>
             <div class="admin__sidebar-group-items" id="sidebar-group-yt" role="group" aria-label="YouTube Filter Pro sections">
-              <button
-                type="button"
-                class="admin__subtab admin__sidebar-subitem admin__subtab--active"
-                role="tab"
-                aria-selected="true"
-                data-yt-subtab="analytics"
-                id="yt-subtab-analytics"
-              >
-                Analytics
-              </button>
+              <div class="admin__sidebar-group admin__sidebar-group--nested admin__sidebar-group--open" data-sidebar-group="yt-analytics">
+                <button
+                  type="button"
+                  class="admin__sidebar-group-head admin__sidebar-nested-head"
+                  aria-expanded="true"
+                  aria-controls="sidebar-group-yt-analytics"
+                  title="Analytics"
+                >
+                  <span class="admin__sidebar-group-label">Analytics</span>
+                  <span class="admin__sidebar-group-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="admin__sidebar-group-items" id="sidebar-group-yt-analytics" role="group" aria-label="Analytics">
+                  <button
+                    type="button"
+                    class="admin__subtab admin__sidebar-subitem admin__subtab--active"
+                    role="tab"
+                    aria-selected="true"
+                    data-yt-subtab="analytics"
+                    id="yt-subtab-analytics"
+                  >
+                    Overview
+                  </button>
+                  <button
+                    type="button"
+                    class="admin__subtab admin__sidebar-subitem"
+                    role="tab"
+                    aria-selected="false"
+                    data-yt-subtab="presets-analytics"
+                    id="yt-subtab-presets-analytics"
+                  >
+                    Presets Analytics
+                  </button>
+                </div>
+              </div>
               <button
                 type="button"
                 class="admin__subtab admin__sidebar-subitem"
@@ -849,6 +873,17 @@
       </div>
       </div>
 
+      <div id="yt-subpanel-presets-analytics" role="tabpanel" aria-labelledby="yt-subtab-presets-analytics" hidden>
+        <div class="admin__status" id="yt-preset-analytics-status">Loading preset usage…</div>
+        <div class="admin__chart-card admin__chart-card--wide" id="yt-preset-analytics-card" hidden>
+          <h3 class="admin__chart-title">Catalog preset applies</h3>
+          <p class="admin__chart-subtitle" id="yt-preset-analytics-subtitle">Anonymous totals · one aggregated row per preset</p>
+          <div class="admin__chart-wrap admin__chart-wrap--bar admin__chart-wrap--preset-uses">
+            <canvas id="chart-preset-uses"></canvas>
+          </div>
+        </div>
+      </div>
+
       <div id="yt-subpanel-users" role="tabpanel" aria-labelledby="yt-subtab-users" hidden>
         <p class="admin__note">
           Anonymous user ids (FingerprintJS hashes and newer UUIDs).
@@ -1130,6 +1165,9 @@
         <button type="button" class="admin__btn admin__btn--outline admin__btn--sm" id="idme-users-refresh">
           Refresh users
         </button>
+        <button type="button" class="admin__btn admin__btn--outline admin__btn--sm" id="idme-gifts-refresh" hidden>
+          Refresh gift codes
+        </button>
       </div>
 
       <div id="idme-subpanel-users" role="tabpanel" aria-labelledby="idme-subtab-users">
@@ -1192,14 +1230,14 @@
       <div id="idme-subpanel-gifts" role="tabpanel" aria-labelledby="idme-subtab-gifts" hidden>
         <p class="admin__note">
           Custom gift codes in <code>idme_gift_codes</code> (device redeem, no login).
-          Give each code a unique name on create. Hover a row to edit, then Save.
+          Codes are auto-generated as <code>IDME-</code> plus 8 random characters. Hover a row to edit, then Save.
         </p>
         <section class="admin__gifts" id="idme-gifts">
           <h3 class="admin__gifts-title">Create code</h3>
           <form class="admin__gifts-form" id="idme-gifts-form">
             <label class="admin__filter-group">
-              <span class="admin__filter-label">Name</span>
-              <input type="text" id="idme-gift-name" class="admin__users-search yt-gift-name" placeholder="e.g. BETA-CREATORS" autocomplete="off" spellcheck="false" />
+              <span class="admin__filter-label">Code</span>
+              <input type="text" id="idme-gift-name" class="admin__users-search yt-gift-name" placeholder="IDME-XXXXXXXX" autocomplete="off" spellcheck="false" readonly />
             </label>
             <label class="admin__filter-group">
               <span class="admin__filter-label">Kind</span>

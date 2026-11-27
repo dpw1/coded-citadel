@@ -3,6 +3,7 @@ import { dedupeAnalyticsSeriesByDate } from './analyticsSeries'
 import appsCustomData from '../data/apps-custom-data.json'
 import {
   isLikelyEnglish,
+  resolveEnglishDisplayName,
   resolveEnglishFilterLabel,
   resolveEnglishTagline,
 } from './appDisplayText'
@@ -137,6 +138,11 @@ export function appTagline(app, options) {
 /** Short label for filters and compact UI (Chrome listing title before colon). */
 export function appFilterLabel(app) {
   return resolveEnglishFilterLabel(app)
+}
+
+/** Full public extension title (store name with YT/IG → YouTube/Instagram). */
+export function appDisplayName(app) {
+  return resolveEnglishDisplayName(app)
 }
 
 export function appIconUrl(app) {

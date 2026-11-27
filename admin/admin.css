@@ -377,9 +377,37 @@ code {
 }
 
 .admin__sidebar-group--open > .admin__sidebar-group-items {
-  max-height: 22rem;
+  max-height: 40rem;
   opacity: 1;
   margin-bottom: 0.35rem;
+}
+
+.admin__sidebar-group--nested {
+  margin: 0;
+}
+.admin__sidebar-group-items > .admin__sidebar-group--nested {
+  margin-left: -0.15rem;
+}
+.admin__sidebar-nested-head {
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 0.6rem;
+  min-height: 1.85rem;
+  font-size: 0.775rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  border: none;
+  border-radius: 7px;
+  color: var(--CC__color-text-muted);
+  background: transparent;
+}
+.admin__sidebar-group-items .admin__sidebar-group--nested > .admin__sidebar-group-items {
+  margin-left: 0.7rem;
+  max-height: 0;
+}
+.admin__sidebar-group-items .admin__sidebar-group--nested.admin__sidebar-group--open > .admin__sidebar-group-items {
+  max-height: 12rem;
 }
 
 .admin__sidebar-subitem {
@@ -1968,6 +1996,10 @@ code {
   height: 520px;
 }
 
+.admin__chart-wrap--preset-uses {
+  height: 480px;
+}
+
 .admin__chart-wrap--exports {
   height: 180px;
 }
@@ -2732,7 +2764,10 @@ code {
 
 .admin__sidebar-group--current
   > .admin__sidebar-group-items
-  > .admin__sidebar-subitem.admin__subtab--active {
+  > .admin__sidebar-subitem.admin__subtab--active,
+.admin__sidebar-group--current
+  .admin__sidebar-group--nested
+  .admin__sidebar-subitem.admin__subtab--active {
   color: var(--CC__color-primary);
   background: rgba(255, 153, 0, 0.1);
   font-weight: 600;

@@ -87,10 +87,22 @@ function escapeHtmlIdme(value) {
     .replace(/"/g, '&quot;')
 }
 
+function idmeRandomId8() {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  const bytes = crypto.getRandomValues(new Uint8Array(8))
+  return [...bytes].map((b) => alphabet[b % alphabet.length]).join('')
+}
+
 function idmeGenerateCode() {
-  const bytes = crypto.getRandomValues(new Uint8Array(4))
-  const hex = [...bytes].map((b) => b.toString(16).toUpperCase().padStart(2, '0')).join('')
-  return `IDME-${hex.slice(0, 4)}-${hex.slice(4, 8)}`
+  return `IDME-${idmeRandomId8()}`
+}
+
+function idmeUniqueGiftCode() {
+  let code = idmeGenerateCode()
+  for (let i = 0; i < 24 && idmeGiftNameTaken(code); i += 1) {
+    code = idmeGenerateCode()
+  }
+  return code
 }
 
 function idmeNormalizeGiftName(value) {
@@ -111,7 +123,9 @@ function idmeGiftNameTaken(name, exceptId) {
 
 function idmeFillGiftName() {
   const input = document.getElementById('idme-gift-name')
-  if (input && !idmeNormalizeGiftName(input.value)) input.value = idmeGenerateCode()
+  if (!input) return
+  input.value = idmeUniqueGiftCode()
+  input.readOnly = true
 }
 
 function idmeFormatDate(value) {
@@ -214,8 +228,15 @@ async function idmeLoadUsers() {
 }
 
 async function idmeLoadGifts() {
-  const url = `${idmeRest('idme_gift_codes')}?select=*,idme_gift_device_redemptions(id,device_id,redeemed_at,grant_until)&order=created_at.desc`
-  return idmeFetchJson(url, { headers: idmeHeaders() })
+  const embedUrl = `${idmeRest('idme_gift_codes')}?select=*,idme_gift_device_redemptions(id,device_id,redeemed_at,grant_until)&order=created_at.desc`
+  try {
+    return await idmeFetchJson(embedUrl, { headers: idmeHeaders() })
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    if (!/relationship|embed|schema cache|could not find/i.test(msg)) throw err
+    const plainUrl = `${idmeRest('idme_gift_codes')}?select=*&order=created_at.desc`
+    return idmeFetchJson(plainUrl, { headers: idmeHeaders() })
+  }
 }
 
 function idmeSortedUsers(rows) {
@@ -356,6 +377,11 @@ function idmeRenderGifts(rows) {
   const body = document.getElementById('idme-gifts-body')
   if (!body) return
   idmeGiftCache = Array.isArray(rows) ? rows : []
+  if (!idmeGiftCache.length) {
+    body.innerHTML =
+      '<tr><td colspan="12" class="admin__status admin__status--empty">No gift codes yet. Create one above — they save to idme_gift_codes.</td></tr>'
+    return
+  }
   body.innerHTML = idmeGiftCache
     .map((row) => {
       const deviceRedemptions = Array.isArray(row.idme_gift_device_redemptions)
@@ -583,14 +609,8 @@ async function idmeCreateGift(event) {
   const max = Number(document.getElementById('idme-gift-max')?.value || 1)
   const note = String(document.getElementById('idme-gift-note')?.value || '').trim()
   const nameInput = document.getElementById('idme-gift-name')
-  const code = idmeNormalizeGiftName(nameInput?.value) || idmeGenerateCode()
+  const code = idmeUniqueGiftCode()
   if (nameInput) nameInput.value = code
-  if (idmeGiftNameTaken(code)) {
-    idmeToast('That gift name is already in use.', 'error')
-    nameInput?.focus()
-    nameInput?.select()
-    return
-  }
   try {
     await idmeFetchJson(idmeRest('idme_gift_codes'), {
       method: 'POST',
@@ -622,6 +642,9 @@ function idmeInit() {
   document.getElementById('idme-users-refresh')?.addEventListener('click', () => {
     void idmeRefresh({ toast: true })
   })
+  document.getElementById('idme-gifts-refresh')?.addEventListener('click', () => {
+    void idmeRefreshGifts()
+  })
   document.getElementById('idme-users-table-wrap')?.addEventListener('click', (event) => {
     const btn = event.target.closest('.admin__users-sort')
     if (!btn) return
@@ -639,11 +662,6 @@ function idmeInit() {
   document.getElementById('idme-gifts-form')?.addEventListener('submit', idmeCreateGift)
   document.getElementById('idme-gift-kind')?.addEventListener('change', idmeUpdateGiftExpirationPreview)
   document.getElementById('idme-gift-days')?.addEventListener('input', idmeUpdateGiftExpirationPreview)
-  document.getElementById('idme-gift-name')?.addEventListener('blur', (event) => {
-    const input = event.target
-    const normalized = idmeNormalizeGiftName(input.value)
-    if (normalized) input.value = normalized
-  })
   idmeFillGiftName()
   idmeUpdateGiftExpirationPreview()
 

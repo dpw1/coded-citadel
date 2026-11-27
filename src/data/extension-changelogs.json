@@ -1,6 +1,6 @@
 {
   "available": true,
-  "updatedAt": "2026-11-05T13:02:47.141Z",
+  "updatedAt": "2026-11-27T19:22:32.118Z",
   "message": null,
   "apps": [
     {
@@ -12,6 +12,15 @@
       "githubPublic": false,
       "defaultBranch": "main",
       "commits": [
+        {
+          "sha": "347adb2b7c8ce0f3db175a14d53f9897fa5f8f19",
+          "shortSha": "347adb2",
+          "message": "Update Gmail export extension to version 1.0.905. Enhance build process for Firefox compatibility by adding `dist-firefox/` and updating build scripts. Introduce new localization strings for support toast messages across multiple languages, promoting other extensions after export. Update permissions in the manifest for additional domains. Improve user experience by simplifying the export process and removing legacy paywall code.",
+          "date": "2026-11-09T21:05:14Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/gmail-export/commit/347adb2b7c8ce0f3db175a14d53f9897fa5f8f19",
+          "version": "1.0.905"
+        },
         {
           "sha": "9a50978270ea6721920241c7f845515b36a3f90f",
           "shortSha": "9a50978",
@@ -295,6 +304,60 @@
       "githubPublic": false,
       "defaultBranch": "main",
       "commits": [
+        {
+          "sha": "ce4d75840751be86eec5bc014705e2e867497495",
+          "shortSha": "ce4d758",
+          "message": "Update version to 2.0.192, revise search quotas to monthly limits, and enhance localization support",
+          "date": "2026-11-23T16:10:35Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/youtube-filter-pro/commit/ce4d75840751be86eec5bc014705e2e867497495",
+          "version": "2.0.192"
+        },
+        {
+          "sha": "35614024c2135964b38d5e8410cab410e62b1c04",
+          "shortSha": "3561402",
+          "message": "Enhance documentation for testing suite and improve duration parsing logic",
+          "date": "2026-11-19T12:50:14Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/youtube-filter-pro/commit/35614024c2135964b38d5e8410cab410e62b1c04",
+          "version": "2.0.187"
+        },
+        {
+          "sha": "5f62371e7288eb185608f9c73b4be93c772ce035",
+          "shortSha": "5f62371",
+          "message": "Add Firefox AMO build and source-pack scripts, bump 2.0.191.",
+          "date": "2026-11-14T10:40:06Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/youtube-filter-pro/commit/5f62371e7288eb185608f9c73b4be93c772ce035",
+          "version": "2.0.187"
+        },
+        {
+          "sha": "af2e41b244bff16e0a6a4e4d318280e99a014b2a",
+          "shortSha": "af2e41b",
+          "message": "Add Presets gallery (third rail tab) and ship localized catalog copy.",
+          "date": "2026-11-14T08:32:38Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/youtube-filter-pro/commit/af2e41b244bff16e0a6a4e4d318280e99a014b2a",
+          "version": "2.0.187"
+        },
+        {
+          "sha": "21189d0c35426c4c61c81df68b28cbafb7e9d3d0",
+          "shortSha": "21189d0",
+          "message": "Update version to 2.0.187, enhance duration parsing, and improve video renderer handling",
+          "date": "2026-11-13T23:52:04Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/youtube-filter-pro/commit/21189d0c35426c4c61c81df68b28cbafb7e9d3d0",
+          "version": "2.0.187"
+        },
+        {
+          "sha": "c075fa8e48e1b73d1ebf39d1ee27eac07b93c073",
+          "shortSha": "c075fa8",
+          "message": "Update version to 2.0.186, enhance Most Recent chip functionality, and improve localization",
+          "date": "2026-11-10T05:54:54Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/youtube-filter-pro/commit/c075fa8e48e1b73d1ebf39d1ee27eac07b93c073",
+          "version": "2.0.186"
+        },
         {
           "sha": "536c3303a861d434b94df3276b237928cb9fd82e",
           "shortSha": "536c330",
@@ -690,60 +753,6 @@
           "author": "dpw1",
           "url": "https://github.com/dpw1/youtube-filter-pro/commit/5cc029e41e94f1b2a937bae993b2e909cedc303f",
           "version": "2.0.0"
-        },
-        {
-          "sha": "d63aab36e512246ce653d9ccc2f4a6b02b3b069a",
-          "shortSha": "d63aab3",
-          "message": "Add view-comments tippy, free-tier limits, and profile compare updates.",
-          "date": "2026-09-04T02:49:15Z",
-          "author": "dpw1",
-          "url": "https://github.com/dpw1/youtube-filter-pro/commit/d63aab36e512246ce653d9ccc2f4a6b02b3b069a",
-          "version": "1.0.98"
-        },
-        {
-          "sha": "0c17d3f878af5d029f2f702a667cb6ea36c673b5",
-          "shortSha": "0c17d3f",
-          "message": "Update version to 1.0.98, add feedback prompts, and clear uninstall URL handling.",
-          "date": "2026-09-02T09:44:15Z",
-          "author": "dpw1",
-          "url": "https://github.com/dpw1/youtube-filter-pro/commit/0c17d3f878af5d029f2f702a667cb6ea36c673b5",
-          "version": "1.0.98"
-        },
-        {
-          "sha": "7fdc74d9b38f41efed96e0adcfcea398d70aef4d",
-          "shortSha": "7fdc74d",
-          "message": "Add export field picker, dislikes features, and fix off-page search flow.",
-          "date": "2026-09-02T09:12:15Z",
-          "author": "dpw1",
-          "url": "https://github.com/dpw1/youtube-filter-pro/commit/7fdc74d9b38f41efed96e0adcfcea398d70aef4d",
-          "version": "2.0.185"
-        },
-        {
-          "sha": "a7a6500223902e872211422fc9f2591cbd139653",
-          "shortSha": "a7a6500",
-          "message": "Update documentation, version bump to 1.0.95, and enhance localization support.",
-          "date": "2026-09-01T05:18:20Z",
-          "author": "dpw1",
-          "url": "https://github.com/dpw1/youtube-filter-pro/commit/a7a6500223902e872211422fc9f2591cbd139653",
-          "version": "2.0.185"
-        },
-        {
-          "sha": "6cc689aa98bf952807be65db2cbfad032ecc5704",
-          "shortSha": "6cc689a",
-          "message": "Add gift grants, 24h sync, profile UX, and complete locale coverage.",
-          "date": "2026-08-30T20:18:14Z",
-          "author": "dpw1",
-          "url": "https://github.com/dpw1/youtube-filter-pro/commit/6cc689aa98bf952807be65db2cbfad032ecc5704",
-          "version": "2.0.185"
-        },
-        {
-          "sha": "512a5a6c496471a7182d601ac72290106be29758",
-          "shortSha": "512a5a6",
-          "message": "Add include-channels filter, profile UX polish, and full i18n for new features.",
-          "date": "2026-08-29T20:46:14Z",
-          "author": "dpw1",
-          "url": "https://github.com/dpw1/youtube-filter-pro/commit/512a5a6c496471a7182d601ac72290106be29758",
-          "version": "2.0.185"
         }
       ]
     },
@@ -1124,6 +1133,24 @@
       "githubPublic": false,
       "defaultBranch": "main",
       "commits": [
+        {
+          "sha": "6e15df93f09131773e27af3a33bdf706e1ba2db9",
+          "shortSha": "6e15df9",
+          "message": "Update manifest version to 1.0.445, enhance export progress indicators in the UI, and improve bulk export functionality with new progress tracking elements. Refactor CSS for better visibility of disabled buttons and modal states. Update paywall UI to synchronize license key input across overlays.",
+          "date": "2026-11-15T02:34:23Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/instagram-dm-exporter/commit/6e15df93f09131773e27af3a33bdf706e1ba2db9",
+          "version": "1.0.445"
+        },
+        {
+          "sha": "73164183372e39e3864f7e4533d62130d1a92cac",
+          "shortSha": "7316418",
+          "message": "Ship the remade export modal: bulk wizard, Files, Privacy, toasts, and paywall dark-theme fixes, plus MAIN-world inbox bridge and gift license sync.",
+          "date": "2026-11-15T02:24:21Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/instagram-dm-exporter/commit/73164183372e39e3864f7e4533d62130d1a92cac",
+          "version": "1.0.435"
+        },
         {
           "sha": "fd6f156a2c18f0721f63cd5ebcceabecbcee2a0f",
           "shortSha": "fd6f156",

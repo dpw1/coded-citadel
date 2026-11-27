@@ -1,6 +1,5 @@
 import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
-import PortfolioAnalyticsSection from '../components/PortfolioAnalyticsSection'
 import WorkRecentTabsSection from '../components/WorkRecentTabsSection'
 // import AppsGridSection from '../components/AppsGridSection'
 // import WorkPortfolioSection from '../components/WorkPortfolioSection'
@@ -12,7 +11,6 @@ import { Link } from 'react-router-dom'
 import '../App.css'
 import './ExtensionLandingPage.css'
 import './PrivacyPolicyPage.css'
-import './StatsPage.css'
 import './WorkPage.css'
 
 const STORY_YOUTUBE_URL = 'https://youtu.be/J55nTKwjIt8'
@@ -149,10 +147,6 @@ export default function WorkPage() {
               featured on my page or remain anonymous, feel free to reach out.
             </p>
           </article>
-        </div>
-
-        <div className="CC__container CC__home-portfolio-analytics">
-          <PortfolioAnalyticsSection idPrefix="work" />
         </div>
 
         <div className="CC__container CC__work-page__inner CC__work-page__contact">

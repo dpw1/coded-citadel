@@ -555,6 +555,7 @@ const VALID_FILTERS = new Set(['all', 'unread', 'read'])
 const VALID_TABS = new Set(['feedback', 'yt', 'idme', 'isp', 'ge', 'ivd'])
 const VALID_YT_SUBTABS = new Set([
   'analytics',
+  'presets-analytics',
   'users',
   'gifts',
   'paid-users',
@@ -577,6 +578,7 @@ const YT_CHART_KEYS = [
   'searchGrowth',
   'searchesWindow',
   'installChurn',
+  'presetUses',
 ]
 const EXPORT_FORMATS = ['csv', 'json', 'xlsx']
 const VALID_SEARCHES_WINDOWS = new Set(['30m', '60m', '24h', '7d'])
@@ -1520,6 +1522,10 @@ function applyIdmeSubTab() {
   const gifts = document.getElementById('idme-subpanel-gifts')
   if (users) users.hidden = sub !== 'users'
   if (gifts) gifts.hidden = sub !== 'gifts'
+  const usersRefresh = document.getElementById('idme-users-refresh')
+  const giftsRefresh = document.getElementById('idme-gifts-refresh')
+  if (usersRefresh) usersRefresh.hidden = sub !== 'users'
+  if (giftsRefresh) giftsRefresh.hidden = sub !== 'gifts'
   syncAdminUrl()
 
   if (document.getElementById('panel-idme')?.hidden) return
@@ -1547,6 +1553,8 @@ function applyIdmeSubTab() {
     requestAnimationFrame(() => {
       if (loadGifts()) return
       setTimeout(loadGifts, 0)
+      setTimeout(loadGifts, 80)
+      setTimeout(loadGifts, 250)
     })
   }
 }
@@ -1669,7 +1677,9 @@ function applyYtSubTab() {
   const gifts = document.getElementById('yt-subpanel-gifts')
   const checkLicense = document.getElementById('yt-subpanel-check-license')
   const api = document.getElementById('yt-subpanel-api')
+  const presetAnalytics = document.getElementById('yt-subpanel-presets-analytics')
   if (analytics) analytics.hidden = sub !== 'analytics'
+  if (presetAnalytics) presetAnalytics.hidden = sub !== 'presets-analytics'
   if (users) users.hidden = sub !== 'users'
   if (paidUsers) paidUsers.hidden = sub !== 'paid-users'
   if (gifts) gifts.hidden = sub !== 'gifts'
@@ -1726,6 +1736,7 @@ function applyYtSubTab() {
       setTimeout(loadApiQuota, 0)
     })
   }
+  if (sub === 'presets-analytics') requestAnimationFrame(() => void renderYtPresetAnalytics())
   if (!state.loaded.yt) return
   if (sub === 'analytics') requestAnimationFrame(() => renderYtCharts())
 }
@@ -5050,6 +5061,129 @@ function baseChartOptions(extra = {}) {
     },
     ...extra,
   }
+}
+
+const YT_PRESET_USE_LABELS = {
+  'viral-right-now': 'Viral potential',
+  'recent-videos': 'Recent videos',
+  'most-recent': 'Most recent',
+  'shorts-only': 'Shorts only',
+  'long-videos': 'Long videos',
+  'verified-only': 'Verified only',
+  'channels-in-niche': 'Channels in a niche',
+  'contact-ready': 'Only channels with Gmail',
+  'breakout-newcomers': 'Growing quickly',
+  'high-engagement': 'High engagement',
+  'underrated-gems': 'Hidden gems',
+  'top-of-niche': 'Top channels',
+  'chaptered-long-form': 'Has chapters',
+  'instagram-first': 'Only channels with Instagram',
+  'only-tiktok': 'Only channels with TikTok',
+  'only-facebook': 'Only channels with Facebook',
+  'only-linkedin': 'Only channels with LinkedIn',
+  'only-x': 'Only channels with X / Twitter',
+  'has-business-inquiries': 'Has business inquiries',
+  _user: 'User-saved presets',
+}
+
+function formatPresetUseLabel(id) {
+  return YT_PRESET_USE_LABELS[id] || String(id || '').replace(/-/g, ' ')
+}
+
+async function renderYtPresetAnalytics() {
+  if (getYtSubTab() !== 'presets-analytics' || document.getElementById('panel-yt')?.hidden) return
+  const status = document.getElementById('yt-preset-analytics-status')
+  const card = document.getElementById('yt-preset-analytics-card')
+  const canvas = document.getElementById('chart-preset-uses')
+  if (status) status.hidden = false
+  if (card) card.hidden = true
+  if (state.charts.presetUses) {
+    try {
+      state.charts.presetUses.destroy()
+    } catch {
+      /* ignore */
+    }
+    delete state.charts.presetUses
+  }
+
+  let rows = []
+  try {
+    rows = await fetchRestRows('yt_filter_pro_preset_stats', {
+      extraParams: {
+        select: 'preset_id,uses,updated_at',
+        order: 'uses.desc.nullslast',
+      },
+    })
+  } catch (error) {
+    if (status) {
+      status.hidden = false
+      status.textContent =
+        error?.status === 404
+          ? 'Preset stats table is missing. Run scripts/yt_filter_pro_preset_stats.sql in the Supabase SQL editor (one time).'
+          : formatError(error, 'yt_filter_pro_preset_stats')
+    }
+    return
+  }
+
+  const ranked = (rows || [])
+    .map((row) => ({
+      id: String(row.preset_id || ''),
+      uses: Number(row.uses) || 0,
+    }))
+    .filter((row) => row.id && row.uses > 0)
+    .sort((a, b) => b.uses - a.uses)
+
+  const total = ranked.reduce((sum, row) => sum + row.uses, 0)
+  if (status) {
+    status.hidden = ranked.length > 0
+    status.textContent = ranked.length
+      ? ''
+      : 'No preset applies yet. Counts appear after users apply a catalog preset (batched, ~1 request per session).'
+  }
+  if (!ranked.length || !canvas || typeof Chart === 'undefined') return
+  if (card) card.hidden = false
+  const subtitle = document.getElementById('yt-preset-analytics-subtitle')
+  if (subtitle) {
+    subtitle.textContent = `${total.toLocaleString()} applies · ${ranked.length} presets · aggregated counters only`
+  }
+
+  state.charts.presetUses = new Chart(canvas, {
+    type: 'bar',
+    data: barData(
+      ranked.map((row) => formatPresetUseLabel(row.id)),
+      ranked.map((row) => row.uses),
+      CHART_COLORS.purple,
+    ),
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          ...baseChartOptions().plugins.tooltip,
+          callbacks: {
+            label: (ctx) => ` ${Number(ctx.parsed.x || 0).toLocaleString()} applies`,
+          },
+        },
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          ticks: {
+            color: CHART_COLORS.tick,
+            font: { family: 'Inter', size: 10 },
+            precision: 0,
+          },
+          grid: { color: 'rgba(31,38,54,0.5)' },
+        },
+        y: {
+          ticks: { color: CHART_COLORS.tick, font: { family: 'Inter', size: 11 } },
+          grid: { display: false },
+        },
+      },
+    },
+  })
 }
 
 function barData(labels, values, color = CHART_COLORS.primary) {

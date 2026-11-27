@@ -10,6 +10,7 @@ import {
   getPublicExtensionAsAppBySlug,
   sortExtensionViewsByUsers,
 } from '../../utils/publicExtensions'
+import HomeExtensionCategoryIcon from './HomeExtensionCategoryIcon'
 import HomeExtensionShowcaseCard from './HomeExtensionShowcaseCard'
 import {
   HOME_CATALOG_FILTERS,
@@ -196,7 +197,12 @@ export default function HomeExtensionsSection() {
                   className="CC__chip CC__home-extensions__chip"
                   onClick={() => handleFilterChange(filter)}
                 >
-                  {filter}
+                  <HomeExtensionCategoryIcon
+                    category={filter}
+                    size={16}
+                    className="CC__home-extensions__chip-icon"
+                  />
+                  <span className="CC__home-extensions__chip-label">{filter}</span>
                   <span className="CC__home-extensions__chip-count">{count}</span>
                 </button>
               )

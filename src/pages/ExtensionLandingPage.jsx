@@ -24,6 +24,7 @@ import {
   appEstimatedTime,
   appPrompts,
   appStoreUrl,
+  appDisplayName,
   appFilterLabel,
   appTagline,
   appGalleryScreenshots,
@@ -100,6 +101,7 @@ export default function ExtensionLandingPage() {
   if (!ext) return <Navigate to="/apps" replace />
 
   const extTagline = appTagline(ext)
+  const extDisplayName = appDisplayName(ext)
   const discontinued = isAppDiscontinued(ext)
 
   if (!isAppLive(ext)) {
@@ -115,7 +117,7 @@ export default function ExtensionLandingPage() {
             All Apps
           </Link>
           <h1 className="ext-analytics__title" style={{ marginTop: '2rem' }}>
-            {ext.name}
+            {extDisplayName}
           </h1>
           <p className="ext-hero__tagline" style={{ maxWidth: 'none' }}>
             {extTagline}
@@ -129,7 +131,7 @@ export default function ExtensionLandingPage() {
     )
   }
 
-  const { main: titleMain, accent: titleAccent } = splitAppTitle(ext.name)
+  const { main: titleMain, accent: titleAccent } = splitAppTitle(extDisplayName)
   const an = ext.analytics ?? null
   const activeUsers = appActiveUsers(ext) ?? 0
   const heroYoutube = appHeroYoutubeUrl(ext)
@@ -276,7 +278,7 @@ export default function ExtensionLandingPage() {
                 {iconUrl ? (
                   <img
                     src={iconUrl}
-                    alt={`${ext.name} icon`}
+                    alt={`${extDisplayName} icon`}
                     className="ext-hero__store-icon"
                     width={48}
                     height={48}
@@ -319,14 +321,14 @@ export default function ExtensionLandingPage() {
                     {heroEmbedId ? (
                       <iframe
                         src={`https://www.youtube.com/embed/${heroEmbedId}?rel=0&modestbranding=1`}
-                        title={`${ext.name} — demo`}
+                        title={`${extDisplayName} — demo`}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                       />
                     ) : heroPreview ? (
                       <img
                         src={heroPreview}
-                        alt={`${ext.name} — store screenshot`}
+                        alt={`${extDisplayName} — store screenshot`}
                         className="ext-hero__preview-img"
                       />
                     ) : null}
@@ -352,7 +354,7 @@ export default function ExtensionLandingPage() {
             </p>
             <div className="ext-build-video__embed ext-hero__yt-wrap">
               <iframe
-                title={`How ${ext.name} was built`}
+                title={`How ${extDisplayName} was built`}
                 src={`https://www.youtube.com/embed/${buildVideoEmbedId}?rel=0&modestbranding=1`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
@@ -369,7 +371,7 @@ export default function ExtensionLandingPage() {
                 <img
                   key={src}
                   src={src}
-                  alt={`${ext.name} screenshot ${index + 1}`}
+                  alt={`${extDisplayName} screenshot ${index + 1}`}
                   className="ext-screenshots__img"
                   loading="lazy"
                 />

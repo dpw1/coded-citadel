@@ -1,13 +1,12 @@
 import {
-  appActiveUsers,
   appHomeExtensionSummary,
   appFilterLabel,
   appHeroPreviewUrl,
   appIconUrl,
   appStoreUrl,
   appTags,
-  formatNumber,
 } from '../../utils/apps'
+import HomeExtensionCategoryIcon from './HomeExtensionCategoryIcon'
 import { homeExtensionCardTag } from './homeExtensionFilters'
 import { cardThumbUrl, resolveYoutubeVideoId } from './homeExtensionShowcaseUtils'
 
@@ -18,12 +17,6 @@ const PLAY_ICON = (
   </svg>
 )
 */
-
-function formatDailyUsers(app) {
-  const count = appActiveUsers(app)
-  if (count == null || count <= 0) return null
-  return `${formatNumber(count)} active users`
-}
 
 export default function HomeExtensionShowcaseCard({
   app,
@@ -38,7 +31,6 @@ export default function HomeExtensionShowcaseCard({
   const summary = appHomeExtensionSummary(app)
   const storeUrl = appStoreUrl(app)
   const tagLabel = homeExtensionCardTag(app, appTags(app))
-  const dailyUsers = formatDailyUsers(app)
   const iconOnlyThumb = !videoIdForThumb && !appHeroPreviewUrl(app) && appIconUrl(app)
 
   const cardClassName = 'CC__home-featured__card CC__home-featured__card--featured'
@@ -66,8 +58,10 @@ export default function HomeExtensionShowcaseCard({
   return (
     <article className={cardClassName} role="listitem" data-category={tagLabel ?? ''}>
       <div className="CC__home-featured__card-media">
-        {dailyUsers ? (
-          <span className="CC__badge CC__home-featured__card-badge">{dailyUsers}</span>
+        {tagLabel ? (
+          <span className="CC__home-featured__card-category-icon" aria-hidden="true">
+            <HomeExtensionCategoryIcon category={tagLabel} size={18} />
+          </span>
         ) : null}
         {storeUrl ? (
           <a

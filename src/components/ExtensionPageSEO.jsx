@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 import { CODED_CITADEL_INSTAGRAM_URL } from '../constants/socialUrls'
-import { appTagline } from '../utils/apps'
+import { appDisplayName, appTagline } from '../utils/apps'
 import { isLikelyEnglish } from '../utils/appDisplayText'
 
 const SITE_URL = 'https://codedcitadel.com'
@@ -81,7 +81,8 @@ export default function ExtensionPageSEO({ extension, canonicalUrl }) {
 
     const pageUrl = canonicalUrl ?? `${SITE_URL}/apps/${extension.slug}`
     const tagline = appTagline(extension)
-    const title = `${extension.name} — ${tagline} | Coded Citadel`
+    const listingTitle = appDisplayName(extension)
+    const title = `${listingTitle} — ${tagline} | Coded Citadel`
     const description =
       (extension.description?.short && isLikelyEnglish(extension.description.short)
         ? extension.description.short
@@ -115,7 +116,7 @@ export default function ExtensionPageSEO({ extension, canonicalUrl }) {
     const softwareApplication = {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: extension.name,
+      name: listingTitle,
       applicationCategory: 'BrowserApplication',
       operatingSystem: 'Google Chrome',
       offers: {
@@ -165,7 +166,7 @@ export default function ExtensionPageSEO({ extension, canonicalUrl }) {
           {
             '@type': 'ListItem',
             position: 3,
-            name: extension.name,
+            name: listingTitle,
             item: pageUrl,
           },
         ],
