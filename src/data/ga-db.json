@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27T19:22:23.156Z",
+  "updatedAt": "2026-12-01T09:15:15.102Z",
   "daily": [
     {
       "date": "2026-06-03",
@@ -1588,12 +1588,48 @@
     },
     {
       "date": "2026-11-27",
-      "pageViews": 80,
-      "activeUsers": 43,
-      "sessions": 52,
+      "pageViews": 203,
+      "activeUsers": 106,
+      "sessions": 130,
+      "blogViews": 10,
+      "avgSessionDurationSeconds": 112.85899955384616,
+      "bounceRate": 0.5769230769230769
+    },
+    {
+      "date": "2026-11-28",
+      "pageViews": 212,
+      "activeUsers": 129,
+      "sessions": 144,
       "blogViews": 6,
-      "avgSessionDurationSeconds": 74.3593693076923,
-      "bounceRate": 0.6153846153846154
+      "avgSessionDurationSeconds": 78.20256225694443,
+      "bounceRate": 0.6180555555555556
+    },
+    {
+      "date": "2026-11-29",
+      "pageViews": 179,
+      "activeUsers": 97,
+      "sessions": 118,
+      "blogViews": 3,
+      "avgSessionDurationSeconds": 65.93880374576271,
+      "bounceRate": 0.5508474576271186
+    },
+    {
+      "date": "2026-11-30",
+      "pageViews": 169,
+      "activeUsers": 101,
+      "sessions": 114,
+      "blogViews": 10,
+      "avgSessionDurationSeconds": 117.96117362280701,
+      "bounceRate": 0.543859649122807
+    },
+    {
+      "date": "2026-12-01",
+      "pageViews": 28,
+      "activeUsers": 17,
+      "sessions": 19,
+      "blogViews": 1,
+      "avgSessionDurationSeconds": 73.68761115789475,
+      "bounceRate": 0.7894736842105263
     }
   ],
   "snapshots": [
@@ -21720,6 +21756,317 @@
           }
         ]
       }
+    },
+    {
+      "extractedAt": "2026-12-01T09:15:15.102Z",
+      "analytics": {
+        "available": true,
+        "updatedAt": "2026-12-01T09:15:15.102Z",
+        "message": null,
+        "totalViews": 27592,
+        "blogViews": 611,
+        "averageTimeOnSiteSeconds": 133.67849608667075,
+        "uniqueVisitors": 14990,
+        "newVsReturning": {
+          "new": 14987,
+          "returning": 1533
+        },
+        "mostViewedPages": [
+          {
+            "path": "/",
+            "views": 6453
+          },
+          {
+            "path": "/thank-you/",
+            "views": 5940
+          },
+          {
+            "path": "/yt-deleted-videos-finder",
+            "views": 5352
+          },
+          {
+            "path": "/uninstall/",
+            "views": 1852
+          },
+          {
+            "path": "/image-search/",
+            "views": 1404
+          },
+          {
+            "path": "/apps",
+            "views": 1085
+          },
+          {
+            "path": "/links/",
+            "views": 579
+          },
+          {
+            "path": "/image-search",
+            "views": 412
+          },
+          {
+            "path": "/apps/youtube-filter-pro/",
+            "views": 227
+          },
+          {
+            "path": "/apps/youtube-filter-pro",
+            "views": 226
+          }
+        ],
+        "countries": [
+          {
+            "code": "US",
+            "name": "United States",
+            "gaCountry": "United States",
+            "gaCountryId": "US",
+            "users": 3194
+          },
+          {
+            "code": "IN",
+            "name": "India",
+            "gaCountry": "India",
+            "gaCountryId": "IN",
+            "users": 1877
+          },
+          {
+            "code": "ID",
+            "name": "Indonesia",
+            "gaCountry": "Indonesia",
+            "gaCountryId": "ID",
+            "users": 825
+          },
+          {
+            "code": "BR",
+            "name": "Brazil",
+            "gaCountry": "Brazil",
+            "gaCountryId": "BR",
+            "users": 556
+          },
+          {
+            "code": "PK",
+            "name": "Pakistan",
+            "gaCountry": "Pakistan",
+            "gaCountryId": "PK",
+            "users": 451
+          },
+          {
+            "code": "CA",
+            "name": "Canada",
+            "gaCountry": "Canada",
+            "gaCountryId": "CA",
+            "users": 375
+          },
+          {
+            "code": "PH",
+            "name": "Philippines",
+            "gaCountry": "Philippines",
+            "gaCountryId": "PH",
+            "users": 344
+          },
+          {
+            "code": "SG",
+            "name": "Singapore",
+            "gaCountry": "Singapore",
+            "gaCountryId": "SG",
+            "users": 336
+          },
+          {
+            "code": "DE",
+            "name": "Germany",
+            "gaCountry": "Germany",
+            "gaCountryId": "DE",
+            "users": 335
+          },
+          {
+            "code": "GB",
+            "name": "United Kingdom",
+            "gaCountry": "United Kingdom",
+            "gaCountryId": "GB",
+            "users": 322
+          },
+          {
+            "code": "AU",
+            "name": "Australia",
+            "gaCountry": "Australia",
+            "gaCountryId": "AU",
+            "users": 276
+          },
+          {
+            "code": "TR",
+            "name": "Türkiye",
+            "gaCountry": "Türkiye",
+            "gaCountryId": "TR",
+            "users": 235
+          },
+          {
+            "code": "MY",
+            "name": "Malaysia",
+            "gaCountry": "Malaysia",
+            "gaCountryId": "MY",
+            "users": 233
+          },
+          {
+            "code": "RU",
+            "name": "Russia",
+            "gaCountry": "Russia",
+            "gaCountryId": "RU",
+            "users": 225
+          },
+          {
+            "code": "AR",
+            "name": "Argentina",
+            "gaCountry": "Argentina",
+            "gaCountryId": "AR",
+            "users": 223
+          },
+          {
+            "code": "JP",
+            "name": "Japan",
+            "gaCountry": "Japan",
+            "gaCountryId": "JP",
+            "users": 221
+          },
+          {
+            "code": "MX",
+            "name": "Mexico",
+            "gaCountry": "Mexico",
+            "gaCountryId": "MX",
+            "users": 220
+          },
+          {
+            "code": "BD",
+            "name": "Bangladesh",
+            "gaCountry": "Bangladesh",
+            "gaCountryId": "BD",
+            "users": 212
+          },
+          {
+            "code": "KR",
+            "name": "South Korea",
+            "gaCountry": "South Korea",
+            "gaCountryId": "KR",
+            "users": 190
+          },
+          {
+            "code": "FR",
+            "name": "France",
+            "gaCountry": "France",
+            "gaCountryId": "FR",
+            "users": 184
+          },
+          {
+            "code": "PL",
+            "name": "Poland",
+            "gaCountry": "Poland",
+            "gaCountryId": "PL",
+            "users": 183
+          },
+          {
+            "code": "IT",
+            "name": "Italy",
+            "gaCountry": "Italy",
+            "gaCountryId": "IT",
+            "users": 172
+          },
+          {
+            "code": "ES",
+            "name": "Spain",
+            "gaCountry": "Spain",
+            "gaCountryId": "ES",
+            "users": 171
+          },
+          {
+            "code": "TH",
+            "name": "Thailand",
+            "gaCountry": "Thailand",
+            "gaCountryId": "TH",
+            "users": 169
+          },
+          {
+            "code": "VN",
+            "name": "Vietnam",
+            "gaCountry": "Vietnam",
+            "gaCountryId": "VN",
+            "users": 160
+          }
+        ],
+        "trafficSources": [
+          {
+            "source": "Direct",
+            "sessions": 14045
+          },
+          {
+            "source": "Organic Search",
+            "sessions": 2649
+          },
+          {
+            "source": "Organic Social",
+            "sessions": 570
+          },
+          {
+            "source": "Referral",
+            "sessions": 431
+          },
+          {
+            "source": "AI Assistant",
+            "sessions": 120
+          },
+          {
+            "source": "Organic Shopping",
+            "sessions": 60
+          },
+          {
+            "source": "Unassigned",
+            "sessions": 45
+          },
+          {
+            "source": "Organic Video",
+            "sessions": 23
+          }
+        ],
+        "topReferrers": [
+          {
+            "referrer": "(direct)",
+            "sessions": 14045
+          },
+          {
+            "referrer": "google",
+            "sessions": 2474
+          },
+          {
+            "referrer": "ig",
+            "sessions": 486
+          },
+          {
+            "referrer": "chromewebstore.google.com",
+            "sessions": 348
+          },
+          {
+            "referrer": "chatgpt.com",
+            "sessions": 109
+          },
+          {
+            "referrer": "bing",
+            "sessions": 107
+          },
+          {
+            "referrer": "checkout.stripe.com",
+            "sessions": 60
+          },
+          {
+            "referrer": "(not set)",
+            "sessions": 45
+          },
+          {
+            "referrer": "aocr.org",
+            "sessions": 44
+          },
+          {
+            "referrer": "duckduckgo",
+            "sessions": 40
+          }
+        ]
+      }
     }
   ],
   "blogPostViews": [
@@ -21741,7 +22088,7 @@
     },
     {
       "path": "/blog/discord-message-exporter-chrome-extension/",
-      "views": 23
+      "views": 24
     },
     {
       "path": "/blog/chrome-extension-save-to-google-drive-under-8-hours/",
@@ -21764,11 +22111,11 @@
       "views": 13
     },
     {
-      "path": "/blog/building-in-public-journey/",
-      "views": 9
+      "path": "/blog/my-first-sale/",
+      "views": 11
     },
     {
-      "path": "/blog/my-first-sale/",
+      "path": "/blog/building-in-public-journey/",
       "views": 9
     },
     {
@@ -21776,11 +22123,11 @@
       "views": 9
     },
     {
-      "path": "/blog/sort-youtube-results-by-views/",
-      "views": 8
+      "path": "/blog/youtube-filter-chrome-extension-coding/",
+      "views": 9
     },
     {
-      "path": "/blog/youtube-filter-chrome-extension-coding/",
+      "path": "/blog/sort-youtube-results-by-views/",
       "views": 8
     },
     {
@@ -21800,6 +22147,10 @@
       "views": 6
     },
     {
+      "path": "/blog/find-youtube-channels-with-social-links/",
+      "views": 6
+    },
+    {
       "path": "/blog/chrome-extension-uninstall-page-optimization",
       "views": 5
     },
@@ -21808,7 +22159,15 @@
       "views": 5
     },
     {
-      "path": "/blog/find-youtube-channels-with-social-links/",
+      "path": "/blog/search-youtube-videos-by-year/",
+      "views": 5
+    },
+    {
+      "path": "/blog/youtube-channel-search-after-before-dates/",
+      "views": 5
+    },
+    {
+      "path": "/blog/youtube-search-results-by-channel/",
       "views": 5
     },
     {
@@ -21820,11 +22179,15 @@
       "views": 4
     },
     {
-      "path": "/blog/search-youtube-videos-by-year/",
+      "path": "/blog/sort-youtube-results-by-subscribers/",
       "views": 4
     },
     {
-      "path": "/blog/youtube-search-results-by-channel/",
+      "path": "/blog/youtube-filter-pro-vs-native-filters/",
+      "views": 4
+    },
+    {
+      "path": "/blog/youtube-search-filters-complete-guide/",
       "views": 4
     },
     {
@@ -21836,6 +22199,10 @@
       "views": 3
     },
     {
+      "path": "/blog/filter-youtube-search-by-view-count/",
+      "views": 3
+    },
+    {
       "path": "/blog/find-youtube-videos-last-24-hours/",
       "views": 3
     },
@@ -21844,23 +22211,15 @@
       "views": 3
     },
     {
+      "path": "/blog/sort-youtube-videos-by-upload-date/",
+      "views": 3
+    },
+    {
       "path": "/blog/verified-youtube-channels-only-filter/",
       "views": 3
     },
     {
-      "path": "/blog/youtube-channel-search-after-before-dates/",
-      "views": 3
-    },
-    {
-      "path": "/blog/youtube-filter-pro-vs-native-filters/",
-      "views": 3
-    },
-    {
       "path": "/blog/youtube-like-rate-filter/",
-      "views": 3
-    },
-    {
-      "path": "/blog/youtube-search-filters-complete-guide/",
       "views": 3
     },
     {
@@ -21876,11 +22235,35 @@
       "views": 2
     },
     {
-      "path": "/blog/filter-youtube-search-by-view-count/",
+      "path": "/blog/filter-youtube-by-comment-count/",
+      "views": 2
+    },
+    {
+      "path": "/blog/filter-youtube-by-views-per-day/",
+      "views": 2
+    },
+    {
+      "path": "/blog/filter-youtube-channels-by-join-date/",
+      "views": 2
+    },
+    {
+      "path": "/blog/filter-youtube-videos-by-duration/",
+      "views": 2
+    },
+    {
+      "path": "/blog/find-new-youtube-channels-low-video-count/",
+      "views": 2
+    },
+    {
+      "path": "/blog/find-small-youtube-channels-subscriber-filter/",
       "views": 2
     },
     {
       "path": "/blog/find-youtube-videos-about-to-go-viral/",
+      "views": 2
+    },
+    {
+      "path": "/blog/hide-youtube-shorts-in-search/",
       "views": 2
     },
     {
@@ -21892,15 +22275,7 @@
       "views": 2
     },
     {
-      "path": "/blog/sort-youtube-results-by-subscribers/",
-      "views": 2
-    },
-    {
       "path": "/blog/sort-youtube-results-by-views-per-day/",
-      "views": 2
-    },
-    {
-      "path": "/blog/sort-youtube-videos-by-upload-date/",
       "views": 2
     },
     {
@@ -21909,6 +22284,10 @@
     },
     {
       "path": "/blog/youtube-description-keyword-filter/",
+      "views": 2
+    },
+    {
+      "path": "/blog/youtube-filter-chrome-extension-vibecoding",
       "views": 2
     },
     {
@@ -21932,10 +22311,6 @@
       "views": 1
     },
     {
-      "path": "/blog/filter-youtube-by-comment-count/",
-      "views": 1
-    },
-    {
       "path": "/blog/filter-youtube-by-publish-date/",
       "views": 1
     },
@@ -21944,19 +22319,7 @@
       "views": 1
     },
     {
-      "path": "/blog/filter-youtube-by-views-per-day/",
-      "views": 1
-    },
-    {
       "path": "/blog/filter-youtube-channel-total-views/",
-      "views": 1
-    },
-    {
-      "path": "/blog/filter-youtube-channels-by-join-date/",
-      "views": 1
-    },
-    {
-      "path": "/blog/filter-youtube-videos-by-duration/",
       "views": 1
     },
     {
@@ -21964,11 +22327,7 @@
       "views": 1
     },
     {
-      "path": "/blog/find-new-youtube-channels-low-video-count/",
-      "views": 1
-    },
-    {
-      "path": "/blog/find-small-youtube-channels-subscriber-filter/",
+      "path": "/blog/find-youtube-videos-under-10000-views/",
       "views": 1
     },
     {
@@ -21981,10 +22340,6 @@
     },
     {
       "path": "/blog/hide-non-matching-youtube-search-results/",
-      "views": 1
-    },
-    {
-      "path": "/blog/hide-youtube-shorts-in-search/",
       "views": 1
     },
     {
@@ -22013,10 +22368,6 @@
     },
     {
       "path": "/blog/youtube-comment-rate-filter/",
-      "views": 1
-    },
-    {
-      "path": "/blog/youtube-filter-chrome-extension-vibecoding",
       "views": 1
     },
     {

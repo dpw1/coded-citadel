@@ -16,7 +16,7 @@ Live site: **https://codedcitadel.com** (GitHub Pages; `CNAME` in repo root).
 | Backend-ish | Node scripts in `back-end/` (build time, not a runtime server) |
 | Admin | Static `admin/` (extension ops dashboards; separate from public SPA) |
 
-Dev: `npm run dev` · Production build: `npm run build` (generators for apps/analytics/sitemap — **no** blog manifest regen). Blog pipeline scripts remain for manual use (`generate-blog-manifest`, `import-blog-screenshots`, `apply-blog-views`).
+Dev: `npm run dev` · Production build: `npm run build` (see **Build pipeline** below — **no** blog manifest regen). Blog pipeline scripts remain for manual use (`generate-blog-manifest`, `import-blog-screenshots`, `apply-blog-views`).
 
 ---
 
@@ -39,6 +39,7 @@ Defined in `src/App.jsx`:
 | `/privacy-policies` | Legal index | List of extension privacy policies (`PrivacyPoliciesIndexPage`) |
 | `/privacy-policy/:slug`, `/terms-of-service/:slug` | Legal | Per-app content in `src/content/` |
 | `/davinci-resolve-plugins`, `/davinci-resolve-plugins/:slug` | DaVinci plugins | Separate product line |
+| `/scripts`, `/scripts/:slug` | Userscripts | Catalog + detail; raw files at `/scripts/{slug}.user.js` |
 | `/YFP`, `/yfp`, etc. | Short links | External URLs in `redirects.json` |
 
 ---
@@ -53,17 +54,31 @@ Defined in `src/App.jsx`:
 | **Public extension API + homepage catalog** | `apps.json` + `apps-custom-data.json` + `blog.json` | `src/data/all-extensions.json` and `public/all-extensions.json` via **`npm run generate-all-extensions`** (runs on full `build`) |
 | **Sitemap** | Routes + blog slugs + guide slugs | `public/sitemap.xml` (`generate-sitemap`); prerender list in `vite.config.js` |
 | **YouTube embeds** | Channel fetch | `src/data/youtube-videos.json` |
-| **Analytics snapshots** | GA / CWS scripts | `src/data/ga-db.json`, `website-analytics.json`, etc. |
+| **Analytics snapshots** | CWS scrape + manual GA fetch | `src/data/ga-db.json`, `website-analytics.json`, `portfolio-analytics.json`, etc. **Website GA is not refreshed on `npm run build`** — use `npm run fetch-website-analytics` when needed. |
 | **Blog redirects** | `blog-redirects.json` | Merged in blog manifest |
 | **Site short links** | `redirects.json` | External redirects in `src/App.jsx` via `StoreRedirectPage` |
 | **Reel guides hub** | `src/data/guides.json` | `/guides` + `/guides/:slug` — see **Link-in-bio pages** below |
 | **Homepage web tools** | `src/data/home-tools.json` | Tools block on `/` (`#tools`) — `path` is an in-app route (e.g. `/image-search`) |
+| **Userscripts** | GitHub [dpw1/violent-monkey-scripts](https://github.com/dpw1/violent-monkey-scripts) `main` (private; clone into `.cache/`; local sibling for `npm run dev`) — see **`../violent-monkey-scripts/documentation.md`** | `src/data/userscripts.json` + `public/scripts/*.user.js` via **`npm run generate-userscripts`** (runs on full `build`) |
 | **Home “Most popular”** | `src/constants/featuredExtensionSlugs.js` | First **`HOME_MOST_POPULAR_LIMIT`** (3) curated slugs for `#ext`; full slug list kept for `/links` alignment |
 | **Home extension filters** | `shared/home-extension-catalog.mjs` | Category pills, counts, `homeCategory`; mirrored in `homeExtensionFilters.js` |
 
 After changing **`blogs/*.md`**, run **`npm run generate-blog-manifest`** (and **`npm run apply-blog-views`** if you refresh GA view counts). These steps are **not** hooked to `npm run dev` or `npm run build`.
 
 After changing **`src/data/guides.json`**, run **`npm run generate-sitemap`** (or full `build`).
+
+### Build pipeline (`npm run build`)
+
+Order matters. From `package.json`:
+
+1. **`prebuild`** → `generate-portfolio-analytics` (`/live-stats`, admin charts)
+2. Chrome apps extract/sync, quick-start, portfolio stats, home meta
+3. **`fetch-youtube`**
+4. **`fetch-live-stats`** → **`fetch-extension-changelogs` only** (GitHub commit history per extension). Does **not** call `fetch-website-analytics`.
+5. **`check-userscripts-git`** → fail if local `../violent-monkey-scripts` has uncommitted or unpushed work · **`generate-userscripts`** → GitHub `dpw1/violent-monkey-scripts` (`main`) into `.cache/`, then copy to `public/scripts/`
+6. **`generate-sitemap`**, **`generate-all-extensions`**, **`vite build`**
+
+Manual / optional: `fetch-website-analytics`, `fetch-website-analytics:force`, `fetch-extension-changelogs:force`, blog manifest, `sync-home-instagram-reels`.
 
 **Extension catalog note:** `extract-chrome-apps` may pull **pt-BR** taglines into `apps.json`. Public UI must stay **English** — use `appTagline()` / `appCardSummary()` and `appFilterLabel()` from `src/utils/apps.js` (see **Homepage** below), not raw `app.tagline` in React.
 
@@ -161,6 +176,170 @@ Minimal layouts (no site header/footer). Shared UI lives in **`src/components/li
 
 ---
 
+## Userscripts (`/scripts`)
+
+ViolentMonkey / Tampermonkey-style scripts for in-browser consoles (not Chrome Web Store). **Source of truth for builds:** GitHub **`dpw1/violent-monkey-scripts`** on **`main`**. Local sibling `../violent-monkey-scripts` is for authoring and **`npm run dev`** (override with **`USERSCRIPTS_DIR`**).
+
+### Sibling repo (`violent-monkey-scripts`)
+
+Script logic and userscript metadata headers (`@name`, `@version`, `@downloadURL`, `@updateURL`, `==CC-HowTo==`, etc.) live in the **violent-monkey-scripts** project, not in this React app. On disk it typically sits next to this repo:
+
+```
+D:\CodedCitadel\
+  landing-page\           ← you are here (catalog, `/scripts` UI, static `.user.js` hosting)
+  violent-monkey-scripts\ ← *.user.js sources
+```
+
+| | |
+|---|---|
+| **Local path** | `D:\CodedCitadel\violent-monkey-scripts` (or `../violent-monkey-scripts` from this repo) |
+| **Script-side docs** | `../violent-monkey-scripts/documentation.md` — versioning, new scripts, GitHub workflow from the scripts repo perspective |
+| **Web (GitHub)** | [https://github.com/dpw1/violent-monkey-scripts](https://github.com/dpw1/violent-monkey-scripts) |
+| **Clone (HTTPS)** | `https://github.com/dpw1/violent-monkey-scripts.git` |
+| **Default branch** | `main` |
+
+That GitHub repo holds only `*.user.js` sources and its own `documentation.md`. **Pushing violent-monkey-scripts alone does not update [codedcitadel.com/scripts](https://codedcitadel.com/scripts)** until you regenerate and publish from **landing-page** (see **Live site vs GitHub** below).
+
+**Policy — always push the scripts repo first**
+
+Whenever you change anything under **`D:\CodedCitadel\violent-monkey-scripts\`** (or `../violent-monkey-scripts`):
+
+1. **Commit and push to GitHub (`origin` / `main`) immediately** — do not leave script-only changes only on disk. GitHub is the durable source other machines and future builds should trust.
+2. Then run the **landing-page** generate + publish flow so the live site matches what you just pushed.
+
+**`npm run build` enforces this:** it runs **`check-userscripts-git`** on `D:\CodedCitadel\violent-monkey-scripts` (or `USERSCRIPTS_DIR`). If that folder has **uncommitted files** or **commits not on `origin`**, the **build fails** and prints `git add` / `git commit` / `git push origin main`. Skip only with **`USERSCRIPTS_GIT_CHECK=0`**. `npm run dev` does **not** run this check.
+
+Skipping the GitHub push creates drift (stale local folder, CI, or another machine generating from old sources). Skipping the landing-page publish leaves [codedcitadel.com/scripts](https://codedcitadel.com/scripts) serving an older baked copy in `public/scripts/` even when GitHub is up to date.
+
+**End-to-end workflow (ship to live)**
+
+1. Edit `*.user.js` in **violent-monkey-scripts** (bump **`@version`** when users should get updates).
+2. **Commit + push to `origin` `main` right away** (step 1 of the policy above).
+3. In **landing-page**, run **`npm run generate-userscripts`** or full **`npm run build`**. The generator **clones/refreshes `main` from GitHub** into `.cache/violent-monkey-scripts/` (not the possibly stale sibling folder), then copies into `public/scripts/`, refreshes `src/data/userscripts.json`, and syncs how-to images / preview media.
+4. Commit landing-page outputs (`userscripts.json`, `public/scripts/`, new `public/scripts-media/`) and deploy (`publish-to-github.bat` or your usual GitHub Pages flow). The live site is still static — it updates when this publish lands, using whatever was on GitHub **`main`** at generate time.
+
+Live URLs after publish:
+
+| What | Where |
+|------|--------|
+| Catalog & detail pages | `https://codedcitadel.com/scripts`, `/scripts/:slug` |
+| Install / update files | `https://codedcitadel.com/scripts/{slug}.user.js` — keep `@downloadURL` and `@updateURL` on that pattern |
+
+**Generator:** `back-end/generate-userscripts.mjs` + `back-end/lib/userscripts.mjs` + **`back-end/lib/fetch-userscripts-from-github.mjs`**. **Dev watch:** `back-end/vite-plugin-userscripts-dev.mjs` regenerates from the **local** sibling (`USERSCRIPTS_FROM_GITHUB=0`) so unpushed edits still hot-reload.
+
+| URL | Role |
+|-----|------|
+| `/scripts` | Index: hero (“Open source and safe.”), **How to use** modal (`ScriptHowToModal`), catalog grid + `HomeFilterChips` |
+| `/scripts/:slug` | Detail: hero (text + optional preview video), **Copy code** / **Install via ViolentMonkey** — **no** on-page source viewer; **All extensions** grid at bottom (`HomeExtensionsSection`, `showPopular={false}`) |
+| `/scripts/{slug}.user.js` | **Static file** under `public/scripts/` (`@downloadURL` / Install). **Not** a React route. |
+
+### Vite dev: `/scripts/:slug` vs static files
+
+`public/scripts/*.user.js` is served as static files and **shadows** SPA routes, so `/scripts/spotify-mass-unfollow` can 404 in dev/preview. **`scriptsHtmlFallbackPlugin`** in `vite.config.js` rewrites extensionless `/scripts/{slug}` to `index.html` (middleware runs before static). Production: GitHub Pages serves `.user.js` only when the path ends in `.user.js`; slug pages are SPA. **Prerender:** `vite.config.js` includes `/scripts` and each live slug from `userscripts.json` for static HTML at build time.
+
+### UI components (agents)
+
+| Piece | Path |
+|-------|------|
+| Pages | `src/pages/ScriptsIndexPage.jsx`, `ScriptLandingPage.jsx`, `ScriptsPage.css` |
+| Cards / actions | `src/components/scripts/ScriptCard.jsx`, `ScriptActions.jsx`, `ScriptCopyModal.jsx`, `ScriptHowToModal.jsx`, `ScriptHowToSection.jsx` |
+| Clipboard | `src/utils/userscriptSource.js` strips `==CC-HowTo==` from copied text |
+| Tracking | `src/hooks/useScriptEvents.js`, `src/lib/pluginEvents.js` |
+| Nav | `SiteHeader` Tools → `/scripts`; optional entry in `src/data/home-tools.json` |
+
+**Navigation UX:** `ScrollToTop.jsx` resets scroll on route change (temporarily sets `scroll-behavior: auto` to beat `html { scroll-behavior: smooth }` in `App.css`). Script cards use whole-card click → detail; detail page sets `scrollOnPageChange={false}` on `HomeExtensionsSection` so pagination does not scroll away from the hero.
+
+### `==CC-HowTo==` block (authoring)
+
+Inside the `.user.js` file, between `// ==CC-HowTo==` and `// ==/CC-HowTo==`:
+
+- Numbered steps: `// 1. …`, `// 2. …`
+- **Links in the copy modal:** markdown `[label](https://…)` in step text → stored as `parts[]` with `href` in `userscripts.json`; `ScriptCopyModal` renders `<a target="_blank">`. If no markdown link, generator may auto-link phrases like “Go to **Spotify**” using the script’s first `@match` origin (`linkifyHowToText` in `userscripts.mjs`).
+- **Screenshots — public website files only (never `D:\` / `C:\` / Downloads):**
+  1. Put the image in **violent-monkey-scripts:** `media/{slug}/howto-{n}.jpg` (e.g. `media/spotify-mass-unfollow/howto-2.jpg`).
+  2. In the how-to block, reference the **site path** visitors will load:
+     `// @image /scripts-media/{slug}/howto-{n}.jpg`
+  3. Generate copies `media/{slug}/howto-*` → `public/scripts-media/{slug}/`. Live URL: `https://codedcitadel.com/scripts-media/{slug}/howto-{n}.jpg`.
+  4. **Do not** use `D:/GoogleChromeDownloads/…` or any machine-local path. Those are invisible to other users; the generator warns and ignores them.
+- Clipboard copy **omits** the whole how-to block (`userscriptSource.js`).
+
+**Custom catalog fields:** `src/data/userscripts-custom-data.json` per slug — e.g. `videoSource` (absolute path to a screen recording for card/detail preview).
+
+**Preview videos:** `back-end/lib/optimize-userscript-video.mjs` writes `preview.mp4`, optional `preview.webm`, `poster.jpg` (720px, 18fps, no audio). Requires **`ffmpeg`** on PATH. Locked files may log `EBUSY` on delete — non-fatal.
+
+### Versioning (`@version`) — last segment is **always three digits**
+
+`@version` in **violent-monkey-scripts** must be `MAJOR.MINOR.XXX` where **XXX is exactly three digits**. Never ship `1.1.0` or `1.1.1`.
+
+| Wrong | Correct |
+|-------|---------|
+| `1.1.0` | `1.1.001` |
+| `1.1.1` | `1.1.001` |
+| `1.0.2` | `1.0.002` |
+| `2.0.10` | `2.0.010` |
+
+**Increment:** add **1** to the patch, keep the zeros: `1.1.001` → `1.1.002` → `1.1.003` → … → `1.1.009` → `1.1.010`. After `1.1.999` → `1.2.000`.
+
+**New script:** start at **`1.0.001`**. Current **spotify-mass-unfollow** is **`1.1.001`**; next change is **`1.1.002`**.
+
+Per release: bump `@version` (three-digit patch) → `@downloadURL` / `@updateURL` = `https://codedcitadel.com/scripts/{slug}.user.js` → push scripts repo → **`npm run generate-userscripts`** (or full build) here → publish.
+
+### Adding a new script (sibling repo)
+
+1. Add `{slug}.user.js` in **violent-monkey-scripts** (slug = URL segment, e.g. `spotify-mass-unfollow.user.js`).
+2. Standard userscript headers; add `// ==CC-HowTo==` … `// ==/CC-HowTo==` when the site copy modal should show steps (see **==CC-HowTo==** above).
+3. Start **`@version`** at **`1.0.001`**. Next publish is `1.0.002`, then `1.0.003`, never `1.0.0`.
+4. Run **`npm run generate-userscripts`** in landing-page; optional overrides in **`src/data/userscripts-custom-data.json`** (`videoSource`, etc.).
+5. Commit generated artifacts in **both** repos when shipping.
+
+### Live site vs GitHub (fetch at build time)
+
+**Yes — the generator pulls `*.user.js` from GitHub `main` on `npm run generate-userscripts` and `npm run build`.** The public site itself is still **static** (GitHub Pages): visitors do **not** hit GitHub on each page load. Live URLs update when you **publish landing-page** after that generate.
+
+The scripts repo is **private**, so anonymous `raw.githubusercontent.com` / unauthenticated API **404**. Fetch uses **`git clone` / `git fetch`** with your machine’s Git credentials, or **`GITHUB_TOKEN`** from `.env` (same token as extension changelogs). Cache: **`.cache/violent-monkey-scripts/`** (gitignored).
+
+| Goal | Supported? | Notes |
+|------|------------|--------|
+| GitHub always has latest script source | Yes | **Immediate push** after every scripts-repo edit (policy above). |
+| Build uses GitHub `main`, not a stale sibling folder | **Yes** | Default for `generate-userscripts` / `build` / publish. |
+| Live site matches GitHub | After publish | Push scripts → generate (GitHub) → publish landing-page. |
+| Live site updates **without** republishing landing-page | **No** | Static hosting; would need Actions + auto-deploy or a Worker proxy. |
+| `npm run dev` uses unpushed local edits | **Yes** | Dev plugin sets **`USERSCRIPTS_FROM_GITHUB=0`** and watches the sibling folder. |
+
+**Env**
+
+| Variable | Effect |
+|----------|--------|
+| *(default)* | Fetch GitHub `main` into `.cache/violent-monkey-scripts/` |
+| **`USERSCRIPTS_DIR`** | Use this folder instead (skips GitHub) |
+| **`USERSCRIPTS_FROM_GITHUB=0`** | Use sibling `../violent-monkey-scripts` |
+| **`USERSCRIPTS_REQUIRED=1`** | Fail the build if GitHub fetch (and local fallback) cannot load scripts |
+| **`USERSCRIPTS_GIT_CHECK=0`** | Skip the pre-build “local scripts repo must be pushed” gate |
+| **`GITHUB_TOKEN`** | Auth for private clone when Git credential helper is unavailable |
+| **`USERSCRIPTS_GITHUB_OWNER` / `USERSCRIPTS_GITHUB_REPO` / `USERSCRIPTS_GITHUB_BRANCH`** | Override repo/branch (defaults `dpw1` / `violent-monkey-scripts` / `main`) |
+
+If GitHub fetch fails: **`USERSCRIPTS_REQUIRED=1`** (publish) **fails the build**; otherwise generate may use the sibling folder if it has `*.user.js`.
+
+How-to screenshots live in **violent-monkey-scripts `media/{slug}/howto-{n}.*`** and are referenced as **`/scripts-media/{slug}/howto-{n}.*`**. Never `D:\` paths.
+
+### Publish / env
+
+- **`npm run build`** and **`publish-to-github.bat`** run **`check-userscripts-git`** then `generate-userscripts` (GitHub `main`).
+- **`USERSCRIPTS_REQUIRED=1`** on publish → missing/unreadable sources **fail** the build.
+- Commit **`src/data/userscripts.json`**, **`public/scripts/*.user.js`**, and any new **`public/scripts-media/`** assets together.
+
+### Copy / install analytics (Supabase)
+
+Same **`event_tracker`** table as extension flows. Event types **`copy_click`** / **`install_click`** with slugs **`script:{slug}`**. Unique visitors via FingerprintJS (`pluginEvents.js`); optional RPC **`get_event_counts`**. UI shows copy/install counts on cards and detail **only when count ≥ 10**. Deduplication: admin SQL `admin/event_tracker_unique_visitor.sql` (unique index on visitor + action + slug).
+
+### Script implementation notes (sibling repo)
+
+Logic for each site lives in **`violent-monkey-scripts/`**, not in the React app. Example: `spotify-mass-unfollow.user.js` — checkboxes on cards, capture-phase clicks on the card to toggle selection without opening Spotify’s link, floating Unfollow + selected list + post-run `.txt` download prompt. Keep `@version` as a **three-digit patch** (`1.1.001`, then `1.1.002`) when users should update from `@updateURL`.
+
+Shared filter chips on index: `HomeFilterChips.jsx` + `HomeExtensionCategoryIcon.jsx` (e.g. Spotify uses Simple Icons green logo).
+
+---
+
 ## Image search (`/image-search`)
 
 Reverse-image upload/URL tool: `src/pages/ImageSearchPage.jsx`, `src/components/imageSearch/`. **`/reverse-image-search`** redirects here.
@@ -196,8 +375,12 @@ Important scripts:
 - `generate-blog-manifest.mjs` — blog pipeline
 - `generate-sitemap.mjs`
 - `generate-all-extensions.mjs` — public catalog in `src/data/all-extensions.json` (app source of truth for marketing UI) and `public/all-extensions.json` (URL feed)
+- `generate-userscripts.mjs` — fetch GitHub `violent-monkey-scripts` (or local override) → `public/scripts/` + `src/data/userscripts.json` (+ how-to images, video transcodes)
+- `lib/fetch-userscripts-from-github.mjs` — shallow clone/refresh into `.cache/violent-monkey-scripts/`
+- `lib/check-userscripts-git.mjs` — **`npm run check-userscripts-git`**: fail if sibling scripts repo is dirty or not pushed
+- `lib/userscripts.mjs` — header parse, `parseHowToSteps`, `parseHowToMarkdown`, `linkifyHowToText`
 - `extract-chrome-apps.mjs` / `sync-apps-custom-data.mjs`
-- `fetch-website-analytics.mjs`, `fetch-youtube-videos.mjs`, …
+- `fetch-website-analytics.mjs` (manual; not in `fetch-live-stats`), `maybe-fetch-extension-changelogs.mjs`, `fetch-youtube-videos.mjs`, …
 
 See `package.json` `"scripts"` for the full chain.
 
@@ -224,11 +407,13 @@ Also useful:
 
 Do **not** invent blog voice from generic SEO templates alone; follow **`writing-style.md`** and **`seo-documentation.md`** together.
 
+**Pre-publish checklist for agents:** **`AI-workflow/ai-updates-before-publish.md`** (build verification, quick-start, syndication). Note: that file’s live-stats section may still mention website GA from an older build chain — **`fetch-live-stats`** now only runs extension changelogs; see **Build pipeline** above.
+
 ---
 
 ## Deploy
 
-Site is static output from Vite (`dist/`). `publish-to-github.bat` / CI pushes to GitHub Pages. Environment secrets for analytics live in `.env` (not committed); see `back-end/lib/load-env.mjs`.
+Site is static output from Vite (`dist/`). `publish-to-github.bat` runs `npm run build` (including userscript sync from GitHub `violent-monkey-scripts`) then commits and pushes. Environment secrets for analytics live in `.env` (not committed); see `back-end/lib/load-env.mjs`. Blog syndication (Medium, Dev.to, etc.) is **not** part of `npm run build`.
 
 ---
 
@@ -239,6 +424,10 @@ Site is static output from Vite (`dist/`). `publish-to-github.bat` / CI pushes t
 - [ ] Reel / guides hub → edit `src/data/guides.json` (+ images in `public/guides-images/`) → `npm run generate-sitemap`.
 - [ ] Homepage hero / sections / spacing → `HomePage.css`, `CC__home-section`, `src/components/home/*`.
 - [ ] Homepage tools row → edit `src/data/home-tools.json`.
+- [ ] Userscripts → edit `../violent-monkey-scripts/*.user.js` → **commit + push to GitHub immediately** ( **`npm run build` fails** if you skip this) → generate/build pulls `main` from GitHub → commit `userscripts.json`, `public/scripts/`, `public/scripts-media/` → publish.
+- [ ] Userscripts UI → `src/components/scripts/*`, `ScriptsPage.css`; do not expose raw source on detail page unless product changes.
+- [ ] Website GA JSON → **`npm run fetch-website-analytics`** (optional); build does **not** refresh `website-analytics.json`.
+- [ ] Live-stats page changelogs → `fetch-live-stats` on build; portfolio JSON via **`prebuild`** / `generate-portfolio-analytics`.
 - [ ] Homepage Instagram reels → edit `src/data/home-instagram-reels.json` or run **`npm run sync-home-instagram-reels`**.
 - [ ] Homepage “Most popular” → `src/constants/featuredExtensionSlugs.js` (`HOME_MOST_POPULAR_LIMIT`).
 - [ ] Homepage extension pills / hidden apps / `homeCategory` → **`shared/home-extension-catalog.mjs`** (re-exported in `homeExtensionFilters.js`).

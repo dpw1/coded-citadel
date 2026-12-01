@@ -10,7 +10,7 @@ Use this before the user pushes to GitHub / deploys. Goal: catch stale generated
 npm run build
 ```
 
-`npm run build` is not optional. It chains extraction, data sync, quick-start generation, stats, YouTube, live analytics, sitemap, and Vite.
+`npm run build` is not optional. It chains extraction, data sync, quick-start generation, stats, YouTube, live analytics, userscripts from GitHub `dpw1/violent-monkey-scripts` (`main`), sitemap, and Vite. It does **not** regenerate the blog manifest or syndicate posts to Medium / Dev.to.
 
 If the build fails, fix it before publishing. Do not push with a broken build.
 
@@ -73,7 +73,7 @@ Generated fields (`quickStart`, `quickStartHash`) are build-owned. Everything el
 
 ## 5. Blog posts
 
-**Build steps:** `import-blog-screenshots` → `generate-blog-manifest` → writes [`src/data/blog.json`](../src/data/blog.json) + HTML under `public/blog-content/`.
+**Not part of `npm run build`.** After editing `blogs/*.md`, run `npm run generate-blog-manifest` (and `import-blog-screenshots` if needed) manually. That writes [`src/data/blog.json`](../src/data/blog.json) + HTML under `public/blog-content/`.
 
 **AI must verify:**
 

@@ -22,6 +22,8 @@ import AffiliatePage from './pages/AffiliatePage'
 import LinksPage from './pages/LinksPage'
 import GuidesPage from './pages/GuidesPage'
 import ImageSearchPage from './pages/ImageSearchPage'
+import ScriptsIndexPage from './pages/ScriptsIndexPage'
+import ScriptLandingPage from './pages/ScriptLandingPage'
 import NotFoundPage from './pages/NotFoundPage'
 import StoreRedirectPage from './pages/StoreRedirectPage'
 import { pluginPath, pluginsIndexPath } from './utils/plugins'
@@ -88,6 +90,8 @@ function AppRoutes() {
         <Route path="/guides" element={<GuidesPage />} />
         <Route path="/guides/:slug" element={<GuidesPage />} />
         <Route path="/image-search" element={<ImageSearchPage />} />
+        <Route path="/scripts" element={<ScriptsIndexPage />} />
+        <Route path="/scripts/:slug" element={<ScriptLandingPage />} />
         <Route path="/reverse-image-search" element={<Navigate to="/image-search" replace />} />
         {siteRedirects.map(({ path, url, title, continueLabel }) => (
           <Route

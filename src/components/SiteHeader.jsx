@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { appFilterLabel, getAppsForPlatform } from '../utils/apps'
 import { isPluginsPath, pluginsIndexPath } from '../utils/plugins'
+import { isScriptsPath } from '../utils/userscripts'
 import { scrollToSection } from '../utils/scroll'
 // import AnnouncementBar from './AnnouncementBar'
 
@@ -12,7 +13,10 @@ const APPS_DROPDOWN_LINKS = [
   { to: pluginsIndexPath(), label: 'DaVinci Resolve Plugins' },
 ]
 
-const TOOLS_DROPDOWN_LINKS = [{ to: '/image-search', label: 'Image search' }]
+const TOOLS_DROPDOWN_LINKS = [
+  { to: '/image-search', label: 'Image search' },
+  { to: '/scripts', label: 'Userscripts' },
+]
 
 const PLATFORM_MENU_GROUPS = [
   { id: 'instagram', label: 'Instagram' },
@@ -64,7 +68,9 @@ export default function SiteHeader() {
   const aboutSectionActive = isHome && hash === '#about'
   const aboutNavActive = blogNavActive || aboutSectionActive
   const toolsNavActive =
-    pathname === '/image-search' || pathname === '/reverse-image-search'
+    pathname === '/image-search' ||
+    pathname === '/reverse-image-search' ||
+    isScriptsPath(pathname)
   const workNavActive = pathname === '/work' || pathname.startsWith('/work/')
   const contactNavActive = pathname === '/contact'
 

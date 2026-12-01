@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadDavinciPlugins } from './lib/davinci-plugins.mjs'
+import { loadUserscriptCatalog, SCRIPTS_BASE_PATH } from './lib/userscripts.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -171,6 +172,20 @@ function main() {
       priority: '0.85',
       lastmod: defaultLastmod,
     }),
+    urlEntry(`${SITE_URL}${SCRIPTS_BASE_PATH}`, {
+      changefreq: 'weekly',
+      priority: '0.8',
+      lastmod: defaultLastmod,
+    }),
+    ...loadUserscriptCatalog()
+      .filter((script) => (script.status || 'live') === 'live')
+      .map((script) =>
+        urlEntry(`${SITE_URL}${SCRIPTS_BASE_PATH}/${script.slug}`, {
+          changefreq: 'monthly',
+          priority: '0.85',
+          lastmod: defaultLastmod,
+        }),
+      ),
     urlEntry(`${SITE_URL}/guides`, {
       changefreq: 'weekly',
       priority: '0.75',

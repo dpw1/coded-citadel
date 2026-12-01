@@ -58,11 +58,6 @@ export default function HomeExtensionShowcaseCard({
   return (
     <article className={cardClassName} role="listitem" data-category={tagLabel ?? ''}>
       <div className="CC__home-featured__card-media">
-        {tagLabel ? (
-          <span className="CC__home-featured__card-category-icon" aria-hidden="true">
-            <HomeExtensionCategoryIcon category={tagLabel} size={18} />
-          </span>
-        ) : null}
         {storeUrl ? (
           <a
             href={storeUrl}
@@ -103,7 +98,14 @@ export default function HomeExtensionShowcaseCard({
       <div className="CC__home-featured__card-body">
         <div className="CC__home-featured__card-head">
           <h3 className="CC__home-featured__card-title">{displayName}</h3>
-          {tagLabel ? <span className="CC__home-featured__card-tag">{tagLabel}</span> : null}
+          {tagLabel ? (
+            <span className="CC__home-featured__card-tag">
+              <span className="CC__home-featured__card-category-icon" aria-hidden="true">
+                <HomeExtensionCategoryIcon category={tagLabel} size={14} />
+              </span>
+              {tagLabel}
+            </span>
+          ) : null}
         </div>
         {summary ? <p className="CC__home-featured__card-summary">{summary}</p> : null}
         <div className="CC__home-featured__card-foot">

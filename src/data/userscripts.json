@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-01T09:45:58.076Z",
+  "count": 1,
+  "scripts": [
+    {
+      "slug": "spotify-mass-unfollow",
+      "name": "Spotify Mass Unfollow",
+      "description": "Select followed artists/profiles on Spotify and unfollow them in one click.",
+      "version": "1.1.001",
+      "author": "codedCitadel",
+      "matches": [
+        "https://open.spotify.com/*"
+      ],
+      "hosts": [
+        "Spotify"
+      ],
+      "status": "live",
+      "file": "/scripts/spotify-mass-unfollow.user.js",
+      "downloadUrl": "https://codedcitadel.com/scripts/spotify-mass-unfollow.user.js",
+      "video": {
+        "mp4": "/scripts-media/spotify-mass-unfollow/preview.mp4",
+        "poster": "/scripts-media/spotify-mass-unfollow/poster.jpg"
+      },
+      "howto": [
+        {
+          "n": 1,
+          "text": "Go to [Spotify](https://open.spotify.com/)",
+          "parts": [
+            {
+              "text": "Go to "
+            },
+            {
+              "text": "Spotify",
+              "href": "https://open.spotify.com/"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "text": "Click on your profile (top right) > profile",
+          "parts": [
+            {
+              "text": "Click on your profile (top right) > profile"
+            }
+          ],
+          "image": "/scripts-media/spotify-mass-unfollow/howto-2.jpg"
+        },
+        {
+          "n": 3,
+          "text": "Scroll to 'following' and click on 'show all'",
+          "parts": [
+            {
+              "text": "Scroll to 'following' and click on 'show all'"
+            }
+          ],
+          "image": "/scripts-media/spotify-mass-unfollow/howto-3.jpg"
+        },
+        {
+          "n": 4,
+          "text": "Press F12 > Console",
+          "parts": [
+            {
+              "text": "Press F12 > Console"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "text": "Paste the code and hit Enter",
+          "parts": [
+            {
+              "text": "Paste the code and hit Enter"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "text": "Select the profiles by clicking on the checkbox and then Unfollow",
+          "parts": [
+            {
+              "text": "Select the profiles by clicking on the checkbox and then Unfollow"
+            }
+          ],
+          "image": "/scripts-media/spotify-mass-unfollow/howto-6.jpg"
+        }
+      ]
+    }
+  ]
+}

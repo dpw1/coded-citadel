@@ -1,0 +1,293 @@
+.CC__scripts-steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: var(--CC__space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+}
+
+.CC__scripts-steps__item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--CC__color-border);
+  border-radius: var(--CC__radius-lg);
+  background: var(--CC__gradient-surface);
+}
+
+.CC__scripts-steps__n {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-size: var(--CC__text-xs);
+  font-weight: var(--CC__weight-semibold);
+  background: var(--CC__color-bg-surface);
+  border: 1px solid var(--CC__color-border);
+}
+
+.CC__scripts-steps__title {
+  margin: 0 0 0.25rem;
+  font-size: var(--CC__text-sm);
+  font-weight: var(--CC__weight-semibold);
+}
+
+.CC__scripts-steps__body {
+  margin: 0;
+  font-size: var(--CC__text-sm);
+  color: var(--CC__color-text-muted);
+  line-height: var(--CC__leading-relaxed);
+}
+
+.CC__scripts-howto__note {
+  margin: var(--CC__space-sm) 0 0;
+  font-size: var(--CC__text-sm);
+}
+
+.CC__scripts-card {
+  cursor: pointer;
+}
+
+.CC__scripts-card__stats {
+  margin: 0;
+  font-size: var(--CC__text-xs);
+  color: var(--CC__color-text-muted);
+}
+
+.CC__scripts-vm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.CC__scripts-vm-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.CC__home .CC__scripts-card__ctas .CC__scripts-card__btn {
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 7.5rem;
+  text-decoration: none;
+}
+
+.CC__home .CC__scripts-card__ctas {
+  width: 100%;
+}
+
+.CC__scripts-card__open {
+  font-size: var(--CC__text-sm);
+  color: var(--CC__color-primary);
+  text-decoration: none;
+}
+
+.CC__scripts-card__open:hover {
+  text-decoration: underline;
+}
+
+.CC__scripts-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 1.05fr);
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: center;
+}
+
+.CC__scripts-hero__copy .CC__home-hero__title,
+.CC__scripts-hero__copy .CC__home-hero__lede {
+  max-width: none;
+}
+
+.CC__scripts-hero__media {
+  width: 100%;
+  border-radius: var(--CC__radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--CC__color-border);
+  background: #000;
+}
+
+.CC__scripts-hero__media.CC__home-featured__card-media::after {
+  display: none;
+}
+
+.CC__scripts-hero__media .CC__home-featured__card-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
+
+@media (max-width: 800px) {
+  .CC__scripts-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.CC__scripts-back {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  font-size: var(--CC__text-sm);
+  color: var(--CC__color-text-muted);
+  text-decoration: none;
+}
+
+.CC__scripts-back:hover {
+  color: var(--CC__color-text-main);
+}
+
+.CC__scripts-missing {
+  padding: 4rem 0;
+}
+
+.CC__scripts-code {
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  overflow: auto;
+  max-height: min(70vh, 48rem);
+  border: 1px solid var(--CC__color-border);
+  border-radius: var(--CC__radius-lg);
+  background: var(--CC__color-bg-surface);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.CC__scripts-code code {
+  font-family: var(--CC__font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  white-space: pre;
+  color: var(--CC__color-text-main);
+}
+
+.CC__home-featured__card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.CC__home-featured__card-title a:hover {
+  color: var(--CC__color-primary);
+}
+
+.CC__scripts-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(4, 5, 8, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.CC__scripts-modal--howto {
+  max-width: 40rem;
+}
+
+.CC__scripts-modal--howto .CC__home-extensions__chips-wrap {
+  position: static;
+  z-index: auto;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0 0 0.65rem;
+  border-bottom: 0;
+  background: transparent;
+  overflow-x: auto;
+}
+
+.CC__scripts-modal--howto .CC__scripts-steps {
+  grid-template-columns: 1fr;
+  margin-top: 0.35rem;
+}
+
+.CC__scripts-modal {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  max-height: min(86vh, 40rem);
+  overflow: auto;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border: 1px solid var(--CC__color-border-glow);
+  border-radius: calc(var(--CC__radius) * 1.5);
+  background: var(--CC__color-bg-card);
+}
+
+.CC__scripts-modal__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--CC__color-text-muted);
+  cursor: pointer;
+}
+
+.CC__scripts-modal__close:hover {
+  color: var(--CC__color-text-main);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.CC__scripts-modal__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--CC__font-display);
+  font-size: var(--CC__text-xl);
+  font-weight: var(--CC__weight-bold);
+}
+
+.CC__scripts-modal__lede {
+  margin: 0 0 1rem;
+  color: var(--CC__color-text-muted);
+  font-size: var(--CC__text-sm);
+}
+
+.CC__scripts-modal__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.CC__scripts-modal__step {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.CC__scripts-modal__step-text {
+  margin: 0;
+  font-size: var(--CC__text-sm);
+  line-height: var(--CC__leading-relaxed);
+}
+
+.CC__scripts-modal__step-text a {
+  color: var(--CC__color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.CC__scripts-modal__step-image {
+  display: block;
+  width: 100%;
+  max-height: 12rem;
+  margin-top: 0.5rem;
+  object-fit: contain;
+  border-radius: var(--CC__radius-md);
+  border: 1px solid var(--CC__color-border);
+  background: var(--CC__color-bg-surface);
+}
+
+.CC__scripts-modal .CC__btn {
+  width: 100%;
+}

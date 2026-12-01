@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { siClaude, siDiscord, siInstagram } from 'simple-icons'
+import { siClaude, siDiscord, siInstagram, siSpotify } from 'simple-icons'
 
 const INSTAGRAM_GRADIENT_STOPS = [
   { offset: '0%', color: '#FEDA75' },
@@ -117,9 +117,17 @@ function ClaudeIcon({ size, className }) {
   )
 }
 
+function SpotifyIcon({ size, className }) {
+  return (
+    <BrandSvg size={size} className={className} viewBox="0 0 24 24">
+      <path fill={`#${siSpotify.hex}`} d={siSpotify.path} />
+    </BrandSvg>
+  )
+}
+
 /**
  * Brand-accurate category icon for homepage extension filters and cards.
- * @param {string} category — `All` | `Instagram` | `YouTube` | `Claude` | `Gmail` | `Discord`
+ * @param {string} category — `All` | `Instagram` | `YouTube` | `Claude` | `Gmail` | `Discord` | `Spotify`
  */
 export default function HomeExtensionCategoryIcon({ category, size = 16, className = '' }) {
   const gradientId = `cc-ig-${useId().replace(/:/g, '')}`
@@ -137,6 +145,8 @@ export default function HomeExtensionCategoryIcon({ category, size = 16, classNa
       return <DiscordIcon size={size} className={className} />
     case 'Claude':
       return <ClaudeIcon size={size} className={className} />
+    case 'Spotify':
+      return <SpotifyIcon size={size} className={className} />
     default:
       return null
   }

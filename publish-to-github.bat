@@ -2,6 +2,9 @@
 setlocal
 cd /d "%~dp0"
 
+echo Syncing ViolentMonkey scripts from GitHub (dpw1/violent-monkey-scripts)
+set USERSCRIPTS_REQUIRED=1
+
 echo Building site...
 call npm run build
 if errorlevel 1 (

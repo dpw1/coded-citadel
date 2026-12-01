@@ -1,6 +1,6 @@
 {
   "available": true,
-  "updatedAt": "2026-11-27T19:22:32.118Z",
+  "updatedAt": "2026-12-01T09:15:30.409Z",
   "message": null,
   "apps": [
     {
@@ -304,6 +304,15 @@
       "githubPublic": false,
       "defaultBranch": "main",
       "commits": [
+        {
+          "sha": "637147f8ac9e7daf145a843e1be95db8ffa313d9",
+          "shortSha": "637147f",
+          "message": "Implement MFR in-place thumbnail player and enhance video filters rail functionality",
+          "date": "2026-12-01T02:11:05Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/youtube-filter-pro/commit/637147f8ac9e7daf145a843e1be95db8ffa313d9",
+          "version": "2.0.192"
+        },
         {
           "sha": "ce4d75840751be86eec5bc014705e2e867497495",
           "shortSha": "ce4d758",
@@ -744,15 +753,6 @@
           "author": "dpw1",
           "url": "https://github.com/dpw1/youtube-filter-pro/commit/305f88c09f2c42d18d83ff4221578ac5e3744572",
           "version": "2.0.11"
-        },
-        {
-          "sha": "5cc029e41e94f1b2a937bae993b2e909cedc303f",
-          "shortSha": "5cc029e",
-          "message": "Update version to 2.0.0, enhance channel exclusion features, and improve user feedback prompts.",
-          "date": "2026-09-04T21:26:57Z",
-          "author": "dpw1",
-          "url": "https://github.com/dpw1/youtube-filter-pro/commit/5cc029e41e94f1b2a937bae993b2e909cedc303f",
-          "version": "2.0.0"
         }
       ]
     },

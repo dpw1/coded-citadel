@@ -6,7 +6,9 @@ import react from '@vitejs/plugin-react'
 import prerender from '@prerenderer/rollup-plugin'
 import portfolioAnalyticsDevPlugin from './back-end/vite-plugin-portfolio-analytics-dev.mjs'
 import liveStatsApiPlugin from './back-end/vite-plugin-live-stats-api.mjs'
+import userscriptsDevPlugin from './back-end/vite-plugin-userscripts-dev.mjs'
 import { getLiveDavinciPluginSlugs } from './back-end/lib/davinci-plugins.mjs'
+import { getLiveUserscriptSlugs } from './back-end/lib/userscripts.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -43,6 +45,7 @@ function getPrerenderRoutes() {
   }
 
   const pluginSlugs = getLiveDavinciPluginSlugs()
+  const scriptSlugs = getLiveUserscriptSlugs()
 
   let guideSlugs = []
   try {
@@ -68,12 +71,42 @@ function getPrerenderRoutes() {
     '/privacy-policies',
     '/links',
     '/image-search',
+    '/scripts',
     ...(apps || []).map((app) => `/apps/${app.slug}`),
     ...pluginSlugs.map((slug) => `/davinci-resolve-plugins/${slug}`),
+    ...scriptSlugs.map((slug) => `/scripts/${slug}`),
     ...PRIVACY_POLICY_SLUGS.map((slug) => `/privacy-policy/${slug}`),
     ...TERMS_OF_SERVICE_SLUGS.map((slug) => `/terms-of-service/${slug}`),
     ...blogPosts.map((post) => `/blog/${post.slug}`),
   ]
+}
+
+/**
+ * public/scripts/*.user.js shadows /scripts/* in Vite's static middleware,
+ * so /scripts/my-slug 404s instead of the SPA. Rewrite extensionless slugs to index.html.
+ */
+function scriptsHtmlFallbackPlugin() {
+  const rewrite = (req, _res, next) => {
+    const raw = req.url || ''
+    const pathOnly = raw.split('?')[0] || ''
+    if (/^\/scripts\/[A-Za-z0-9_-]+\/?$/.test(pathOnly)) {
+      req.url = `/index.html${raw.includes('?') ? raw.slice(raw.indexOf('?')) : ''}`
+    }
+    next()
+  }
+  return {
+    name: 'scripts-html-fallback',
+    configureServer(server) {
+      return () => {
+        server.middlewares.stack.unshift({ route: '', handle: rewrite })
+      }
+    },
+    configurePreviewServer(server) {
+      return () => {
+        server.middlewares.stack.unshift({ route: '', handle: rewrite })
+      }
+    },
+  }
 }
 
 /** GitHub Pages SPA fallback — must run after prerender (closeBundle is reverse plugin order). */
@@ -112,10 +145,12 @@ export default defineConfig(({ mode }) => {
   return {
   define,
   plugins: [
+    scriptsHtmlFallbackPlugin(),
     react(),
     copyIndexTo404Plugin(),
     portfolioAnalyticsDevPlugin(),
     liveStatsApiPlugin(),
+    userscriptsDevPlugin(),
     prerender({
       routes: getPrerenderRoutes(),
       renderer: '@prerenderer/renderer-puppeteer',

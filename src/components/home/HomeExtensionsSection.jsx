@@ -12,6 +12,7 @@ import {
 } from '../../utils/publicExtensions'
 import HomeExtensionCategoryIcon from './HomeExtensionCategoryIcon'
 import HomeExtensionShowcaseCard from './HomeExtensionShowcaseCard'
+import HomeFilterChips from './HomeFilterChips'
 import {
   HOME_CATALOG_FILTERS,
   HOME_EXTENSIONS_PER_PAGE,
@@ -41,7 +42,7 @@ function buildPageList(current, total) {
   return [1, '…', current - 1, current, current + 1, '…', total]
 }
 
-export default function HomeExtensionsSection() {
+export default function HomeExtensionsSection({ showPopular = true, scrollOnPageChange = true }) {
   const [activeFilter, setActiveFilter] = useState('All')
   const [currentPage, setCurrentPage] = useState(1)
   const catalogRef = useRef(null)
@@ -121,12 +122,13 @@ export default function HomeExtensionsSection() {
   }, [currentPage, totalPages])
 
   useEffect(() => {
+    if (!scrollOnPageChange) return
     if (skipPageScrollRef.current) {
       skipPageScrollRef.current = false
       return
     }
     catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [currentPage])
+  }, [currentPage, scrollOnPageChange])
 
   /*
   const closeVideoModal = useCallback(() => {
@@ -161,54 +163,49 @@ export default function HomeExtensionsSection() {
 
   return (
     <>
-      <section
-        id="ext"
-        className="CC__home-extensions CC__home-extensions--popular CC__home-featured CC__home-section CC__container"
-        aria-label="Most popular extensions"
-      >
-        <h2 className="CC__home-featured__subsection-title">Most popular</h2>
-        <div className="CC__home-extensions__grid" role="list">
-          {featuredApps.length === 0 ? (
-            <p className="CC__home-featured__empty">No featured extensions yet.</p>
-          ) : (
-            featuredApps.map((app) => (
-              <HomeExtensionShowcaseCard key={app.slug} app={app} />
-            ))
-          )}
-        </div>
-      </section>
+      {showPopular ? (
+        <section
+          id="ext"
+          className="CC__home-extensions CC__home-extensions--popular CC__home-featured CC__home-section CC__container"
+          aria-label="Most popular extensions"
+        >
+          <h2 className="CC__home-featured__subsection-title">Most popular</h2>
+          <div className="CC__home-extensions__grid" role="list">
+            {featuredApps.length === 0 ? (
+              <p className="CC__home-featured__empty">No featured extensions yet.</p>
+            ) : (
+              featuredApps.map((app) => (
+                <HomeExtensionShowcaseCard key={app.slug} app={app} />
+              ))
+            )}
+          </div>
+        </section>
+      ) : null}
 
       <section
         ref={catalogRef}
-        className="CC__home-extensions CC__home-extensions--catalog CC__home-featured CC__home-section CC__home-section--follow CC__container"
+        className={`CC__home-extensions CC__home-extensions--catalog CC__home-featured CC__home-section${showPopular ? ' CC__home-section--follow' : ''} CC__container`}
         aria-label="All Chrome extensions"
       >
         <h2 className="CC__home-featured__subsection-title">All extensions</h2>
 
-        <div className="CC__home-extensions__chips-wrap">
-          <nav className="CC__home-extensions__chips" aria-label="Filter extensions by category">
-            {HOME_CATALOG_FILTERS.map((filter) => {
-              const count = countHomeExtensionFilter(catalogPool, filter)
-              return (
-                <button
-                  key={filter}
-                  type="button"
-                  aria-pressed={filter === activeFilter}
-                  className="CC__chip CC__home-extensions__chip"
-                  onClick={() => handleFilterChange(filter)}
-                >
-                  <HomeExtensionCategoryIcon
-                    category={filter}
-                    size={16}
-                    className="CC__home-extensions__chip-icon"
-                  />
-                  <span className="CC__home-extensions__chip-label">{filter}</span>
-                  <span className="CC__home-extensions__chip-count">{count}</span>
-                </button>
-              )
-            })}
-          </nav>
-        </div>
+        <HomeFilterChips
+          ariaLabel="Filter extensions by category"
+          activeId={activeFilter}
+          onChange={handleFilterChange}
+          items={HOME_CATALOG_FILTERS.map((filter) => ({
+            id: filter,
+            label: filter,
+            count: countHomeExtensionFilter(catalogPool, filter),
+            icon: (
+              <HomeExtensionCategoryIcon
+                category={filter}
+                size={16}
+                className="CC__home-extensions__chip-icon"
+              />
+            ),
+          }))}
+        />
 
         <p className="CC__home-extensions__filter-status" aria-live="polite">
           {filterStatusText}

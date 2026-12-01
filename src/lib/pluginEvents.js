@@ -3,14 +3,17 @@ import { getSupabaseClient } from './supabaseClient'
 
 const SESSION_KEY = 'cc_session_id'
 const DOWNLOAD_SEEN_KEY = 'cc_plugin_dl_seen'
+const UNIQUE_SEEN_KEY = 'cc_event_unique_seen'
 const DEBOUNCE_MS = 10_000
-const DOWNLOAD_FP_WAIT_MS = 1500
+const DOWNLOAD_FP_WAIT_MS = 5000
+const UNIQUE_EVENT_TYPES = new Set(['download_click', 'copy_click', 'install_click'])
 
 const isDev = import.meta.env.DEV
 
 let fpPromise = null
 const debounceMap = new Map()
 const downloadSeenMemory = new Set()
+const uniqueSeenMemory = new Set()
 
 function warn(...args) {
   if (isDev) console.warn('[pluginEvents]', ...args)
@@ -49,7 +52,7 @@ function markLocalDownloadSeen(pluginSlug, visitorId) {
   }
 }
 
-async function hasServerDownloadSeen(pluginSlug, visitorId) {
+async function hasServerUniqueSeen(eventType, pluginSlug, visitorId) {
   if (!visitorId) return false
   try {
     const supabase = getSupabaseClient()
@@ -57,7 +60,7 @@ async function hasServerDownloadSeen(pluginSlug, visitorId) {
       .from('event_tracker')
       .select('id', { count: 'exact', head: true })
       .eq('plugin_slug', pluginSlug)
-      .eq('event_type', 'download_click')
+      .eq('event_type', eventType)
       .eq('visitor_id', visitorId)
     if (error) throw error
     return typeof count === 'number' && count > 0
@@ -65,6 +68,45 @@ async function hasServerDownloadSeen(pluginSlug, visitorId) {
     // Table may have no public SELECT — local fingerprint cache still applies.
     warn('download uniqueness check skipped', err)
     return false
+  }
+}
+
+function uniqueDedupeKey(eventType, pluginSlug, visitorId) {
+  if (eventType === 'download_click') return downloadDedupeKey(pluginSlug, visitorId)
+  return `${eventType}:${pluginSlug}:${visitorId}`
+}
+
+function hasLocalUniqueSeen(eventType, pluginSlug, visitorId) {
+  if (eventType === 'download_click') return hasLocalDownloadSeen(pluginSlug, visitorId)
+  if (!visitorId) return false
+  const key = uniqueDedupeKey(eventType, pluginSlug, visitorId)
+  if (uniqueSeenMemory.has(key)) return true
+  try {
+    const raw = localStorage.getItem(UNIQUE_SEEN_KEY)
+    if (!raw) return false
+    const map = JSON.parse(raw)
+    return Boolean(map && typeof map === 'object' && map[key])
+  } catch {
+    return false
+  }
+}
+
+function markLocalUniqueSeen(eventType, pluginSlug, visitorId) {
+  if (eventType === 'download_click') {
+    markLocalDownloadSeen(pluginSlug, visitorId)
+    return
+  }
+  if (!visitorId) return
+  const key = uniqueDedupeKey(eventType, pluginSlug, visitorId)
+  uniqueSeenMemory.add(key)
+  try {
+    const raw = localStorage.getItem(UNIQUE_SEEN_KEY)
+    const map = raw ? JSON.parse(raw) : {}
+    const next = map && typeof map === 'object' ? map : {}
+    next[key] = true
+    localStorage.setItem(UNIQUE_SEEN_KEY, JSON.stringify(next))
+  } catch {
+    // ignore storage failures
   }
 }
 
@@ -155,28 +197,40 @@ async function insertEvent(row) {
   if (error) throw error
 }
 
-async function sendDownloadClick(pluginSlug, meta) {
+function isUniqueViolation(err) {
+  const code = err?.code || err?.status || err?.cause?.code
+  const message = String(err?.message || err?.details || '')
+  return code === '23505' || code === 409 || /duplicate key/i.test(message)
+}
+
+async function sendUniqueClick(eventType, pluginSlug, meta) {
   const fp = await waitForFingerprint(DOWNLOAD_FP_WAIT_MS)
   const visitorId = fp.visitorId
+  // Never insert unique events without an identity — null visitor_id would count every click.
+  if (!visitorId) {
+    warn(`${eventType} skipped: no visitor id`)
+    return
+  }
 
-  // Same fingerprint already counted for this plugin — disregard the event.
-  if (visitorId) {
-    if (hasLocalDownloadSeen(pluginSlug, visitorId)) return
-    if (await hasServerDownloadSeen(pluginSlug, visitorId)) {
-      markLocalDownloadSeen(pluginSlug, visitorId)
-      return
-    }
+  if (hasLocalUniqueSeen(eventType, pluginSlug, visitorId)) return
+  if (await hasServerUniqueSeen(eventType, pluginSlug, visitorId)) {
+    markLocalUniqueSeen(eventType, pluginSlug, visitorId)
+    return
   }
 
   try {
     await insertEvent({
-      ...buildBaseRow('download_click', pluginSlug, meta),
+      ...buildBaseRow(eventType, pluginSlug, meta),
       visitor_id: visitorId,
       fp_confidence: fp.confidence,
     })
-    markLocalDownloadSeen(pluginSlug, visitorId)
+    markLocalUniqueSeen(eventType, pluginSlug, visitorId)
   } catch (err) {
-    warn('download_click insert failed', err)
+    if (isUniqueViolation(err)) {
+      markLocalUniqueSeen(eventType, pluginSlug, visitorId)
+      return
+    }
+    warn(`${eventType} insert failed`, err)
   }
 }
 
@@ -201,8 +255,8 @@ export function recordEvent(eventType, pluginSlug, meta = {}) {
     if (shouldDebounce(eventType, pluginSlug)) return
     markDebounce(eventType, pluginSlug)
 
-    if (eventType === 'download_click') {
-      void sendDownloadClick(pluginSlug, meta)
+    if (UNIQUE_EVENT_TYPES.has(eventType)) {
+      void sendUniqueClick(eventType, pluginSlug, meta)
       return
     }
 
