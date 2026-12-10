@@ -26,6 +26,7 @@ const PRIVACY_POLICY_SLUGS = [
   'youtube-filter-pro',
   'dex',
   'bluesky-hide-repost',
+  'youtube-captions-downloader',
 ]
 
 const TERMS_OF_SERVICE_SLUGS = ['save-to-drive-chrome-extension', 'youtube-filter-pro']

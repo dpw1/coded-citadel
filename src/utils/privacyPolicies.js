@@ -11,6 +11,7 @@ import YtFilterProPrivacyContent from '../content/privacy/yt-filter-pro'
 import DexPrivacyContent from '../content/privacy/dex'
 import BlueskyHideRepostPrivacyContent from '../content/privacy/bluesky-hide-repost'
 import YoutubeCommentsPrivacyContent from '../content/privacy/youtube-comments'
+import YoutubeCaptionsDownloaderPrivacyContent from '../content/privacy/youtube-captions-downloader'
 
 const PRIVACY_POLICIES = {
   'ai-bookmark': {
@@ -102,6 +103,12 @@ const PRIVACY_POLICIES = {
     lastUpdated: 'October 17, 2026',
     contact: 'CodedCitadel@gmail.com',
     Content: YoutubeCommentsPrivacyContent,
+  },
+  'youtube-captions-downloader': {
+    appName: 'Bulk Export YT Video Transcripts',
+    lastUpdated: 'December 10, 2026',
+    contact: 'CodedCitadel@gmail.com',
+    Content: YoutubeCaptionsDownloaderPrivacyContent,
   },
 }
 

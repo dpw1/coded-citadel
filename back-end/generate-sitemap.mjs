@@ -35,6 +35,7 @@ const PRIVACY_POLICY_SLUGS = [
   'bluesky-hide-repost',
   'youtube-comments',
   'youtube-comments-exporter',
+  'youtube-captions-downloader',
 ]
 
 /** Keep in sync with src/utils/termsOfService.js */

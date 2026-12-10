@@ -33,6 +33,7 @@ const PRIVACY_POLICY_SLUGS = new Set([
   'bluesky-hide-repost',
   'youtube-comments',
   'youtube-comments-exporter',
+  'youtube-captions-downloader',
 ])
 
 /** `shortDescription` in the public feed — Chrome Web Store tagline (not `description.short`). */
