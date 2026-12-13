@@ -34,6 +34,7 @@ function discountedCents(game, percent) {
 }
 
 export default function AlertForm() {
+  const siteKey = getTurnstileSiteKey()
   const [cc, setCc] = useState('US')
   const [game, setGame] = useState(null)
   const [kind, setKind] = useState('price')
@@ -48,6 +49,16 @@ export default function AlertForm() {
     const storedCc = getStoredCountry()
     if (storedCc) setCc(storedCc)
   }, [])
+
+  useEffect(() => {
+    if (!siteKey) return undefined
+    const s = document.createElement('script')
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+    s.async = true
+    s.defer = true
+    document.body.appendChild(s)
+    return () => s.remove()
+  }, [siteKey])
 
   useEffect(() => {
     if (!game?.appid) return
@@ -123,6 +134,11 @@ export default function AlertForm() {
       setStatus({ error: err.message })
     } finally {
       setBusy(false)
+      try {
+        window.turnstile?.reset?.()
+      } catch {
+        /* ignore */
+      }
     }
   }
 
@@ -252,6 +268,13 @@ export default function AlertForm() {
               placeholder="Email"
               aria-label="Email"
             />
+            {siteKey ? (
+              <div
+                className="cf-turnstile CC__spt-turnstile"
+                data-sitekey={siteKey}
+                data-action="spt-alert"
+              />
+            ) : null}
             <button className="CC__btn CC__btn--primary CC__spt-submit" type="submit" disabled={busy}>
               {busy ? 'Sending…' : 'Confirm'}
             </button>

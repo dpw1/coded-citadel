@@ -34,17 +34,26 @@ function invalidEmail(email: string) {
   return DISPOSABLE.has(domain)
 }
 
+const TURNSTILE_HOSTS = new Set([
+  'codedcitadel.com',
+  'www.codedcitadel.com',
+  'localhost',
+  '127.0.0.1',
+])
+
 async function verifyTurnstile(env: Env, token: string | undefined, ip: string) {
   const secret = env.TURNSTILE_SECRET_STEAM_PRICE_TRACKER
   if (!secret) return true
-  if (!token) return false
+  if (!token || token.length > 2048) return false
   const body = new URLSearchParams({ secret, response: token, remoteip: ip })
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
     body,
   })
-  const data = (await res.json()) as { success?: boolean }
-  return Boolean(data.success)
+  const data = (await res.json()) as { success?: boolean; hostname?: string }
+  if (!data.success) return false
+  if (data.hostname && !TURNSTILE_HOSTS.has(data.hostname)) return false
+  return true
 }
 
 async function rateLimit(env: Env, ip: string) {

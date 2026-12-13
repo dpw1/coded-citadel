@@ -9,7 +9,6 @@ import { SITE_URL } from '../utils/seo'
 import {
   deleteAlert,
   getStoredManageToken,
-  getTurnstileSiteKey,
   listAlerts,
   rearmAlert,
   requestManageLink,
@@ -23,16 +22,6 @@ const DESC =
   'Watch one Steam game and get an email when the price drops or a sale hits your target discount. Free, no account.'
 
 function ToolMain() {
-  const siteKey = getTurnstileSiteKey()
-  useEffect(() => {
-    if (!siteKey) return undefined
-    const s = document.createElement('script')
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
-    s.async = true
-    document.body.appendChild(s)
-    return () => s.remove()
-  }, [siteKey])
-
   return (
     <main className="CC__spt-page">
       <section className="CC__spt-hero">
@@ -48,9 +37,6 @@ function ToolMain() {
             </Link>
           </div>
           <AlertForm />
-          {siteKey ? (
-            <div className="cf-turnstile CC__spt-turnstile" data-sitekey={siteKey} />
-          ) : null}
         </div>
       </section>
     </main>
