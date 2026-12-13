@@ -1,0 +1,182 @@
+import type { Env } from './env'
+import { jsonResponse } from './cors'
+import { sb } from './supabase'
+import { getCircuitSnapshot } from './steam/circuit'
+import { runCron } from './cron'
+import { maskEmail } from './alerts'
+
+async function timingSafeEqual(a: string, b: string) {
+  const enc = new TextEncoder()
+  const aa = enc.encode(a)
+  const bb = enc.encode(b)
+  if (aa.length !== bb.length) {
+    crypto.subtle.digest('SHA-256', aa)
+    return false
+  }
+  const subtle = crypto.subtle as SubtleCrypto & {
+    timingSafeEqual?: (a: BufferSource, b: BufferSource) => boolean
+  }
+  if (typeof subtle.timingSafeEqual === 'function') {
+    return subtle.timingSafeEqual(aa, bb)
+  }
+  let diff = 0
+  for (let i = 0; i < aa.length; i += 1) diff |= aa[i] ^ bb[i]
+  return diff === 0
+}
+
+export async function requireAdmin(request: Request, env: Env, origin: string | null) {
+  const header = request.headers.get('Authorization') || ''
+  const token = header.replace(/^Bearer\s+/i, '')
+  const expected = env.ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER || ''
+  if (!expected || !(await timingSafeEqual(token, expected))) {
+    return jsonResponse({ error: 'Unauthorized' }, 401, origin)
+  }
+  return null
+}
+
+async function audit(env: Env, action: string, target?: string) {
+  await sb(env, 'admin_audit_log', {
+    method: 'POST',
+    body: JSON.stringify({ action, target: target || null }),
+  })
+}
+
+export async function handleAdmin(request: Request, env: Env, origin: string | null, path: string) {
+  const denied = await requireAdmin(request, env, origin)
+  if (denied) return denied
+
+  if (path === '/v1/admin/health' && request.method === 'GET') {
+    const runs = (await sb(env, 'cron_runs?select=*&order=id.desc&limit=10')) as unknown[]
+    return jsonResponse({ runs, circuit: await getCircuitSnapshot(env) }, 200, origin)
+  }
+
+  if (path === '/v1/admin/funnel' && request.method === 'GET') {
+    const created = (await sb(env, 'alerts?select=id,status,created_at')) as Array<{
+      status: string
+    }>
+    const counts = { created: created.length, pending: 0, active: 0, triggered: 0 }
+    for (const a of created) {
+      if (a.status === 'pending') counts.pending += 1
+      if (a.status === 'active') counts.active += 1
+      if (a.status === 'triggered') counts.triggered += 1
+    }
+    return jsonResponse(counts, 200, origin)
+  }
+
+  if (path === '/v1/admin/alerts' && request.method === 'GET') {
+    const rows = (await sb(
+      env,
+      'alerts?select=id,status,kind,threshold_cents,threshold_percent,country_code,created_at,appid,subscribers(email),apps(name)&order=created_at.desc&limit=200',
+    )) as Array<{
+      id: string
+      status: string
+      kind: string
+      threshold_cents: number | null
+      threshold_percent: number | null
+      country_code: string
+      created_at: string
+      appid: number
+      subscribers: { email: string }
+      apps: { name: string }
+    }>
+    return jsonResponse(
+      {
+        alerts: rows.map((r) => ({
+          ...r,
+          email: maskEmail(r.subscribers?.email || ''),
+        })),
+      },
+      200,
+      origin,
+    )
+  }
+
+  if (path.startsWith('/v1/admin/alerts/') && path.endsWith('/email') && request.method === 'GET') {
+    const id = path.split('/')[4]
+    const rows = (await sb(
+      env,
+      `alerts?id=eq.${id}&select=id,subscribers(email)`,
+    )) as Array<{ id: string; subscribers: { email: string } }>
+    await audit(env, 'unmask_email', id)
+    return jsonResponse({ email: rows[0]?.subscribers?.email || null }, 200, origin)
+  }
+
+  if (path === '/v1/admin/top-games' && request.method === 'GET') {
+    const rows = (await sb(env, 'alerts?select=appid,apps(name)&status=neq.deleted')) as Array<{
+      appid: number
+      apps: { name: string }
+    }>
+    const counts = new Map<number, { appid: number; name: string; n: number }>()
+    for (const r of rows) {
+      const cur = counts.get(r.appid) || { appid: r.appid, name: r.apps?.name || String(r.appid), n: 0 }
+      cur.n += 1
+      counts.set(r.appid, cur)
+    }
+    return jsonResponse({ games: [...counts.values()].sort((a, b) => b.n - a.n).slice(0, 20) }, 200, origin)
+  }
+
+  if (path === '/v1/admin/sources' && request.method === 'GET') {
+    const rows = (await sb(env, 'subscribers?select=source')) as Array<{ source: string | null }>
+    const counts: Record<string, number> = {}
+    for (const r of rows) {
+      const k = r.source || 'unknown'
+      counts[k] = (counts[k] || 0) + 1
+    }
+    return jsonResponse({ sources: counts }, 200, origin)
+  }
+
+  if (path === '/v1/admin/email' && request.method === 'GET') {
+    const rows = (await sb(env, 'notifications?select=kind,sent_at')) as Array<{
+      kind: string
+      sent_at: string
+    }>
+    const day = new Date().toISOString().slice(0, 10)
+    const month = day.slice(0, 7)
+    const today = rows.filter((r) => r.sent_at.startsWith(day)).length
+    const thisMonth = rows.filter((r) => r.sent_at.startsWith(month)).length
+    return jsonResponse(
+      { today, thisMonth, capDay: 100, capMonth: 3000, total: rows.length },
+      200,
+      origin,
+    )
+  }
+
+  if (path.startsWith('/v1/admin/alerts/') && request.method === 'DELETE') {
+    const id = path.split('/')[4]
+    await sb(env, `alerts?id=eq.${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status: 'deleted' }),
+    })
+    await audit(env, 'delete_alert', id)
+    return jsonResponse({ ok: true }, 200, origin)
+  }
+
+  if (path === '/v1/admin/unsubscribe' && request.method === 'POST') {
+    const body = (await request.json()) as { email?: string }
+    const email = String(body.email || '').trim().toLowerCase()
+    const subs = (await sb(
+      env,
+      `subscribers?email=eq.${encodeURIComponent(email)}&select=id`,
+    )) as Array<{ id: string }>
+    if (subs[0]) {
+      await sb(env, `alerts?subscriber_id=eq.${subs[0].id}&status=in.(pending,active)`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status: 'deleted' }),
+      })
+      await sb(env, `subscribers?id=eq.${subs[0].id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ unsubscribed_at: new Date().toISOString() }),
+      })
+    }
+    await audit(env, 'force_unsubscribe', email)
+    return jsonResponse({ ok: true }, 200, origin)
+  }
+
+  if (path === '/v1/admin/cron' && request.method === 'POST') {
+    const result = await runCron(env)
+    await audit(env, 'manual_cron')
+    return jsonResponse(result, 200, origin)
+  }
+
+  return jsonResponse({ error: 'Not found' }, 404, origin)
+}

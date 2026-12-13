@@ -1,0 +1,129 @@
+import type { Env } from './env'
+import { corsHeaders, jsonResponse } from './cors'
+import {
+  handleConfirm,
+  handleCreateAlert,
+  handleDeleteAlert,
+  handleListAlerts,
+  handleManageLink,
+  handleRearm,
+  handleResend,
+  handleUnsubscribe,
+} from './alerts'
+import { handleAdmin } from './admin'
+import { runCron } from './cron'
+import { cachedJson, getPrice, resolveQuery, searchStore } from './steam/client'
+
+function ccFrom(request: Request, url: URL) {
+  const q = url.searchParams.get('cc')
+  if (q) return q.toUpperCase().slice(0, 2)
+  return (request.cf?.country as string | undefined) || 'US'
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const origin = request.headers.get('Origin')
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: corsHeaders(origin) })
+    }
+    const url = new URL(request.url)
+    let path = url.pathname.replace(/\/+$/, '') || '/'
+    if (path.startsWith('/steam-price-tracker')) {
+      path = path.replace(/^\/steam-price-tracker/, '') || '/'
+    }
+
+    try {
+      if (path === '/' && request.method === 'GET') {
+        return jsonResponse({ ok: true, service: 'steam-price-tracker-api' }, 200, origin)
+      }
+      if (path === '/v1/health' && request.method === 'GET') {
+        let host = ''
+        try {
+          host = new URL(env.SUPABASE_URL_STEAM_PRICE_TRACKER || '').host
+        } catch {
+          host = ''
+        }
+        return jsonResponse(
+          {
+            ok: true,
+            supabaseHost: host,
+            hasServiceRole: Boolean(env.SUPABASE_SERVICE_ROLE_STEAM_PRICE_TRACKER),
+            hasResend: Boolean(env.RESEND_API_KEY_STEAM_PRICE_TRACKER),
+          },
+          200,
+          origin,
+        )
+      }
+      if (path === '/v1/search' && request.method === 'GET') {
+        const q = url.searchParams.get('q') || ''
+        const cc = ccFrom(request, url)
+        if (q.length < 2) return jsonResponse({ items: [] }, 200, origin)
+        const cacheReq = new Request(url.toString(), request)
+        const items = await cachedJson(cacheReq, 600, () => searchStore(env, q, cc))
+        return jsonResponse({ items }, 200, origin)
+      }
+
+      if (path === '/v1/price' && request.method === 'GET') {
+        const appid = Number(url.searchParams.get('appid'))
+        const cc = ccFrom(request, url)
+        if (!appid) return jsonResponse({ error: 'appid required' }, 400, origin)
+        const cacheReq = new Request(url.toString(), request)
+        const price = await cachedJson(cacheReq, 300, () => getPrice(env, appid, cc))
+        return jsonResponse({ price }, 200, origin)
+      }
+
+      if (path === '/v1/resolve' && request.method === 'GET') {
+        const q = url.searchParams.get('url') || url.searchParams.get('q') || ''
+        const cc = ccFrom(request, url)
+        const items = await resolveQuery(env, q, cc)
+        return jsonResponse({ items }, 200, origin)
+      }
+
+      if (path === '/v1/alerts' && request.method === 'POST') {
+        try {
+          return await handleCreateAlert(request, env, origin)
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : String(err)
+          console.log('[spt] create-alert', detail)
+          return jsonResponse({ error: 'Could not save that alert.' }, 500, origin)
+        }
+      }
+      if (path === '/v1/alerts' && request.method === 'GET') {
+        return handleListAlerts(url, env, origin)
+      }
+      if (path === '/v1/manage-link' && request.method === 'POST') {
+        return handleManageLink(request, env, origin)
+      }
+      if (path === '/v1/alerts/resend' && request.method === 'POST') {
+        return handleResend(request, env, origin)
+      }
+      const alertMatch = path.match(/^\/v1\/alerts\/([0-9a-f-]+)$/i)
+      if (alertMatch && request.method === 'DELETE') {
+        return handleDeleteAlert(alertMatch[1], url, env, origin)
+      }
+      const rearm = path.match(/^\/v1\/alerts\/([0-9a-f-]+)\/rearm$/i)
+      if (rearm && request.method === 'POST') {
+        return handleRearm(rearm[1], url, env, origin)
+      }
+      if (path === '/v1/confirm' && request.method === 'GET') {
+        return handleConfirm(url, env)
+      }
+      if (path === '/v1/unsubscribe' && request.method === 'GET') {
+        return handleUnsubscribe(url, env)
+      }
+      if (path.startsWith('/v1/admin')) {
+        return handleAdmin(request, env, origin, path)
+      }
+
+      return jsonResponse({ error: 'Not found' }, 404, origin)
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err)
+      console.log('[spt] error', detail)
+      return jsonResponse({ error: 'Server error' }, 500, origin)
+    }
+  },
+
+  async scheduled(_event: ScheduledEvent, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(runCron(env))
+  },
+}

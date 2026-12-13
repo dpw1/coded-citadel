@@ -294,6 +294,64 @@
               </button>
             </div>
           </div>
+
+          <div class="admin__sidebar-group" data-sidebar-group="stt">
+            <button
+              type="button"
+              class="admin__sidebar-group-head"
+              id="tab-stt"
+              aria-expanded="false"
+              aria-controls="sidebar-group-stt"
+              title="Audio to text"
+            >
+              <span class="admin__sidebar-icon" aria-hidden="true">AT</span>
+              <span class="admin__sidebar-group-label">Audio to text</span>
+              <span class="admin__sidebar-group-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="admin__sidebar-group-items" id="sidebar-group-stt" role="group" aria-label="Audio to text sections">
+              <button
+                type="button"
+                class="admin__subtab admin__sidebar-subitem admin__subtab--active"
+                role="tab"
+                aria-selected="true"
+                data-stt-subtab="requests"
+                id="stt-subtab-requests"
+              >
+                Requests
+              </button>
+              <button
+                type="button"
+                class="admin__subtab admin__sidebar-subitem"
+                role="tab"
+                aria-selected="false"
+                data-stt-subtab="test"
+                id="stt-subtab-test"
+              >
+                Test
+              </button>
+            </div>
+          </div>
+
+          <div class="admin__sidebar-group" data-sidebar-group="spt">
+            <button
+              type="button"
+              class="admin__sidebar-group-head"
+              id="tab-spt"
+              aria-expanded="false"
+              aria-controls="sidebar-group-spt"
+              title="Steam Price Tracker"
+            >
+              <span class="admin__sidebar-icon" aria-hidden="true">ST</span>
+              <span class="admin__sidebar-group-label">Steam Price Tracker</span>
+              <span class="admin__sidebar-group-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="admin__sidebar-group-items" id="sidebar-group-spt" role="group" aria-label="Steam Price Tracker">
+              <button type="button" class="admin__subtab admin__sidebar-subitem admin__subtab--active" role="tab" aria-selected="true" data-spt-subtab="health" id="spt-subtab-health">Health</button>
+              <button type="button" class="admin__subtab admin__sidebar-subitem" role="tab" aria-selected="false" data-spt-subtab="funnel" id="spt-subtab-funnel">Funnel</button>
+              <button type="button" class="admin__subtab admin__sidebar-subitem" role="tab" aria-selected="false" data-spt-subtab="alerts" id="spt-subtab-alerts">Alerts</button>
+              <button type="button" class="admin__subtab admin__sidebar-subitem" role="tab" aria-selected="false" data-spt-subtab="email" id="spt-subtab-email">Email</button>
+            </div>
+          </div>
         </nav>
       </aside>
 
@@ -1602,6 +1660,142 @@
         <pre class="admin__license-json" id="ivd-license-check-json" hidden></pre>
       </div>
     </section>
+
+    <section
+      class="admin__panel"
+      id="panel-stt"
+      role="tabpanel"
+      aria-labelledby="tab-stt"
+      hidden
+    >
+      <div id="stt-subpanel-requests" role="tabpanel" aria-labelledby="stt-subtab-requests">
+        <div class="admin__status" id="stt-status">Click Refresh to load requests.</div>
+
+        <div class="admin__panel-actions admin__panel-actions--with-url">
+          <span class="admin__panel-supabase-url" id="stt-supabase-url-label" title="Supabase project for audio-to-text"></span>
+          <label class="admin__filter-group">
+            <span class="admin__filter-label">Admin token</span>
+            <input type="password" id="stt-admin-token" class="admin__users-search" placeholder="Admin token" autocomplete="off" />
+          </label>
+          <button type="button" class="admin__btn admin__btn--outline" id="stt-token-save">Save</button>
+          <button type="button" class="admin__btn admin__btn--outline" id="stt-refresh">Refresh</button>
+        </div>
+
+        <div class="admin__kpis" id="stt-kpis">
+          <div class="admin__kpi">
+            <div class="admin__kpi-label">Total loaded</div>
+            <div class="admin__kpi-value" id="stt-kpi-total">0</div>
+          </div>
+          <div class="admin__kpi">
+            <div class="admin__kpi-label">Blocked IPs</div>
+            <div class="admin__kpi-value" id="stt-kpi-blocked">0</div>
+          </div>
+          <div class="admin__kpi">
+            <div class="admin__kpi-label">Last 24h</div>
+            <div class="admin__kpi-value" id="stt-kpi-24h">0</div>
+          </div>
+        </div>
+
+        <div class="admin__users-table-wrap" id="stt-table-wrap">
+          <table class="admin__users-table">
+            <thead>
+              <tr>
+                <th>when</th>
+                <th>ip</th>
+                <th>key</th>
+                <th>status</th>
+                <th class="admin__users-num">ms</th>
+                <th class="admin__users-num">bytes</th>
+                <th class="admin__users-num">chars</th>
+                <th>cf</th>
+                <th>error</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="stt-table-body"></tbody>
+          </table>
+        </div>
+        <p class="admin__status admin__status--empty" id="stt-empty" hidden>No requests yet.</p>
+      </div>
+
+      <div id="stt-subpanel-test" role="tabpanel" aria-labelledby="stt-subtab-test" hidden>
+        <p class="admin__note">
+          Upload an mp3 (or wav / webm / m4a) to call the transcribe function. Non-audio files are rejected locally and by the API.
+          The bundled sample works on <code>file://</code>.
+        </p>
+        <div class="admin__panel-actions admin__panel-actions--with-url">
+          <span class="admin__panel-supabase-url" id="stt-test-supabase-url-label" title="Transcribe Edge Function"></span>
+          <label class="admin__filter-group">
+            <span class="admin__filter-label">Transcribe API key</span>
+            <input type="password" id="stt-transcribe-key" class="admin__users-search" placeholder="sk_live_…" autocomplete="off" />
+          </label>
+          <button type="button" class="admin__btn admin__btn--outline" id="stt-transcribe-key-save">Save</button>
+        </div>
+        <form class="admin__gifts-form" id="stt-test-form">
+          <label class="admin__filter-group">
+            <span class="admin__filter-label">Audio file</span>
+            <input type="file" id="stt-test-file" accept="audio/mpeg,audio/mp3,audio/wav,audio/webm,audio/mp4,.mp3,.wav,.webm,.m4a" />
+          </label>
+          <button type="button" class="admin__btn admin__btn--outline" id="stt-test-sample">Use sample .mp3</button>
+          <button type="submit" class="admin__btn" id="stt-test-submit">Convert to text</button>
+        </form>
+        <p class="admin__status" id="stt-test-file-label"></p>
+        <audio id="stt-test-player" controls hidden></audio>
+        <p class="admin__status" id="stt-test-status">Choose a file or use the sample, then Convert to text.</p>
+        <pre class="admin__license-json" id="stt-test-result" hidden></pre>
+      </div>
+    </section>
+
+    <section class="admin__panel" id="panel-spt" role="tabpanel" aria-labelledby="tab-spt" hidden>
+      <div class="admin__panel-actions admin__panel-actions--with-url">
+        <span class="admin__panel-supabase-url" id="spt-api-url-label" title="Worker API"></span>
+        <label class="admin__filter-group">
+          <span class="admin__filter-label">Admin token</span>
+          <input type="password" id="spt-admin-token" class="admin__users-search" placeholder="Bearer token" autocomplete="off" />
+        </label>
+        <button type="button" class="admin__btn admin__btn--outline" id="spt-token-save">Save</button>
+        <button type="button" class="admin__btn admin__btn--outline" id="spt-refresh">Refresh</button>
+        <button type="button" class="admin__btn" id="spt-cron">Run cron</button>
+      </div>
+      <p class="admin__status" id="spt-status">Token is stored in sessionStorage only.</p>
+
+      <div id="spt-subpanel-health" role="tabpanel">
+        <h3>Health</h3>
+        <pre class="admin__license-json" id="spt-health-json">{}</pre>
+        <h3>Top games</h3>
+        <pre class="admin__license-json" id="spt-games-json">{}</pre>
+        <h3>Sources</h3>
+        <pre class="admin__license-json" id="spt-sources-json">{}</pre>
+      </div>
+      <div id="spt-subpanel-funnel" role="tabpanel" hidden>
+        <div class="admin__kpis">
+          <div class="admin__kpi"><div class="admin__kpi-label">Created</div><div class="admin__kpi-value" id="spt-kpi-created">0</div></div>
+          <div class="admin__kpi"><div class="admin__kpi-label">Pending</div><div class="admin__kpi-value" id="spt-kpi-pending">0</div></div>
+          <div class="admin__kpi"><div class="admin__kpi-label">Active</div><div class="admin__kpi-value" id="spt-kpi-active">0</div></div>
+          <div class="admin__kpi"><div class="admin__kpi-label">Triggered</div><div class="admin__kpi-value" id="spt-kpi-triggered">0</div></div>
+        </div>
+      </div>
+      <div id="spt-subpanel-alerts" role="tabpanel" hidden>
+        <div class="admin__users-table-wrap">
+          <table class="admin__users-table">
+            <thead>
+              <tr><th>game</th><th>condition</th><th>cc</th><th>status</th><th>created</th><th>email</th><th></th></tr>
+            </thead>
+            <tbody id="spt-alerts-body"></tbody>
+          </table>
+        </div>
+        <form class="admin__gifts-form" id="spt-unsub-form">
+          <label class="admin__filter-group">
+            <span class="admin__filter-label">Force-unsubscribe email</span>
+            <input type="email" id="spt-unsub-email" class="admin__users-search" />
+          </label>
+          <button type="submit" class="admin__btn admin__btn--outline">Unsubscribe</button>
+        </form>
+      </div>
+      <div id="spt-subpanel-email" role="tabpanel" hidden>
+        <pre class="admin__license-json" id="spt-email-json">{}</pre>
+      </div>
+    </section>
       </div>
     </div>
   </div>
@@ -1770,5 +1964,9 @@
   <script src="./ig-saved-posts-accounts.js"></script>
   <script src="./ivd-admin-config.js"></script>
   <script src="./ig-reels-insight-accounts.js"></script>
+  <script src="./stt-sample.js"></script>
+  <script src="./stt-admin.js"></script>
+  <script src="./spt-admin-config.js"></script>
+  <script src="./steam-price-tracker-admin.js"></script>
 </body>
 </html>

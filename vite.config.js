@@ -27,6 +27,7 @@ const PRIVACY_POLICY_SLUGS = [
   'dex',
   'bluesky-hide-repost',
   'youtube-captions-downloader',
+  'steam-price-tracker',
 ]
 
 const TERMS_OF_SERVICE_SLUGS = ['save-to-drive-chrome-extension', 'youtube-filter-pro']
@@ -72,6 +73,9 @@ function getPrerenderRoutes() {
     '/privacy-policies',
     '/links',
     '/image-search',
+    '/tools',
+    '/tools/steam-price-tracker',
+    '/privacy-policy/steam-price-tracker',
     '/scripts',
     ...(apps || []).map((app) => `/apps/${app.slug}`),
     ...pluginSlugs.map((slug) => `/davinci-resolve-plugins/${slug}`),
@@ -86,6 +90,42 @@ function getPrerenderRoutes() {
  * public/scripts/*.user.js shadows /scripts/* in Vite's static middleware,
  * so /scripts/my-slug 404s instead of the SPA. Rewrite extensionless slugs to index.html.
  */
+function steamPriceTrackerSearchProxyPlugin() {
+  const handle = async (req, res, next) => {
+    const raw = req.url || ''
+    const pathOnly = raw.split('?')[0] || ''
+    if (pathOnly !== '/__spt/search') {
+      next()
+      return
+    }
+    try {
+      const url = new URL(raw, 'http://localhost')
+      const q = url.searchParams.get('q') || ''
+      const cc = url.searchParams.get('cc') || 'US'
+      const steam = await fetch(
+        `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(q)}&cc=${encodeURIComponent(cc)}&l=en`,
+        { headers: { Accept: 'application/json' } },
+      )
+      const body = await steam.text()
+      res.statusCode = steam.ok ? 200 : steam.status
+      res.setHeader('Content-Type', 'application/json')
+      res.end(body)
+    } catch {
+      res.statusCode = 502
+      res.setHeader('Content-Type', 'application/json')
+      res.end(JSON.stringify({ items: [] }))
+    }
+  }
+  return {
+    name: 'steam-price-tracker-search-proxy',
+    configureServer(server) {
+      return () => {
+        server.middlewares.stack.unshift({ route: '', handle })
+      }
+    },
+  }
+}
+
 function scriptsHtmlFallbackPlugin() {
   const rewrite = (req, _res, next) => {
     const raw = req.url || ''
@@ -147,6 +187,7 @@ export default defineConfig(({ mode }) => {
   define,
   plugins: [
     scriptsHtmlFallbackPlugin(),
+    steamPriceTrackerSearchProxyPlugin(),
     react(),
     copyIndexTo404Plugin(),
     portfolioAnalyticsDevPlugin(),

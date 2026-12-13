@@ -1,0 +1,305 @@
+import { useEffect, useState } from 'react'
+import {
+  createAlert,
+  currencyForCountry,
+  fetchPrice,
+  formatMoney,
+  getStoredCountry,
+  getStoredEmail,
+  getTurnstileSiteKey,
+  localeForCountry,
+  searchGames,
+  setStoredCountry,
+  setStoredEmail,
+} from '../../lib/steamPriceTrackerApi'
+import GameSearchInput from './GameSearchInput'
+import RegionSelect from './RegionSelect'
+
+function defaultPriceThreshold(game) {
+  if (game?.final_cents == null) return ''
+  return String(Math.round(game.final_cents * 0.75))
+}
+
+function defaultDiscountThreshold(game) {
+  if (game?.discount_percent) return String(Math.max(game.discount_percent + 5, 25))
+  return '50'
+}
+
+function discountedCents(game, percent) {
+  const pct = Number(percent)
+  if (!Number.isFinite(pct) || pct <= 0) return null
+  const base = game?.initial_cents ?? game?.final_cents
+  if (base == null) return null
+  return Math.round(base * (1 - pct / 100))
+}
+
+export default function AlertForm() {
+  const [cc, setCc] = useState('US')
+  const [game, setGame] = useState(null)
+  const [kind, setKind] = useState('price')
+  const [priceCents, setPriceCents] = useState('')
+  const [percentOff, setPercentOff] = useState('50')
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState(null)
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    setEmail(getStoredEmail())
+    const storedCc = getStoredCountry()
+    if (storedCc) setCc(storedCc)
+  }, [])
+
+  useEffect(() => {
+    if (!game?.appid) return
+    let cancelled = false
+    const appid = game.appid
+    async function refreshPrice() {
+      try {
+        const data = await fetchPrice(appid, cc)
+        if (cancelled || !data.price) throw new Error('no price')
+        applyPrice(data.price)
+        return
+      } catch {
+        /* local Steam search fallback */
+      }
+      try {
+        const data = await searchGames(String(appid), cc)
+        const hit = data.items?.find((item) => item.appid === appid)
+        if (!cancelled && hit) applyPrice(hit)
+      } catch {
+        /* keep current cents, new currency symbol */
+      }
+    }
+    function applyPrice(p) {
+      setGame((g) => (g && g.appid === p.appid ? { ...g, ...p } : g))
+      if (p.final_cents != null) {
+        setPriceCents(String(Math.round(p.final_cents * 0.75)))
+      }
+    }
+    void refreshPrice()
+    return () => {
+      cancelled = true
+    }
+  }, [game?.appid, cc])
+
+  function changeCountry(next) {
+    setCc(next)
+    setStoredCountry(next)
+    const currency = currencyForCountry(next)
+    setGame((g) => (g ? { ...g, currency, country_code: next } : g))
+  }
+
+  function choosePrice() {
+    setKind('price')
+  }
+
+  function chooseDiscount() {
+    setKind('discount')
+  }
+
+  async function submit(extra = {}) {
+    if (!game?.appid) return
+    setBusy(true)
+    setStatus(null)
+    try {
+      const body = {
+        email,
+        appid: game.appid,
+        cc,
+        kind,
+        threshold: kind === 'price' ? Number(priceCents) : Number(percentOff),
+        source: 'website',
+        ...extra,
+      }
+      const siteKey = getTurnstileSiteKey()
+      if (siteKey && window.turnstile) {
+        body.turnstileToken = window.turnstile.getResponse?.() || undefined
+      }
+      const data = await createAlert(body)
+      setStoredEmail(email)
+      setStoredCountry(cc)
+      setStatus(data)
+    } catch (err) {
+      setStatus({ error: err.message })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const currency = currencyForCountry(cc) || game?.currency || 'USD'
+  const moneyLocale = localeForCountry(cc)
+  const offCents = discountedCents(game, percentOff)
+  const resultLine =
+    kind === 'discount' && Number(percentOff) > 0
+      ? `Email me when it’s ${percentOff}% off${offCents != null ? ` (${formatMoney(offCents, currency, moneyLocale)})` : ''}`
+      : kind === 'price' && Number(priceCents) > 0
+        ? `Email me when it’s ${formatMoney(Number(priceCents), currency, moneyLocale)} or less`
+        : 'Email me when it hits'
+
+  return (
+    <form
+      className={`CC__spt-form${game ? ' is-ready' : ''}`}
+      onSubmit={(e) => {
+        e.preventDefault()
+        void submit()
+      }}
+    >
+      <GameSearchInput
+        cc={cc}
+        selected={game}
+        onSelect={(item) => {
+          setGame(item)
+          setStatus(null)
+          setKind('price')
+          setPercentOff(defaultDiscountThreshold(item))
+          if (item?.final_cents != null) {
+            setPriceCents(String(Math.round(item.final_cents * 0.75)))
+          }
+        }}
+        onClear={() => {
+          setGame(null)
+          setPriceCents('')
+          setPercentOff('50')
+          setStatus(null)
+        }}
+      />
+
+      {game ? (
+        <div className="CC__spt-setup">
+          <div className="CC__spt-choices" role="radiogroup" aria-label="When to email you">
+            <div
+              className={`CC__spt-choice${kind === 'price' ? ' is-on' : ''}`}
+              onClick={choosePrice}
+            >
+              <div className="CC__spt-choice-line">
+                <input
+                  type="radio"
+                  name="spt-kind"
+                  checked={kind === 'price'}
+                  onChange={choosePrice}
+                  aria-label="Alert when priced at"
+                />
+                <span>Email me at or below</span>
+              </div>
+              <div className="CC__spt-choice-fields" onClick={(e) => e.stopPropagation()}>
+                <input
+                  className="CC__input CC__spt-inline"
+                  inputMode="decimal"
+                  aria-label={`Target price in ${currency}`}
+                  value={priceCents ? (Number(priceCents) / 100).toString() : ''}
+                  onFocus={choosePrice}
+                  onChange={(e) => {
+                    choosePrice()
+                    const n = Number.parseFloat(e.target.value)
+                    setPriceCents(Number.isFinite(n) ? String(Math.round(n * 100)) : '')
+                  }}
+                  required={kind === 'price'}
+                />
+                <RegionSelect value={cc} onChange={changeCountry} />
+              </div>
+            </div>
+
+            <div
+              className={`CC__spt-choice${kind === 'discount' ? ' is-on' : ''}`}
+              onClick={chooseDiscount}
+            >
+              <div className="CC__spt-choice-line">
+                <input
+                  type="radio"
+                  name="spt-kind"
+                  checked={kind === 'discount'}
+                  onChange={chooseDiscount}
+                  aria-label="Alert when percent off"
+                />
+                <span>Email me when it’s</span>
+              </div>
+              <div className="CC__spt-choice-fields" onClick={(e) => e.stopPropagation()}>
+                <input
+                  className="CC__input CC__spt-inline CC__spt-inline--pct"
+                  inputMode="numeric"
+                  aria-label="Discount percent"
+                  value={percentOff}
+                  onFocus={chooseDiscount}
+                  onChange={(e) => {
+                    chooseDiscount()
+                    setPercentOff(e.target.value.replace(/[^\d]/g, '').slice(0, 3))
+                  }}
+                  required={kind === 'discount'}
+                />
+                <span>% off</span>
+                {offCents != null ? (
+                  <em className="CC__spt-choice-eq">
+                    ({formatMoney(offCents, currency, moneyLocale)})
+                  </em>
+                ) : null}
+              </div>
+            </div>
+          </div>
+
+          <p className="CC__spt-result" aria-live="polite">
+            {resultLine}
+          </p>
+
+          <div className="CC__spt-mail">
+            <input
+              id="spt-email"
+              className="CC__input"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+              placeholder="Email"
+              aria-label="Email"
+            />
+            <button className="CC__btn CC__btn--primary CC__spt-submit" type="submit" disabled={busy}>
+              {busy ? 'Sending…' : 'Confirm'}
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {status?.alreadyAtTarget ? (
+        <p className="CC__spt-banner" role="status">
+          It’s already there.{' '}
+          <a href={status.storeUrl} target="_blank" rel="noreferrer">
+            Open Steam
+          </a>
+        </p>
+      ) : null}
+
+      {status?.occupied && !status.alreadyAtTarget ? (
+        <div className="CC__spt-banner" role="status">
+          <p>You’re watching {status.current?.name || status.current?.apps?.name}.</p>
+          <button type="button" className="CC__btn CC__btn--primary" onClick={() => void submit({ replace: true })}>
+            Track this instead
+          </button>
+        </div>
+      ) : null}
+
+      {status?.duplicate ? (
+        <p className="CC__spt-banner" role="status">
+          Already watching this. Change the target and send again.
+        </p>
+      ) : null}
+
+      {status?.ok && !status.occupied && !status.alreadyAtTarget ? (
+        <div className="CC__spt-banner" role="status">
+          {status.immediate ? (
+            <p>Watching. We’ll email {email}.</p>
+          ) : (
+            <p>
+              Confirm <strong>{email}</strong> — the alert isn’t active yet.
+            </p>
+          )}
+        </div>
+      ) : null}
+
+      {status?.error ? (
+        <p className="CC__spt-error" role="alert">
+          {status.error}
+        </p>
+      ) : null}
+    </form>
+  )
+}

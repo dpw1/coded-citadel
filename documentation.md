@@ -340,6 +340,12 @@ Shared filter chips on index: `HomeFilterChips.jsx` + `HomeExtensionCategoryIcon
 
 ---
 
+## Steam Price Tracker (`/tools/steam-price-tracker`)
+
+Website SaaS (no extension in this repo). Worker: **`workers/steam-price-tracker-api/`**. Schema: **`supabase/steam-price-tracker.sql`**. Isolated accounts — env names `*_STEAM_PRICE_TRACKER` / `VITE_STEAM_PRICE_TRACKER_API_URL`. Setup: **`supabase/README-steam-price-tracker.md`**. Admin: `admin/` sidebar **Steam Price Tracker** (Worker bearer token in `sessionStorage`, not a Supabase anon key).
+
+---
+
 ## Image search (`/image-search`)
 
 Reverse-image upload/URL tool: `src/pages/ImageSearchPage.jsx`, `src/components/imageSearch/`. **`/reverse-image-search`** redirects here.

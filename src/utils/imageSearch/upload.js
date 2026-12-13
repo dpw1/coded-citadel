@@ -33,7 +33,7 @@ async function uploadViaSupabase(file) {
     .from(IMAGE_SEARCH_STORAGE_BUCKET)
     .upload(path, normalized, {
       contentType: normalized.type,
-      cacheControl: 'max-age=900',
+      cacheControl: 'max-age=300',
       upsert: false,
     })
 
@@ -113,7 +113,7 @@ async function uploadViaWorker(file, presignUrl) {
 }
 
 /**
- * Upload file and return a URL search engines can fetch (15-minute TTL).
+ * Upload file and return a URL search engines can fetch (5-minute TTL).
  * Uses Supabase Storage when configured, else Cloudflare Worker presign.
  */
 export async function uploadFile(file) {

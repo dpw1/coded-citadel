@@ -1,0 +1,20 @@
+name = "steam-price-tracker-api"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+# Dedicated Cloudflare account for this tool. Replace after you create it.
+# Do not copy image-search or other Coded Citadel account IDs.
+account_id = "51bfc0051ac2a655542bea10340cfc93"
+
+[[kv_namespaces]]
+binding = "STEAM_PRICE_TRACKER_KV"
+id = "92e2642dbbd846b0b4a6f6741d408e0d"
+
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+SITE_ORIGIN_STEAM_PRICE_TRACKER = "https://codedcitadel.com"
+API_ORIGIN_STEAM_PRICE_TRACKER = "https://steam-price-tracker-api.codedcitadel-51b.workers.dev"
+FROM_EMAIL_STEAM_PRICE_TRACKER = "Steam Price Tracker <alerts@mail.codedcitadel.com>"
+USER_AGENT_STEAM_PRICE_TRACKER = "CodedCitadel-SteamPriceTracker/1.0 (+https://codedcitadel.com/tools/steam-price-tracker)"

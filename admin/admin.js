@@ -552,7 +552,7 @@ try {
 }
 
 const VALID_FILTERS = new Set(['all', 'unread', 'read'])
-const VALID_TABS = new Set(['feedback', 'yt', 'idme', 'isp', 'ge', 'ivd'])
+const VALID_TABS = new Set(['feedback', 'yt', 'idme', 'isp', 'ge', 'ivd', 'stt', 'spt'])
 const VALID_YT_SUBTABS = new Set([
   'analytics',
   'presets-analytics',
@@ -566,6 +566,8 @@ const VALID_IDME_SUBTABS = new Set(['users', 'gifts'])
 const VALID_ISP_SUBTABS = new Set(['gifts'])
 const VALID_GE_SUBTABS = new Set(['users', 'gifts'])
 const VALID_IVD_SUBTABS = new Set(['gifts', 'check-license'])
+const VALID_STT_SUBTABS = new Set(['requests', 'test'])
+const VALID_SPT_SUBTABS = new Set(['health', 'funnel', 'alerts', 'email'])
 const YT_CHART_KEYS = [
   'features',
   'featureDaily',
@@ -766,6 +768,28 @@ function getIvdSubTab() {
 function setIvdSubTab(value) {
   const next = VALID_IVD_SUBTABS.has(value) ? value : 'gifts'
   settings.set('ivdSubTab', next)
+  return next
+}
+
+function getSttSubTab() {
+  const value = settings.get('sttSubTab')
+  return VALID_STT_SUBTABS.has(value) ? value : 'requests'
+}
+
+function setSttSubTab(value) {
+  const next = VALID_STT_SUBTABS.has(value) ? value : 'requests'
+  settings.set('sttSubTab', next)
+  return next
+}
+
+function getSptSubTab() {
+  const value = settings.get('sptSubTab')
+  return VALID_SPT_SUBTABS.has(value) ? value : 'health'
+}
+
+function setSptSubTab(value) {
+  const next = VALID_SPT_SUBTABS.has(value) ? value : 'health'
+  settings.set('sptSubTab', next)
   return next
 }
 
@@ -1338,6 +1362,15 @@ function currentAdminPath() {
     if (sub === 'check-license') return '/ig-reels-insight/check-license'
     return '/ig-reels-insight/gifts'
   }
+  if (tab === 'stt') {
+    const sub = getSttSubTab()
+    if (sub === 'test') return '/audio-to-text/test'
+    return '/audio-to-text'
+  }
+  if (tab === 'spt') {
+    const sub = getSptSubTab()
+    return `/steam-price-tracker/${sub}`
+  }
   return '/admin'
 }
 
@@ -1421,6 +1454,21 @@ function parseAdminPath(hash) {
   ) {
     return { tab: 'ivd', sub: 'check-license' }
   }
+  if (
+    clean === 'audio-to-text' ||
+    clean === 'audio-to-text/requests' ||
+    clean === 'stt' ||
+    clean === 'stt/requests'
+  ) {
+    return { tab: 'stt', sub: 'requests' }
+  }
+  if (clean === 'audio-to-text/test' || clean === 'stt/test') {
+    return { tab: 'stt', sub: 'test' }
+  }
+  if (clean.startsWith('steam-price-tracker')) {
+    const sub = clean.split('/')[1] || 'health'
+    return { tab: 'spt', sub: VALID_SPT_SUBTABS.has(sub) ? sub : 'health' }
+  }
   return null
 }
 
@@ -1435,6 +1483,8 @@ function applyAdminRouteFromUrl() {
     else if (parsed.tab === 'isp' && parsed.sub) setIspSubTab(parsed.sub)
     else if (parsed.tab === 'ge' && parsed.sub) setGeSubTab(parsed.sub)
     else if (parsed.tab === 'ivd' && parsed.sub) setIvdSubTab(parsed.sub)
+    else if (parsed.tab === 'stt' && parsed.sub) setSttSubTab(parsed.sub)
+    else if (parsed.tab === 'spt' && parsed.sub) setSptSubTab(parsed.sub)
     else if (parsed.sub) setYtSubTab(parsed.sub)
     switchTab(parsed.tab, { persist: true, skipUrl: true })
   } finally {
@@ -1479,6 +1529,10 @@ function switchTab(tab, { persist = true, skipUrl = false } = {}) {
   if (panelGe) panelGe.hidden = active !== 'ge'
   const panelIvd = document.getElementById('panel-ivd')
   if (panelIvd) panelIvd.hidden = active !== 'ivd'
+  const panelStt = document.getElementById('panel-stt')
+  if (panelStt) panelStt.hidden = active !== 'stt'
+  const panelSpt = document.getElementById('panel-spt')
+  if (panelSpt) panelSpt.hidden = active !== 'spt'
 
   if (active === 'yt') {
     applyYtSubTab()
@@ -1494,6 +1548,12 @@ function switchTab(tab, { persist = true, skipUrl = false } = {}) {
   }
   if (active === 'ivd') {
     applyIvdSubTab()
+  }
+  if (active === 'stt') {
+    applySttSubTab()
+  }
+  if (active === 'spt') {
+    applySptSubTab()
   }
   updateSharedSupabaseUrlLabels()
   if (typeof window.GeAdminAccounts?.updateSupabaseLabel === 'function') {
@@ -1630,6 +1690,38 @@ function applyGeSubTab() {
       setTimeout(loadGifts, 0)
     })
   }
+}
+
+function applySttSubTab() {
+  const sub = getSttSubTab()
+  document.querySelectorAll('[data-stt-subtab]').forEach((btn) => {
+    const isActive = btn.dataset.sttSubtab === sub
+    btn.classList.toggle('admin__subtab--active', isActive)
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false')
+  })
+  const requests = document.getElementById('stt-subpanel-requests')
+  const test = document.getElementById('stt-subpanel-test')
+  if (requests) requests.hidden = sub !== 'requests'
+  if (test) test.hidden = sub !== 'test'
+  if (sub === 'requests') {
+    document.dispatchEvent(new CustomEvent('stt-requests-show'))
+  }
+  syncAdminUrl()
+}
+
+function applySptSubTab() {
+  const sub = getSptSubTab()
+  document.querySelectorAll('[data-spt-subtab]').forEach((btn) => {
+    const isActive = btn.dataset.sptSubtab === sub
+    btn.classList.toggle('admin__subtab--active', isActive)
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false')
+  })
+  ;['health', 'funnel', 'alerts', 'email'].forEach((name) => {
+    const el = document.getElementById(`spt-subpanel-${name}`)
+    if (el) el.hidden = name !== sub
+  })
+  document.dispatchEvent(new CustomEvent('spt-panel-show'))
+  syncAdminUrl()
 }
 
 function applyIvdSubTab() {
@@ -6456,6 +6548,22 @@ document.querySelectorAll('[data-ivd-subtab]').forEach((btn) => {
     switchTab('ivd')
     setIvdSubTab(btn.dataset.ivdSubtab)
     applyIvdSubTab()
+  })
+})
+
+document.querySelectorAll('[data-stt-subtab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    switchTab('stt')
+    setSttSubTab(btn.dataset.sttSubtab)
+    applySttSubTab()
+  })
+})
+
+document.querySelectorAll('[data-spt-subtab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    switchTab('spt')
+    setSptSubTab(btn.dataset.sptSubtab)
+    applySptSubTab()
   })
 })
 

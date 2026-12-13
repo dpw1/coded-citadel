@@ -14,6 +14,8 @@ const APPS_DROPDOWN_LINKS = [
 ]
 
 const TOOLS_DROPDOWN_LINKS = [
+  { to: '/tools', label: 'All tools' },
+  { to: '/tools/steam-price-tracker', label: 'Steam price tracker' },
   { to: '/image-search', label: 'Image search' },
   { to: '/scripts', label: 'Userscripts' },
 ]
@@ -68,6 +70,9 @@ export default function SiteHeader() {
   const aboutSectionActive = isHome && hash === '#about'
   const aboutNavActive = blogNavActive || aboutSectionActive
   const toolsNavActive =
+    pathname === '/tools' ||
+    pathname.startsWith('/tools/') ||
+    pathname === '/my-alerts' ||
     pathname === '/image-search' ||
     pathname === '/reverse-image-search' ||
     isScriptsPath(pathname)

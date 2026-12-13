@@ -1,0 +1,467 @@
+.CC__spt-page {
+  padding-bottom: var(--CC__space-md);
+  min-width: 0;
+}
+
+.CC__spt-hero {
+  position: relative;
+  overflow: visible;
+  padding: 2rem 0 3rem;
+}
+
+@media (min-width: 960px) {
+  .CC__spt-hero {
+    padding-top: 4.5rem;
+  }
+}
+
+.CC__spt-hero-gradient {
+  pointer-events: none;
+  position: absolute;
+  inset: -4rem 0 auto;
+  height: 12rem;
+  background: linear-gradient(to bottom, rgba(255, 153, 0, 0.07), transparent);
+}
+
+.CC__spt-hero-inner,
+.CC__spt-manage {
+  position: relative;
+}
+
+.CC__spt-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.CC__spt-title {
+  font-family: var(--CC__font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.CC__spt-intro {
+  margin: 0.4rem 0 0;
+  color: var(--CC__color-text-muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.CC__spt-manage-link {
+  color: var(--CC__color-text-muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.CC__spt-manage-link:hover {
+  color: var(--CC__color-text-main);
+}
+
+.CC__spt-manage {
+  padding: 1.5rem 0 2.5rem;
+}
+
+.CC__spt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.CC__spt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.CC__spt-search {
+  position: relative;
+  z-index: 4;
+}
+
+.CC__spt-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 3.15rem;
+  padding: 0.85rem 1.1rem;
+  font-size: 1.05rem;
+  border-radius: 12px;
+}
+
+.CC__spt-picked {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 0.35rem 0;
+}
+
+.CC__spt-picked img {
+  width: 112px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.CC__spt-picked-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.CC__spt-picked-copy strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.CC__spt-picked-copy span {
+  display: block;
+  color: var(--CC__color-text-muted);
+  font-size: 0.85rem;
+}
+
+.CC__spt-steamdb {
+  display: inline-block;
+  margin-top: 0.2rem;
+  color: var(--CC__color-text-muted);
+  font-size: 0.8rem;
+}
+
+.CC__spt-steamdb:hover {
+  color: var(--CC__color-text-main);
+}
+
+.CC__spt-picked-clear {
+  border: 0;
+  background: transparent;
+  color: var(--CC__color-text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0.35rem 0.2rem;
+}
+
+.CC__spt-picked-clear:hover {
+  color: var(--CC__color-text-main);
+}
+
+.CC__spt-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.CC__spt-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.CC__spt-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--CC__color-border);
+  border-radius: 12px;
+  background: var(--CC__color-bg-card);
+  cursor: pointer;
+  color: var(--CC__color-text-muted);
+}
+
+.CC__spt-choice.is-on {
+  border-color: var(--CC__color-primary-ring, #f90);
+  background: var(--CC__color-primary-subtle, rgba(255, 153, 0, 0.08));
+  color: var(--CC__color-text-main);
+  box-shadow: 0 0 0 1px var(--CC__color-primary-ring, #f90);
+}
+
+.CC__spt-choice-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.CC__spt-choice-line > input[type='radio'] {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  display: block;
+}
+
+.CC__spt-choice.is-on > .CC__spt-choice-line > input[type='radio'] {
+  border-color: #f90;
+  background: radial-gradient(circle at center, #f90 0 0.28rem, transparent 0.3rem);
+}
+
+.CC__spt-choice-line > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  min-width: 0;
+  font-size: 1.02rem;
+  line-height: 1.125rem;
+}
+
+.CC__spt-choice-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: calc(1.125rem + 0.65rem);
+}
+
+.CC__spt-inline {
+  width: 5.5rem !important;
+  min-height: 2.35rem !important;
+  padding: 0.3rem 0.55rem !important;
+  text-align: center;
+  font-weight: 600;
+}
+
+.CC__spt-inline--pct {
+  width: 3.75rem !important;
+}
+
+.CC__spt-choice-eq {
+  font-style: normal;
+  color: var(--CC__color-text-muted);
+  font-weight: 600;
+}
+
+.CC__spt-result {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.CC__spt-mail {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 720px) {
+  .CC__spt-mail {
+    grid-template-columns: minmax(12rem, 1fr) auto;
+    align-items: stretch;
+  }
+}
+
+.CC__spt-field,
+.CC__spt-region {
+  position: relative;
+  min-width: 0;
+}
+
+.CC__spt-form .CC__input,
+.CC__spt-region-btn {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+}
+
+.CC__spt-region-btn {
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  width: auto;
+  min-width: 5.5rem;
+}
+
+.CC__spt-region-btn img,
+.CC__spt-region-menu .CC__spt-dropdown-item img {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.CC__spt-target {
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--CC__color-border);
+  border-radius: var(--CC__radius-lg);
+  overflow: hidden;
+  background: var(--CC__color-bg-base);
+}
+
+.CC__spt-target .CC__input {
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+  flex: 1;
+  box-shadow: none;
+}
+
+.CC__spt-seg {
+  display: flex;
+  flex-shrink: 0;
+  border-right: 1px solid var(--CC__color-border);
+}
+
+.CC__spt-seg button {
+  width: 2.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--CC__color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.CC__spt-seg button + button {
+  border-left: 1px solid var(--CC__color-border);
+}
+
+.CC__spt-seg button.is-on {
+  background: var(--CC__color-primary-soft);
+  color: var(--CC__color-text-main);
+}
+
+.CC__spt-submit {
+  white-space: nowrap;
+  min-height: 2.75rem;
+}
+
+.CC__spt-dropdown {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0.25rem 0;
+  position: absolute;
+  z-index: 12;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--CC__color-bg-elevated);
+  border: 1px solid var(--CC__color-border-glow);
+  border-radius: 12px;
+  max-height: 20rem;
+  overflow: auto;
+  box-shadow: var(--CC__shadow-lg);
+}
+
+.CC__spt-region-menu {
+  min-width: 14rem;
+  right: auto;
+}
+
+.CC__spt-dropdown-status {
+  padding: 0.6rem 0.9rem;
+  color: var(--CC__color-text-muted);
+  font-size: 0.85rem;
+}
+
+.CC__spt-dropdown-item {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+}
+
+.CC__spt-dropdown-item.is-active,
+.CC__spt-dropdown-item:hover {
+  background: var(--CC__color-primary-soft);
+}
+
+.CC__spt-dropdown-item img {
+  width: 72px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.CC__spt-dropdown-item small {
+  display: block;
+  color: var(--CC__color-text-muted);
+}
+
+.CC__spt-banner {
+  background: var(--CC__color-primary-subtle);
+  border: 1px solid var(--CC__color-primary-ring);
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--CC__radius-md);
+  font-size: 0.9rem;
+}
+
+.CC__spt-banner p {
+  margin: 0 0 0.4rem;
+}
+
+.CC__spt-error {
+  color: var(--CC__color-danger);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.CC__spt-turnstile {
+  margin-top: 0.75rem;
+}
+
+.CC__spt-lead,
+.CC__spt-hint,
+.CC__spt-footer-links {
+  color: var(--CC__color-text-muted);
+  font-size: 0.85rem;
+}
+
+.CC__spt-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.CC__spt-row {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.CC__spt-row img {
+  width: 120px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--CC__radius);
+  flex-shrink: 0;
+}
+
+.CC__spt-row-body {
+  min-width: 0;
+}
+
+.CC__spt-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}

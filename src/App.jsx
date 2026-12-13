@@ -22,6 +22,8 @@ import AffiliatePage from './pages/AffiliatePage'
 import LinksPage from './pages/LinksPage'
 import GuidesPage from './pages/GuidesPage'
 import ImageSearchPage from './pages/ImageSearchPage'
+import ToolsIndexPage from './pages/ToolsIndexPage'
+import SteamPriceTrackerPage from './pages/SteamPriceTrackerPage'
 import ScriptsIndexPage from './pages/ScriptsIndexPage'
 import ScriptLandingPage from './pages/ScriptLandingPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -89,6 +91,24 @@ function AppRoutes() {
         <Route path="/links" element={<LinksPage />} />
         <Route path="/guides" element={<GuidesPage />} />
         <Route path="/guides/:slug" element={<GuidesPage />} />
+        <Route path="/tools" element={<ToolsIndexPage />} />
+        <Route path="/tools/steam-price-tracker" element={<SteamPriceTrackerPage view="tool" />} />
+        <Route
+          path="/tools/steam-price-tracker/alerts"
+          element={<SteamPriceTrackerPage view="alerts" />}
+        />
+        <Route
+          path="/tools/steam-price-tracker/manage"
+          element={<SteamPriceTrackerPage view="alerts" />}
+        />
+        <Route
+          path="/tools/steam-price-tracker/confirmed"
+          element={<SteamPriceTrackerPage view="confirmed" />}
+        />
+        <Route
+          path="/my-alerts"
+          element={<Navigate to="/tools/steam-price-tracker/alerts" replace />}
+        />
         <Route path="/image-search" element={<ImageSearchPage />} />
         <Route path="/scripts" element={<ScriptsIndexPage />} />
         <Route path="/scripts/:slug" element={<ScriptLandingPage />} />

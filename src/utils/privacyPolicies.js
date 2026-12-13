@@ -12,6 +12,7 @@ import DexPrivacyContent from '../content/privacy/dex'
 import BlueskyHideRepostPrivacyContent from '../content/privacy/bluesky-hide-repost'
 import YoutubeCommentsPrivacyContent from '../content/privacy/youtube-comments'
 import YoutubeCaptionsDownloaderPrivacyContent from '../content/privacy/youtube-captions-downloader'
+import SteamPriceTrackerPrivacyContent from '../content/privacy/steam-price-tracker'
 
 const PRIVACY_POLICIES = {
   'ai-bookmark': {
@@ -109,6 +110,12 @@ const PRIVACY_POLICIES = {
     lastUpdated: 'December 10, 2026',
     contact: 'CodedCitadel@gmail.com',
     Content: YoutubeCaptionsDownloaderPrivacyContent,
+  },
+  'steam-price-tracker': {
+    appName: 'Steam Price Tracker',
+    lastUpdated: 'December 13, 2026',
+    contact: 'CodedCitadel@gmail.com',
+    Content: SteamPriceTrackerPrivacyContent,
   },
 }
 

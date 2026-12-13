@@ -1,7 +1,7 @@
 export const MAX_BYTES = 15 * 1024 * 1024
 export const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif']
 export const ACCEPT_ATTR = ALLOWED_TYPES.join(',')
-export const LINK_TTL_MS = 15 * 60 * 1000
+export const LINK_TTL_MS = 5 * 60 * 1000
 
 export const STATUSES = {
   uploading: 'Uploading…',
@@ -77,7 +77,7 @@ export function presignUploadUrl() {
 
 /** Supabase Storage bucket (private; signed URLs for engines). */
 export const IMAGE_SEARCH_STORAGE_BUCKET = 'image-search-uploads'
-export const LINK_TTL_SECONDS = 900
+export const LINK_TTL_SECONDS = 300
 
 export function getSupabaseUrl() {
   const raw = import.meta.env.VITE_SUPABASE_URL

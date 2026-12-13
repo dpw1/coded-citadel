@@ -36,6 +36,7 @@ const PRIVACY_POLICY_SLUGS = [
   'youtube-comments',
   'youtube-comments-exporter',
   'youtube-captions-downloader',
+  'steam-price-tracker',
 ]
 
 /** Keep in sync with src/utils/termsOfService.js */
@@ -170,6 +171,16 @@ function main() {
     }),
     urlEntry(`${SITE_URL}/image-search`, {
       changefreq: 'monthly',
+      priority: '0.85',
+      lastmod: defaultLastmod,
+    }),
+    urlEntry(`${SITE_URL}/tools`, {
+      changefreq: 'weekly',
+      priority: '0.8',
+      lastmod: defaultLastmod,
+    }),
+    urlEntry(`${SITE_URL}/tools/steam-price-tracker`, {
+      changefreq: 'weekly',
       priority: '0.85',
       lastmod: defaultLastmod,
     }),
