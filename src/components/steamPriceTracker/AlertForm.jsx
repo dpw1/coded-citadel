@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   createAlert,
   currencyForCountry,
@@ -25,6 +25,28 @@ function defaultDiscountThreshold(game) {
   return '50'
 }
 
+function loadTurnstileScript() {
+  if (typeof window === 'undefined') return Promise.resolve()
+  if (window.turnstile) return Promise.resolve()
+  if (window.__sptTurnstileLoader) return window.__sptTurnstileLoader
+  window.__sptTurnstileLoader = new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[data-spt-turnstile]')
+    if (existing) {
+      existing.addEventListener('load', () => resolve())
+      existing.addEventListener('error', () => reject(new Error('Turnstile failed to load')))
+      return
+    }
+    const s = document.createElement('script')
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+    s.async = true
+    s.dataset.sptTurnstile = '1'
+    s.onload = () => resolve()
+    s.onerror = () => reject(new Error('Turnstile failed to load'))
+    document.head.appendChild(s)
+  })
+  return window.__sptTurnstileLoader
+}
+
 function discountedCents(game, percent) {
   const pct = Number(percent)
   if (!Number.isFinite(pct) || pct <= 0) return null
@@ -43,6 +65,8 @@ export default function AlertForm() {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState(null)
   const [busy, setBusy] = useState(false)
+  const turnstileBox = useRef(null)
+  const turnstileId = useRef('')
 
   useEffect(() => {
     setEmail(getStoredEmail())
@@ -51,14 +75,35 @@ export default function AlertForm() {
   }, [])
 
   useEffect(() => {
-    if (!siteKey) return undefined
-    const s = document.createElement('script')
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
-    s.async = true
-    s.defer = true
-    document.body.appendChild(s)
-    return () => s.remove()
-  }, [siteKey])
+    if (!siteKey || !game) return undefined
+    let cancelled = false
+    void loadTurnstileScript().then(() => {
+      if (cancelled || !turnstileBox.current || !window.turnstile) return
+      if (turnstileId.current) {
+        try {
+          window.turnstile.remove(turnstileId.current)
+        } catch {
+          /* ignore */
+        }
+        turnstileId.current = ''
+      }
+      turnstileId.current = window.turnstile.render(turnstileBox.current, {
+        sitekey: siteKey,
+        action: 'spt-alert',
+      })
+    })
+    return () => {
+      cancelled = true
+      if (turnstileId.current && window.turnstile) {
+        try {
+          window.turnstile.remove(turnstileId.current)
+        } catch {
+          /* ignore */
+        }
+      }
+      turnstileId.current = ''
+    }
+  }, [siteKey, game?.appid])
 
   useEffect(() => {
     if (!game?.appid) return
@@ -122,9 +167,8 @@ export default function AlertForm() {
         source: 'website',
         ...extra,
       }
-      const siteKey = getTurnstileSiteKey()
-      if (siteKey && window.turnstile) {
-        body.turnstileToken = window.turnstile.getResponse?.() || undefined
+      if (siteKey && window.turnstile && turnstileId.current) {
+        body.turnstileToken = window.turnstile.getResponse(turnstileId.current) || undefined
       }
       const data = await createAlert(body)
       setStoredEmail(email)
@@ -134,10 +178,12 @@ export default function AlertForm() {
       setStatus({ error: err.message })
     } finally {
       setBusy(false)
-      try {
-        window.turnstile?.reset?.()
-      } catch {
-        /* ignore */
+      if (turnstileId.current && window.turnstile) {
+        try {
+          window.turnstile.reset(turnstileId.current)
+        } catch {
+          /* ignore */
+        }
       }
     }
   }
@@ -268,13 +314,7 @@ export default function AlertForm() {
               placeholder="Email"
               aria-label="Email"
             />
-            {siteKey ? (
-              <div
-                className="cf-turnstile CC__spt-turnstile"
-                data-sitekey={siteKey}
-                data-action="spt-alert"
-              />
-            ) : null}
+            {siteKey ? <div className="CC__spt-turnstile" ref={turnstileBox} /> : null}
             <button className="CC__btn CC__btn--primary CC__spt-submit" type="submit" disabled={busy}>
               {busy ? 'Sending…' : 'Confirm'}
             </button>
