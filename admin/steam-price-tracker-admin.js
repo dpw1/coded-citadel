@@ -40,6 +40,9 @@
     return body
   }
 
+  const groupsByEmail = new Map()
+  let proEmails = new Set()
+
   function condition(row) {
     if (row.kind === 'discount') return `${row.threshold_percent ?? ''}% off`
     const cents = row.threshold_cents
@@ -47,22 +50,98 @@
     return `≤ ${(cents / 100).toFixed(2)}`
   }
 
+  function timeAgo(iso) {
+    if (!iso) return '—'
+    const ms = Date.now() - Date.parse(iso)
+    if (!Number.isFinite(ms) || ms < 0) return 'just now'
+    const mins = Math.floor(ms / 60000)
+    if (mins < 1) return 'just now'
+    if (mins < 60) return `${mins} min ago`
+    const hours = Math.floor(mins / 60)
+    if (hours < 48) return `${hours} hour${hours === 1 ? '' : 's'} ago`
+    const days = Math.floor(hours / 24)
+    return `${days} day${days === 1 ? '' : 's'} ago`
+  }
+
+  function formatPrice(cents, currency) {
+    if (cents == null) return '—'
+    try {
+      return new Intl.NumberFormat('en', { style: 'currency', currency: currency || 'USD' }).format(
+        cents / 100,
+      )
+    } catch {
+      return `${(cents / 100).toFixed(2)} ${currency || ''}`.trim()
+    }
+  }
+
+  function latestCheck(rows) {
+    let best = null
+    for (const row of rows) {
+      if (!row.last_checked_at) continue
+      if (!best || Date.parse(row.last_checked_at) > Date.parse(best.last_checked_at)) best = row
+    }
+    return best
+  }
+
+  function closeGamesModal() {
+    document.getElementById('spt-games-modal')?.setAttribute('hidden', '')
+  }
+
+  function openGamesModal(email) {
+    const rows = groupsByEmail.get(email) || []
+    const title = document.getElementById('spt-games-modal-title')
+    const body = document.getElementById('spt-games-modal-body')
+    const modal = document.getElementById('spt-games-modal')
+    if (title) title.textContent = email
+    if (body) {
+      body.innerHTML = `<ul class="admin__spt-games-list">${rows
+        .map((row) => {
+          const name = row.apps?.name || `App ${row.appid}`
+          return `<li>
+            <strong>${escapeHtml(name)}</strong>
+            <span>${escapeHtml(condition(row))} · ${escapeHtml(row.status)}</span>
+            <span>${escapeHtml(row.currency || '—')} · ${escapeHtml(formatPrice(row.last_checked_cents, row.currency))}</span>
+            <span>${escapeHtml(timeAgo(row.last_checked_at))}</span>
+          </li>`
+        })
+        .join('')}</ul>`
+    }
+    modal?.removeAttribute('hidden')
+  }
+
   async function loadAlerts() {
     const data = await sptFetch('/v1/admin/alerts')
     const tbody = document.getElementById('spt-alerts-body')
     if (!tbody) return
     tbody.replaceChildren()
-    const byEmail = new Map()
+    groupsByEmail.clear()
     for (const row of data.alerts || []) {
       if (row.status === 'deleted') continue
       const email = row.email || 'unknown'
-      const list = byEmail.get(email) || []
-      list.push(`${row.apps?.name || row.appid} (${condition(row)}, ${row.status})`)
-      byEmail.set(email, list)
+      const list = groupsByEmail.get(email) || []
+      list.push(row)
+      groupsByEmail.set(email, list)
     }
-    for (const [email, games] of byEmail) {
+    for (const [email, rows] of groupsByEmail) {
+      const first = rows[0]
+      const firstName = first?.apps?.name || `App ${first?.appid || ''}`
+      const latest = latestCheck(rows)
+      const currencies = [...new Set(rows.map((r) => r.currency).filter(Boolean))]
+      const isPro = proEmails.has(String(email).toLowerCase())
+      const gamesHtml =
+        rows.length === 1
+          ? escapeHtml(`${firstName} (${condition(first)}, ${first.status})`)
+          : `<div class="admin__spt-games-cell">
+              <span>${escapeHtml(firstName)}</span>
+              <button type="button" class="admin__btn admin__btn--outline admin__btn--sm" data-spt-view-all="${escapeHtml(email)}">View all (${rows.length})</button>
+            </div>`
       const tr = document.createElement('tr')
-      tr.innerHTML = `<td>${escapeHtml(email)}</td><td>${escapeHtml(games.join(' · '))}</td>`
+      tr.innerHTML = `<td>${escapeHtml(email)}</td>
+        <td><span class="admin__users-pill ${isPro ? 'admin__users-pill--yes' : 'admin__users-pill--spt-no'}">${isPro ? 'yes' : 'no'}</span></td>
+        <td>${gamesHtml}</td>
+        <td class="spt-col-cc">${escapeHtml(currencies.join(', ') || '—')}</td>
+        <td title="${escapeHtml(latest?.last_checked_at || '')}">${escapeHtml(timeAgo(latest?.last_checked_at))}</td>
+        <td>${escapeHtml(formatPrice(latest?.last_checked_cents, latest?.currency))}</td>`
       tbody.appendChild(tr)
     }
   }
@@ -72,6 +151,7 @@
     const tbody = document.getElementById('spt-whitelist-body')
     if (!tbody) return
     tbody.replaceChildren()
+    proEmails = new Set((data.emails || []).map((row) => String(row.email || '').toLowerCase()))
     for (const row of data.emails || []) {
       const tr = document.createElement('tr')
       tr.innerHTML = `<td>${escapeHtml(row.email)}</td>
@@ -84,7 +164,8 @@
     const status = document.getElementById('spt-status')
     try {
       if (status) status.textContent = 'Loading…'
-      await Promise.all([loadAlerts(), loadWhitelist()])
+      await loadWhitelist()
+      await loadAlerts()
       if (status) status.textContent = 'Loaded.'
     } catch (e) {
       if (status) status.textContent = String(e.message || e)
@@ -120,11 +201,18 @@
         await sptFetch('/v1/admin/whitelist', { method: 'POST', body: JSON.stringify({ email }) })
         document.getElementById('spt-whitelist-email').value = ''
         await loadWhitelist()
-        toast('Whitelisted')
+        toast('Added as Pro user')
       } catch (err) {
         toast(String(err.message || err))
       }
     })
+    document.getElementById('spt-alerts-body')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-spt-view-all]')
+      if (!btn) return
+      openGamesModal(btn.dataset.sptViewAll)
+    })
+    document.getElementById('spt-games-modal-close')?.addEventListener('click', closeGamesModal)
+    document.getElementById('spt-games-modal-backdrop')?.addEventListener('click', closeGamesModal)
     document.getElementById('spt-whitelist-body')?.addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-spt-unwhitelist]')
       if (!btn) return

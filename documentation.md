@@ -34,6 +34,11 @@ Defined in `src/App.jsx`:
 | `/live-stats` | Public stats | Portfolio / install analytics |
 | `/profit` | Profit page | Build-in-public numbers |
 | `/work` | Hire / portfolio | Client work |
+| `/tools` | Web tools index | `ToolsIndexPage.jsx` |
+| `/tools/steam-price-tracker` | Steam price alerts | SaaS UI → Cloudflare Worker API (see **Steam Price Tracker** below) |
+| `/tools/steam-price-tracker/alerts` | Manage alerts | Email magic link + `sessionStorage` manage token |
+| `/tools/steam-price-tracker/confirmed` | Post–confirm email | Redirect target from Worker `/v1/confirm` |
+| `/my-alerts` | Redirect | → `/tools/steam-price-tracker/alerts` |
 | `/contact`, `/affiliate`, `/links`, `/guides`, `/image-search` | Marketing | See **Link-in-bio** and **Image search** below |
 | `/thank-you`, `/uninstall`, `/success` | Extension flows | Query params for app feedback / Stripe |
 | `/privacy-policies` | Legal index | List of extension privacy policies (`PrivacyPoliciesIndexPage`) |
@@ -342,7 +347,75 @@ Shared filter chips on index: `HomeFilterChips.jsx` + `HomeExtensionCategoryIcon
 
 ## Steam Price Tracker (`/tools/steam-price-tracker`)
 
-Website SaaS (no extension in this repo). Worker: **`workers/steam-price-tracker-api/`**. Schema: **`supabase/steam-price-tracker.sql`**. Isolated accounts — env names `*_STEAM_PRICE_TRACKER` / `VITE_STEAM_PRICE_TRACKER_API_URL`. Setup: **`supabase/README-steam-price-tracker.md`**. Admin: `admin/` sidebar **Steam Price Tracker** (Worker bearer token in `sessionStorage`, not a Supabase anon key).
+Website SaaS (no Chrome extension in this repo). Users pick a Steam game, set a price or %‑off target, confirm email (double opt‑in), then get one alert email when the target hits (hourly cron).
+
+### Architecture
+
+| Piece | Location | Notes |
+|--------|----------|--------|
+| Public UI | `src/pages/SteamPriceTrackerPage.jsx`, `src/components/steamPriceTracker/*`, `SteamPriceTrackerPage.css` | Calls Worker only; **no** `VITE_SUPABASE_*` for this tool |
+| API client | `src/lib/steamPriceTrackerApi.js` | Base URL from `VITE_STEAM_PRICE_TRACKER_API_URL` |
+| Worker | `workers/steam-price-tracker-api/` | Wrangler; dedicated Cloudflare account in `wrangler.toml` |
+| Database | Dedicated Supabase project | Schema **`supabase/steam-price-tracker.sql`**; RLS on, **no anon policies** — service role only |
+| Email | Resend | From `alerts@mail.codedcitadel.com` (domain `mail.codedcitadel.com` on Resend) |
+| Bot check | Cloudflare Turnstile | Site key in repo `.env` / GitHub secret; secret on Worker |
+| Admin | `admin/` → sidebar **Steam Price Tracker** | Bearer `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` in `sessionStorage`; **`admin/steam-price-tracker-admin.js`**, **`admin/spt-admin-config.js`** |
+
+**Isolation:** Use env names `*_STEAM_PRICE_TRACKER` and a separate Supabase + Cloudflare account from image-search / other Citadel tools.
+
+### Product rules (current)
+
+- **Multiple alerts per email:** Same game can have **more than one** live alert (different targets). Free accounts: up to **3** live alerts (`pending` + `active`). **`tracker_whitelist`** rows get **unlimited** live alerts (seed: `possesswithin@gmail.com`).
+- **Edit:** My alerts → **Edit** → `PATCH /v1/alerts/:id?token=` with `{ kind, threshold }` (price threshold in **cents** in API).
+- **One email per subscriber** can still only have one **active** slot in the old schema; existing DBs must run **`supabase/steam-price-tracker-migrate-multi.sql`** (drops one-alert-per-subscriber index + unique on game/kind).
+- **Confirm flow:** Create → Resend confirm email → user hits Worker `GET /v1/confirm?token=` → redirect to production **`/tools/steam-price-tracker/confirmed`** (not localhost).
+- **Manage:** `GET /v1/alerts?token=` lists alerts; manage link emailed from **`/v1/manage-link`**.
+
+### Worker API (summary)
+
+| Method | Path | Auth |
+|--------|------|------|
+| GET | `/v1/search`, `/v1/price`, `/v1/resolve` | Public (+ CORS) |
+| POST | `/v1/alerts` | Turnstile when secret set |
+| PATCH | `/v1/alerts/:id?token=` | Manage token |
+| DELETE | `/v1/alerts/:id?token=` | Manage token |
+| POST | `/v1/alerts/:id/rearm?token=` | Manage token |
+| GET | `/v1/confirm`, `/v1/unsubscribe` | Email links |
+| GET/POST/DELETE | `/v1/admin/*` | Bearer admin token |
+
+Cron: `0 * * * *` in `wrangler.toml` → `src/cron.ts`.
+
+Deploy Worker: `cd workers/steam-price-tracker-api && npx wrangler deploy`. Secrets: **`supabase/README-steam-price-tracker.md`**.
+
+### Site env & CI
+
+**Repo root `.env` (gitignored):**
+
+- `VITE_STEAM_PRICE_TRACKER_API_URL` — Worker URL (required for search/alerts in dev and build)
+- `VITE_TURNSTILE_SITE_KEY_STEAM_PRICE_TRACKER` — public Turnstile sitekey
+
+**GitHub Actions** (`.github/workflows/deploy.yml`): same two as repository secrets for Pages build. Worker secrets stay on Wrangler only — never commit service role, Resend, or Turnstile **secret**.
+
+### Local dev
+
+- `npm run dev` — Vite dev server (often **5174** if 5173 is busy). Worker CORS allows any `localhost` / `127.0.0.1` port.
+- Without `VITE_STEAM_PRICE_TRACKER_API_URL`, game search falls back to Vite middleware **`/__spt/search`** (`vite.config.js` → Steam storesearch).
+- Turnstile uses **explicit** render in `AlertForm.jsx` after a game is selected.
+
+### Admin UI (static)
+
+Subtabs: **Alerts** (table: email → list of tracked games/conditions), **Whitelist** (add/remove unlimited emails). No Health/Funnel tabs. Default API URL in **`spt-admin-config.js`**: `https://steam-price-tracker-api.codedcitadel-51b.workers.dev`.
+
+### Agent pointers
+
+| Task | Where |
+|------|--------|
+| Schema + grants + whitelist table | `supabase/steam-price-tracker.sql`; migrations on live DB → `steam-price-tracker-migrate-multi.sql` |
+| Env cheat sheet | `supabase/README-steam-price-tracker.md` |
+| Worker tests | `workers/steam-price-tracker-api` → `npm test` |
+| Privacy route | `src/content/privacy/steam-price-tracker.jsx`; prerender in `vite.config.js` |
+| Home card | `src/data/home-tools.json` |
+| Header nav | `SiteHeader.jsx` → Tools dropdown |
 
 ---
 
@@ -360,7 +433,7 @@ Setup and env (Supabase Storage primary; optional Cloudflare Worker + R2): **`su
 src/
   App.jsx              # Routes
   pages/               # One file per route
-  components/          # Shared UI (header, blog grid, linksHub/, imageSearch/, home/, …)
+  components/          # Shared UI (header, blog grid, linksHub/, imageSearch/, steamPriceTracker/, home/, …)
   constants/           # e.g. featuredExtensionSlugs.js
   content/             # Privacy / terms JSX per slug
   data/                # apps.json, blog.json, guides.json, analytics JSON
@@ -394,7 +467,7 @@ See `package.json` `"scripts"` for the full chain.
 
 ## `admin/`
 
-Internal dashboards (HTML/JS) for extension accounts, quotas, churn, etc. Linked from extension ops docs in sibling repos; not part of the React app routes.
+Internal dashboards (HTML/JS) for extension accounts, quotas, churn, etc. Linked from extension ops docs in sibling repos; not part of the React app routes. **Steam Price Tracker:** alerts by email + whitelist CRUD (Worker admin API, token in session).
 
 ---
 
@@ -441,3 +514,6 @@ Site is static output from Vite (`dist/`). `publish-to-github.bat` runs `npm run
 - [ ] Extension card or landing tagline/title → **`appTagline()`** / **`appFilterLabel()`**; fix English in `apps.json` or `apps-custom-data.json` after scrape if needed.
 - [ ] Extension page copy (long body) → often `apps.json` or store scrape + `sync-apps-custom-data`.
 - [ ] SEO / blog writing task → open **`back-end/seo-documentation.md`** and **`back-end/writing-style.md`**.
+- [ ] Steam Price Tracker UI → `src/components/steamPriceTracker/`, `SteamPriceTrackerPage.jsx`; API → `steamPriceTrackerApi.js`; never expose Supabase anon to the browser for this tool.
+- [ ] Steam Price Tracker Worker / secrets / schema → **`workers/steam-price-tracker-api/`**, **`supabase/README-steam-price-tracker.md`**; existing DB multi-alert → **`supabase/steam-price-tracker-migrate-multi.sql`**.
+- [ ] Steam Price Tracker admin → `admin/steam-price-tracker-admin.js`; set Worker URL in `spt-admin-config.js` and bearer token in the panel.

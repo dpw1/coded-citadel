@@ -13,7 +13,7 @@ import {
 } from './alerts'
 import { handleAdmin } from './admin'
 import { runCron } from './cron'
-import { cachedJson, getPrice, resolveQuery, searchStore } from './steam/client'
+import { cachedJson, getPrice, getSteamTwoYearLow, resolveQuery, searchStore } from './steam/client'
 
 function ccFrom(request: Request, url: URL) {
   const q = url.searchParams.get('cc')
@@ -62,6 +62,15 @@ export default {
         const cacheReq = new Request(url.toString(), request)
         const items = await cachedJson(cacheReq, 600, () => searchStore(env, q, cc))
         return jsonResponse({ items }, 200, origin)
+      }
+
+      if (path === '/v1/low' && request.method === 'GET') {
+        const appid = Number(url.searchParams.get('appid'))
+        const cc = ccFrom(request, url)
+        if (!appid) return jsonResponse({ error: 'appid required' }, 400, origin)
+        const cacheReq = new Request(url.toString(), request)
+        const low = await cachedJson(cacheReq, 21600, () => getSteamTwoYearLow(env, appid, cc))
+        return jsonResponse({ low }, 200, origin)
       }
 
       if (path === '/v1/price' && request.method === 'GET') {

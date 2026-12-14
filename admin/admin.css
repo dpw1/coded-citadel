@@ -3379,3 +3379,44 @@ code {
     transform: none;
   }
 }
+
+.admin__users-pill--spt-no {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.admin__users-table th.spt-col-cc,
+.admin__users-table td.spt-col-cc {
+  width: 3.5rem;
+  max-width: 3.5rem;
+  white-space: nowrap;
+}
+
+.admin__spt-games-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+}
+
+.admin__spt-games-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.admin__spt-games-list li {
+  display: grid;
+  gap: 0.15rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--CC__color-divider);
+}
+
+.admin__spt-games-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}

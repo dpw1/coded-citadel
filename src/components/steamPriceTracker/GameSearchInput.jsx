@@ -1,7 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { parseSteamAppId, resolveGame, searchGames, formatMoney } from '../../lib/steamPriceTrackerApi'
+import {
+  fetchSteamLow,
+  formatMoney,
+  parseSteamAppId,
+  resolveGame,
+  searchGames,
+} from '../../lib/steamPriceTrackerApi'
+import RegionSelect from './RegionSelect'
 
-export default function GameSearchInput({ cc, onSelect, selected, onClear }) {
+export default function GameSearchInput({ cc, onCountryChange, onSelect, selected, onClear }) {
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
   const [items, setItems] = useState([])
@@ -12,10 +19,30 @@ export default function GameSearchInput({ cc, onSelect, selected, onClear }) {
   const timer = useRef(null)
   const wrapRef = useRef(null)
   const inputRef = useRef(null)
+  const [low, setLow] = useState(null)
 
   useEffect(() => {
     if (selected) setQ(selected.name || '')
   }, [selected])
+
+  useEffect(() => {
+    if (!selected?.appid) {
+      setLow(null)
+      return undefined
+    }
+    let cancelled = false
+    setLow(null)
+    void fetchSteamLow(selected.appid, cc)
+      .then((data) => {
+        if (!cancelled) setLow(data.low || null)
+      })
+      .catch(() => {
+        if (!cancelled) setLow(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [selected?.appid, cc])
 
   useEffect(() => {
     function onDoc(e) {
@@ -81,22 +108,21 @@ export default function GameSearchInput({ cc, onSelect, selected, onClear }) {
     return (
       <div className="CC__spt-picked">
         {selected.header_image ? <img src={selected.header_image} alt="" /> : null}
-        <div className="CC__spt-picked-copy">
-          <strong>{selected.name}</strong>
-          <span>
-            {selected.is_free ? 'Free' : formatMoney(selected.final_cents, selected.currency)}
-            {selected.discount_percent ? ` · ${selected.discount_percent}% off` : ''}
-          </span>
-          {selected.appid ? (
-            <a
-              className="CC__spt-steamdb"
-              href={`https://steamdb.info/app/${selected.appid}/`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              See lowest ever
-            </a>
-          ) : null}
+        <div className="CC__spt-picked-main">
+          <div className="CC__spt-picked-copy">
+            <strong>{selected.name}</strong>
+            <span>
+              {selected.is_free ? 'Free' : formatMoney(selected.final_cents, selected.currency)}
+              {selected.discount_percent ? ` · ${selected.discount_percent}% off` : ''}
+            </span>
+            {low ? (
+              <span className="CC__spt-steam-low">
+                Lowest on Steam in 2 years:{' '}
+                {formatMoney(low.cents, low.currency || selected.currency)}
+              </span>
+            ) : null}
+          </div>
+          <RegionSelect value={cc} onChange={onCountryChange} />
         </div>
         <button type="button" className="CC__spt-picked-clear" onClick={clear}>
           Change

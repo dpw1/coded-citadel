@@ -1,5 +1,13 @@
 import { useState } from 'react'
-import { formatMoney, humanCondition, localeForCountry } from '../../lib/steamPriceTrackerApi'
+import {
+  currencyForCountry,
+  formatAmountInput,
+  formatMoney,
+  humanCondition,
+  localeForCountry,
+  parseAmountToCents,
+  sanitizeAmountInput,
+} from '../../lib/steamPriceTrackerApi'
 
 function statusLabel(status) {
   if (status === 'triggered') return 'Hit target'
@@ -26,32 +34,37 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
       {alerts.map((alert) => {
         const name = alert.apps?.name || `App ${alert.appid}`
         const img = alert.apps?.header_image
-        const price = alert.app_prices
-        const currency = price?.currency || 'USD'
+        const price = Array.isArray(alert.app_prices) ? alert.app_prices[0] : alert.app_prices
+        const currency = price?.currency || currencyForCountry(alert.country_code)
         const locale = localeForCountry(alert.country_code)
         const isEdit = editing === alert.id
         const isPrice = alert.kind !== 'discount'
         const currentVal = isPrice
-          ? ((alert.threshold_cents || 0) / 100).toString()
+          ? formatAmountInput(alert.threshold_cents, locale)
           : String(alert.threshold_percent ?? '')
         return (
           <li key={alert.id} className="CC__spt-row">
             {img ? <img src={img} alt="" /> : <div className="CC__spt-row-ph" aria-hidden="true" />}
             <div className="CC__spt-row-body">
-              <div className="CC__spt-row-head">
+              <a
+                className="CC__spt-row-head"
+                href={`https://steamdb.info/app/${alert.appid}/`}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <strong>{name}</strong>
                 <span className={`CC__spt-pill CC__spt-pill--${alert.status}`}>{statusLabel(alert.status)}</span>
-              </div>
+              </a>
               {isEdit ? (
                 <form
                   className="CC__spt-edit"
                   onSubmit={(e) => {
                     e.preventDefault()
-                    const n = Number.parseFloat(draft)
-                    if (!Number.isFinite(n) || n <= 0) return
+                    const cents = isPrice ? Number(parseAmountToCents(draft, locale)) : Number.parseFloat(draft)
+                    if (!Number.isFinite(cents) || cents <= 0) return
                     void onUpdate(alert.id, {
                       kind: isPrice ? 'price' : 'discount',
-                      threshold: isPrice ? Math.round(n * 100) : Math.round(n),
+                      threshold: isPrice ? cents : Math.round(cents),
                     }).then(() => setEditing(''))
                   }}
                 >
@@ -61,7 +74,9 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
                       className="CC__input"
                       inputMode="decimal"
                       value={draft}
-                      onChange={(e) => setDraft(e.target.value)}
+                      onChange={(e) =>
+                        setDraft(isPrice ? sanitizeAmountInput(e.target.value, locale) : e.target.value)
+                      }
                       autoFocus
                     />
                   </label>

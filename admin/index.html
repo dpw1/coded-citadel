@@ -347,7 +347,7 @@
             </button>
             <div class="admin__sidebar-group-items" id="sidebar-group-spt" role="group" aria-label="Steam Price Tracker">
               <button type="button" class="admin__subtab admin__sidebar-subitem admin__subtab--active" role="tab" aria-selected="true" data-spt-subtab="alerts" id="spt-subtab-alerts">Alerts</button>
-              <button type="button" class="admin__subtab admin__sidebar-subitem" role="tab" aria-selected="false" data-spt-subtab="whitelist" id="spt-subtab-whitelist">Whitelist</button>
+              <button type="button" class="admin__subtab admin__sidebar-subitem" role="tab" aria-selected="false" data-spt-subtab="pro-users" id="spt-subtab-whitelist">Pro Users</button>
             </div>
           </div>
         </nav>
@@ -1761,16 +1761,23 @@
         <div class="admin__users-table-wrap">
           <table class="admin__users-table">
             <thead>
-              <tr><th>email</th><th>games</th></tr>
+              <tr>
+                <th>email</th>
+                <th>Pro user?</th>
+                <th>games</th>
+                <th class="spt-col-cc">ccy</th>
+                <th>last checked</th>
+                <th>last checked price</th>
+              </tr>
             </thead>
             <tbody id="spt-alerts-body"></tbody>
           </table>
         </div>
       </div>
-      <div id="spt-subpanel-whitelist" role="tabpanel" hidden>
+      <div id="spt-subpanel-pro-users" role="tabpanel" hidden>
         <form class="admin__gifts-form" id="spt-whitelist-form">
           <label class="admin__filter-group">
-            <span class="admin__filter-label">Unlimited-tracker email</span>
+            <span class="admin__filter-label">Pro user email</span>
             <input type="email" id="spt-whitelist-email" class="admin__users-search" required />
           </label>
           <button type="submit" class="admin__btn">Add</button>
@@ -1786,6 +1793,27 @@
       </div>
     </section>
       </div>
+    </div>
+  </div>
+
+  <div class="admin__modal" id="spt-games-modal" hidden>
+    <button type="button" class="admin__modal-backdrop" id="spt-games-modal-backdrop" aria-label="Close"></button>
+    <div
+      class="admin__modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="spt-games-modal-title"
+    >
+      <div class="admin__modal-header">
+        <div>
+          <p class="admin__eyebrow">Steam Price Tracker</p>
+          <h2 class="admin__modal-title" id="spt-games-modal-title">Games</h2>
+        </div>
+        <button type="button" class="admin__btn admin__btn--outline admin__btn--sm" id="spt-games-modal-close">
+          Close
+        </button>
+      </div>
+      <div class="admin__modal-body" id="spt-games-modal-body"></div>
     </div>
   </div>
 

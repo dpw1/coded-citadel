@@ -8,10 +8,12 @@ import TrackedList from '../components/steamPriceTracker/TrackedList'
 import { SITE_URL } from '../utils/seo'
 import {
   deleteAlert,
+  getStoredEmail,
   getStoredManageToken,
   listAlerts,
   rearmAlert,
   requestManageLink,
+  setStoredEmail,
   setStoredManageToken,
   updateAlert,
 } from '../lib/steamPriceTrackerApi'
@@ -23,19 +25,24 @@ const DESC =
   'Watch one Steam game and get an email when the price drops or a sale hits your target discount. Free, no account.'
 
 function ToolMain() {
+  const [savedEmail, setSavedEmail] = useState(() => getStoredEmail())
+
+  useEffect(() => {
+    setSavedEmail(getStoredEmail())
+  }, [])
+
   return (
     <main className="CC__spt-page">
-      <section className="CC__spt-hero">
+      <section className="CC__spt-shell CC__spt-hero">
         <div className="CC__spt-hero-gradient" aria-hidden="true" />
         <div className="CC__container CC__spt-hero-inner">
           <div className="CC__spt-hero-top">
-            <div>
-              <h1 className="CC__spt-title">Steam price tracker</h1>
-              <p className="CC__spt-intro">Receive an email when a steam game hits a specific price!</p>
-            </div>
+            <h1 className="CC__spt-title">Steam price tracker</h1>
             <Link className="CC__spt-manage-link" to="/tools/steam-price-tracker/alerts">
               My alerts
+              {savedEmail ? <span className="CC__spt-manage-link-email">{savedEmail}</span> : null}
             </Link>
+            <p className="CC__spt-intro">Receive an email when a steam game hits a specific price!</p>
           </div>
           <AlertForm />
         </div>
@@ -64,7 +71,10 @@ function AlertsMain() {
   useEffect(() => {
     if (!token) return
     listAlerts(token)
-      .then(setData)
+      .then((next) => {
+        setData(next)
+        if (next?.email) setStoredEmail(next.email)
+      })
       .catch(() => {
         setStoredManageToken('')
         setToken('')
@@ -81,9 +91,14 @@ function AlertsMain() {
 
   return (
     <main className="CC__spt-page">
-      <section className="CC__container CC__spt-manage">
-        <p className="CC__section-eyebrow">Steam Price Tracker</p>
-        <h1 className="CC__spt-title">My alerts</h1>
+      <section className="CC__spt-shell CC__spt-manage">
+        <div className="CC__container">
+        <h1 className="CC__spt-title">Steam Price Tracker</h1>
+        <p className="CC__spt-manage-sub">
+          {data?.email || getStoredEmail()
+            ? `View alerts you added to the email ‘${data?.email || getStoredEmail()}’`
+            : 'View and edit alerts tied to your email.'}
+        </p>
         {unsubscribed ? (
           <p className="CC__spt-banner" role="status">
             You’re unsubscribed. All live alerts were removed.
@@ -110,7 +125,6 @@ function AlertsMain() {
         ) : (
           <>
             <div className="CC__spt-manage-bar">
-              <p className="CC__spt-manage-email">{data?.email || '…'}</p>
               <div className="CC__spt-manage-bar-actions">
                 <Link className="CC__btn CC__btn--primary" to="/tools/steam-price-tracker">
                   Add alert
@@ -154,6 +168,7 @@ function AlertsMain() {
             {message ? <p className="CC__spt-hint">{message}</p> : null}
           </>
         )}
+        </div>
       </section>
     </main>
   )
@@ -164,7 +179,8 @@ function ConfirmedMain() {
   const ok = params.get('ok') !== '0'
   return (
     <main className="CC__spt-page">
-      <section className="CC__container CC__spt-manage">
+      <section className="CC__spt-shell CC__spt-manage">
+        <div className="CC__container">
         <h1 className="CC__spt-title">{ok ? 'Alert confirmed' : 'Link expired'}</h1>
         <p>
           {ok
@@ -176,6 +192,7 @@ function ConfirmedMain() {
             My alerts
           </Link>
         </p>
+        </div>
       </section>
     </main>
   )

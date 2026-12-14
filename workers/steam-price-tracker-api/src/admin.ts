@@ -79,13 +79,49 @@ export async function handleAdmin(request: Request, env: Env, origin: string | n
       subscribers: { email: string }
       apps: { name: string }
     }>
+    const appids = [...new Set(rows.map((r) => r.appid))]
+    const priceByKey = new Map<
+      string,
+      { currency: string; final_cents: number | null; checked_at: string }
+    >()
+    if (appids.length) {
+      const prices = (await sb(
+        env,
+        `app_prices?appid=in.(${appids.join(',')})&select=appid,country_code,currency,final_cents,checked_at`,
+      )) as Array<{
+        appid: number
+        country_code: string
+        currency: string
+        final_cents: number | null
+        checked_at: string
+      }>
+      for (const p of prices) {
+        priceByKey.set(`${p.appid}:${p.country_code}`, p)
+      }
+    }
+    const ccCurrency: Record<string, string> = {
+      US: 'USD',
+      BR: 'BRL',
+      GB: 'GBP',
+      CA: 'CAD',
+      AU: 'AUD',
+      DE: 'EUR',
+      FR: 'EUR',
+      JP: 'JPY',
+    }
     return jsonResponse(
       {
-        alerts: rows.map((r) => ({
-          ...r,
-          email: r.subscribers?.email || '',
-          maskedEmail: maskEmail(r.subscribers?.email || ''),
-        })),
+        alerts: rows.map((r) => {
+          const price = priceByKey.get(`${r.appid}:${r.country_code}`)
+          return {
+            ...r,
+            email: r.subscribers?.email || '',
+            maskedEmail: maskEmail(r.subscribers?.email || ''),
+            currency: price?.currency || ccCurrency[r.country_code] || 'USD',
+            last_checked_at: price?.checked_at || null,
+            last_checked_cents: price?.final_cents ?? null,
+          }
+        }),
       },
       200,
       origin,

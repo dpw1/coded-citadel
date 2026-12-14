@@ -567,7 +567,7 @@ const VALID_ISP_SUBTABS = new Set(['gifts'])
 const VALID_GE_SUBTABS = new Set(['users', 'gifts'])
 const VALID_IVD_SUBTABS = new Set(['gifts', 'check-license'])
 const VALID_STT_SUBTABS = new Set(['requests', 'test'])
-const VALID_SPT_SUBTABS = new Set(['alerts', 'whitelist'])
+const VALID_SPT_SUBTABS = new Set(['alerts', 'pro-users'])
 const YT_CHART_KEYS = [
   'features',
   'featureDaily',
@@ -783,7 +783,8 @@ function setSttSubTab(value) {
 }
 
 function getSptSubTab() {
-  const value = settings.get('sptSubTab')
+  let value = settings.get('sptSubTab')
+  if (value === 'whitelist') value = 'pro-users'
   return VALID_SPT_SUBTABS.has(value) ? value : 'alerts'
 }
 
@@ -1466,7 +1467,8 @@ function parseAdminPath(hash) {
     return { tab: 'stt', sub: 'test' }
   }
   if (clean.startsWith('steam-price-tracker')) {
-    const sub = clean.split('/')[1] || 'alerts'
+    let sub = clean.split('/')[1] || 'alerts'
+    if (sub === 'whitelist') sub = 'pro-users'
     return { tab: 'spt', sub: VALID_SPT_SUBTABS.has(sub) ? sub : 'alerts' }
   }
   return null
@@ -1716,7 +1718,7 @@ function applySptSubTab() {
     btn.classList.toggle('admin__subtab--active', isActive)
     btn.setAttribute('aria-selected', isActive ? 'true' : 'false')
   })
-  ;['alerts', 'whitelist'].forEach((name) => {
+  ;['alerts', 'pro-users'].forEach((name) => {
     const el = document.getElementById(`spt-subpanel-${name}`)
     if (el) el.hidden = name !== sub
   })

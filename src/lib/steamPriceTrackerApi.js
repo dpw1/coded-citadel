@@ -133,6 +133,10 @@ export function fetchPrice(appid, cc) {
   return api(`/v1/price?appid=${appid}&cc=${encodeURIComponent(cc)}`)
 }
 
+export function fetchSteamLow(appid, cc) {
+  return api(`/v1/low?appid=${appid}&cc=${encodeURIComponent(cc)}`)
+}
+
 export function createAlert(body) {
   return api('/v1/alerts', { method: 'POST', body: JSON.stringify(body) })
 }
@@ -207,6 +211,62 @@ export function mapStoreSearchItems(raw, cc) {
   })
 }
 
+export function decimalSeparator(locale) {
+  try {
+    const parts = new Intl.NumberFormat(locale || 'en-US', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).formatToParts(1.1)
+    return parts.find((p) => p.type === 'decimal')?.value || '.'
+  } catch {
+    return '.'
+  }
+}
+
+export function formatAmountInput(cents, locale) {
+  if (cents === '' || cents == null || !Number.isFinite(Number(cents))) return ''
+  const sep = decimalSeparator(locale)
+  const [whole, frac] = (Number(cents) / 100).toFixed(2).split('.')
+  return `${whole}${sep}${frac}`
+}
+
+export function sanitizeAmountInput(raw, locale) {
+  const sep = decimalSeparator(locale)
+  const other = sep === ',' ? '.' : ','
+  let s = String(raw).replaceAll(other, sep)
+  const allowed = sep === '.' ? /[^\d.]/g : /[^\d,]/g
+  s = s.replace(allowed, '')
+  const i = s.indexOf(sep)
+  if (i !== -1) {
+    s = s.slice(0, i + 1) + s.slice(i + 1).replaceAll(sep, '')
+    const [whole, frac = ''] = s.split(sep)
+    return `${whole}${sep}${frac.slice(0, 2)}`
+  }
+  return s
+}
+
+export function parseAmountToCents(raw, locale) {
+  const sep = decimalSeparator(locale)
+  let s = String(raw).trim()
+  if (!s) return ''
+  if (sep === ',') s = s.replace(/\./g, '').replace(',', '.')
+  else s = s.replace(/,/g, '')
+  const n = Number.parseFloat(s)
+  if (!Number.isFinite(n)) return ''
+  return String(Math.round(n * 100))
+}
+
+export function currencySymbol(currency = 'USD', locale) {
+  const loc =
+    locale || COUNTRY_OPTIONS.find((o) => o.currency === currency)?.locale || undefined
+  try {
+    const parts = new Intl.NumberFormat(loc, { style: 'currency', currency }).formatToParts(0)
+    return parts.find((p) => p.type === 'currency')?.value || currency
+  } catch {
+    return currency
+  }
+}
+
 export function formatMoney(cents, currency = 'USD', locale) {
   if (cents == null) return '—'
   const loc =
@@ -220,16 +280,21 @@ export function formatMoney(cents, currency = 'USD', locale) {
 
 export function humanCondition(alert, extras = {}) {
   const name = extras.name || alert.apps?.name || alert.name || 'this game'
-  const currency = extras.currency || alert.currency || 'USD'
+  const currency =
+    extras.currency ||
+    alert.currency ||
+    alert.app_prices?.currency ||
+    currencyForCountry(alert.country_code)
+  const locale = extras.locale || localeForCountry(alert.country_code)
   if (alert.kind === 'discount') {
     const pct = alert.threshold_percent ?? alert.threshold
-    const initial = extras.initial_cents
+    const initial = extras.initial_cents ?? alert.app_prices?.initial_cents
     const under =
-      initial != null ? formatMoney(Math.round(initial * (1 - pct / 100)), currency) : null
+      initial != null ? formatMoney(Math.round(initial * (1 - pct / 100)), currency, locale) : null
     return under
       ? `Email me when ${name} is at least ${pct}% off (under ${under})`
       : `Email me when ${name} is at least ${pct}% off`
   }
   const cents = alert.threshold_cents ?? alert.threshold
-  return `Email me when ${name} is ${formatMoney(cents, currency)} or less`
+  return `Email me when ${name} is ${formatMoney(cents, currency, locale)} or less`
 }

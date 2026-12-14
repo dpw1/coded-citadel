@@ -3,8 +3,10 @@ const ALLOWED = new Set([
   'https://www.codedcitadel.com',
 ])
 
-function originAllowed(origin: string | null): origin is string {
+export function originAllowed(origin: string | null): origin is string {
   if (!origin) return false
+  // Static admin/index.html is opened as file://, which sends Origin: null.
+  if (origin === 'null') return true
   if (ALLOWED.has(origin)) return true
   try {
     const url = new URL(origin)

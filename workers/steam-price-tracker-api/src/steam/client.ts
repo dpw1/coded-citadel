@@ -301,6 +301,52 @@ export async function resolveQuery(env: Env, q: string, cc: string) {
   return searchStore(env, q, cc)
 }
 
+const STEAM_ITAD_SHOP = 61
+const TWO_YEARS_MS = 730 * 24 * 60 * 60 * 1000
+
+export type SteamLow = {
+  cents: number
+  currency: string
+  at: string | null
+}
+
+export async function getSteamTwoYearLow(
+  env: Env,
+  appid: number,
+  cc: string,
+): Promise<SteamLow | null> {
+  const key = env.ITAD_API_KEY_STEAM_PRICE_TRACKER
+  if (!key) return null
+  const lookupUrl = `https://api.isthereanydeal.com/games/lookup/v1?key=${encodeURIComponent(key)}&appid=${appid}`
+  const lookupRes = await steamFetch(env, lookupUrl)
+  if (!lookupRes.ok) return null
+  const lookup = (await lookupRes.json()) as { found?: boolean; game?: { id?: string } }
+  const gameId = lookup.game?.id
+  if (!lookup.found || !gameId) return null
+  const since = new Date(Date.now() - TWO_YEARS_MS).toISOString()
+  const histUrl = `https://api.isthereanydeal.com/games/history/v2?key=${encodeURIComponent(key)}&id=${encodeURIComponent(gameId)}&country=${encodeURIComponent(cc)}&shops=${STEAM_ITAD_SHOP}&since=${encodeURIComponent(since)}`
+  const histRes = await steamFetch(env, histUrl)
+  if (!histRes.ok) return null
+  const rows = (await histRes.json()) as Array<{
+    timestamp?: string
+    shop?: { name?: string }
+    deal?: { price?: { amountInt?: number; currency?: string } } | null
+  }>
+  let best: SteamLow | null = null
+  for (const row of rows || []) {
+    const cents = row.deal?.price?.amountInt
+    if (cents == null) continue
+    if (!best || cents < best.cents) {
+      best = {
+        cents,
+        currency: row.deal?.price?.currency || guessCurrency(cc),
+        at: row.timestamp || null,
+      }
+    }
+  }
+  return best
+}
+
 export async function pingHealthApp(env: Env) {
   const quote = await getPrice(env, HEALTH_APPID, 'US')
   await env.STEAM_PRICE_TRACKER_KV.put(

@@ -1,3 +1,5 @@
+import { originAllowed } from './cors'
+
 export interface Env {
   STEAM_PRICE_TRACKER_KV: KVNamespace
   SUPABASE_URL_STEAM_PRICE_TRACKER: string
@@ -14,4 +16,11 @@ export interface Env {
 
 export function siteOrigin(env: Env) {
   return (env.SITE_ORIGIN_STEAM_PRICE_TRACKER || 'https://codedcitadel.com').replace(/\/$/, '')
+}
+
+/** Production site, or the localhost origin that made the request (for local testing). */
+export function appOrigin(requestOrigin: string | null | undefined, env: Env) {
+  const raw = String(requestOrigin || '').trim().replace(/\/$/, '')
+  if (!raw || raw === 'null' || !originAllowed(raw)) return siteOrigin(env)
+  return raw
 }

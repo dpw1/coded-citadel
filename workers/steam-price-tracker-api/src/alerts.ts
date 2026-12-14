@@ -1,5 +1,5 @@
 import type { Env } from './env'
-import { siteOrigin } from './env'
+import { appOrigin, siteOrigin } from './env'
 import { jsonResponse } from './cors'
 import { sb } from './supabase'
 import { getPrice } from './steam/client'
@@ -249,7 +249,8 @@ export async function handleCreateAlert(request: Request, env: Env, origin: stri
     })) as Array<{ token: string }>
     const token = tokenRows[0]?.token
     const apiOrigin = (env.API_ORIGIN_STEAM_PRICE_TRACKER || new URL(request.url).origin).replace(/\/$/, '')
-    const confirmUrl = `${apiOrigin}/v1/confirm?token=${token}`
+    const front = appOrigin(origin, env)
+    const confirmUrl = `${apiOrigin}/v1/confirm?token=${token}&site=${encodeURIComponent(front)}`
     await sendConfirmEmail(env, email, confirmUrl, quote.name)
   }
   return jsonResponse(
@@ -284,7 +285,7 @@ export async function handleManageLink(request: Request, env: Env, origin: strin
     )) as SubRow[]
     const sub = rows[0]
     if (sub && !sub.unsubscribed_at) {
-      const manageUrl = `${siteOrigin(env)}/tools/steam-price-tracker/alerts?token=${sub.manage_token}`
+      const manageUrl = `${appOrigin(origin, env)}/tools/steam-price-tracker/alerts?token=${sub.manage_token}`
       await sendManageLinkEmail(env, email, manageUrl)
     }
   }
@@ -303,7 +304,34 @@ export async function handleListAlerts(url: URL, env: Env, origin: string | null
   const alerts = (await sb(
     env,
     `alerts?subscriber_id=eq.${sub.id}&status=neq.deleted&select=*,apps(name,header_image)&order=created_at.desc`,
-  )) as unknown[]
+  )) as Array<{
+    appid: number
+    country_code: string
+    app_prices?: {
+      currency: string
+      final_cents: number | null
+      initial_cents: number | null
+      discount_percent: number
+    } | null
+  }>
+  const appids = [...new Set(alerts.map((a) => a.appid))]
+  if (appids.length) {
+    const prices = (await sb(
+      env,
+      `app_prices?appid=in.(${appids.join(',')})&select=appid,country_code,currency,final_cents,initial_cents,discount_percent`,
+    )) as Array<{
+      appid: number
+      country_code: string
+      currency: string
+      final_cents: number | null
+      initial_cents: number | null
+      discount_percent: number
+    }>
+    const byKey = new Map(prices.map((p) => [`${p.appid}:${p.country_code}`, p]))
+    for (const alert of alerts) {
+      alert.app_prices = byKey.get(`${alert.appid}:${alert.country_code}`) || null
+    }
+  }
   return jsonResponse({ email: sub.email, alerts }, 200, origin)
 }
 
@@ -390,7 +418,7 @@ async function mutateOwnedAlert(env: Env, id: string, token: string, patch: Reco
 
 export async function handleConfirm(url: URL, env: Env) {
   const token = url.searchParams.get('token') || ''
-  const origin = siteOrigin(env)
+  const origin = appOrigin(url.searchParams.get('site'), env)
   const rows = (await sb(
     env,
     `verifications?token=eq.${encodeURIComponent(token)}&select=*`,
@@ -423,7 +451,7 @@ export async function handleConfirm(url: URL, env: Env) {
 
 export async function handleUnsubscribe(url: URL, env: Env) {
   const token = url.searchParams.get('token') || ''
-  const origin = siteOrigin(env)
+  const origin = appOrigin(url.searchParams.get('site'), env)
   const subs = (await sb(
     env,
     `subscribers?manage_token=eq.${encodeURIComponent(token)}&select=*`,

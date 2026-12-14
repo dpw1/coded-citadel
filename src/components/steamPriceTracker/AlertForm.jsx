@@ -3,22 +3,26 @@ import { Link } from 'react-router-dom'
 import {
   createAlert,
   currencyForCountry,
+  currencySymbol,
   fetchPrice,
+  formatAmountInput,
   formatMoney,
   getStoredCountry,
   getStoredEmail,
   getTurnstileSiteKey,
   localeForCountry,
+  parseAmountToCents,
+  sanitizeAmountInput,
   searchGames,
   setStoredCountry,
   setStoredEmail,
 } from '../../lib/steamPriceTrackerApi'
 import GameSearchInput from './GameSearchInput'
-import RegionSelect from './RegionSelect'
 
 function defaultPriceThreshold(game) {
   if (game?.final_cents == null) return ''
-  return String(Math.round(game.final_cents * 0.75))
+  const halfUnits = Math.round(game.final_cents * 0.5 / 100)
+  return String(Math.max(0, halfUnits) * 100)
 }
 
 function defaultDiscountThreshold(game) {
@@ -62,6 +66,7 @@ export default function AlertForm() {
   const [game, setGame] = useState(null)
   const [kind, setKind] = useState('price')
   const [priceCents, setPriceCents] = useState('')
+  const [priceText, setPriceText] = useState('')
   const [percentOff, setPercentOff] = useState('50')
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState(null)
@@ -130,7 +135,9 @@ export default function AlertForm() {
     function applyPrice(p) {
       setGame((g) => (g && g.appid === p.appid ? { ...g, ...p } : g))
       if (p.final_cents != null) {
-        setPriceCents(String(Math.round(p.final_cents * 0.75)))
+        const cents = defaultPriceThreshold(p)
+        setPriceCents(cents)
+        setPriceText(formatAmountInput(cents, localeForCountry(cc)))
       }
     }
     void refreshPrice()
@@ -144,6 +151,7 @@ export default function AlertForm() {
     setStoredCountry(next)
     const currency = currencyForCountry(next)
     setGame((g) => (g ? { ...g, currency, country_code: next } : g))
+    setPriceText(formatAmountInput(priceCents, localeForCountry(next)))
   }
 
   function choosePrice() {
@@ -191,6 +199,7 @@ export default function AlertForm() {
 
   const currency = currencyForCountry(cc) || game?.currency || 'USD'
   const moneyLocale = localeForCountry(cc)
+  const symbol = currencySymbol(currency, moneyLocale)
   const offCents = discountedCents(game, percentOff)
   const resultLine =
     kind === 'discount' && Number(percentOff) > 0
@@ -209,6 +218,7 @@ export default function AlertForm() {
     >
       <GameSearchInput
         cc={cc}
+        onCountryChange={changeCountry}
         selected={game}
         onSelect={(item) => {
           setGame(item)
@@ -216,12 +226,15 @@ export default function AlertForm() {
           setKind('price')
           setPercentOff(defaultDiscountThreshold(item))
           if (item?.final_cents != null) {
-            setPriceCents(String(Math.round(item.final_cents * 0.75)))
+            const cents = defaultPriceThreshold(item)
+            setPriceCents(cents)
+            setPriceText(formatAmountInput(cents, localeForCountry(cc)))
           }
         }}
         onClear={() => {
           setGame(null)
           setPriceCents('')
+          setPriceText('')
           setPercentOff('50')
           setStatus(null)
         }}
@@ -240,25 +253,30 @@ export default function AlertForm() {
                   name="spt-kind"
                   checked={kind === 'price'}
                   onChange={choosePrice}
-                  aria-label="Alert when priced at"
+                  aria-label="Email me when this game is at this price or cheaper:"
                 />
-                <span>Email me at or below</span>
+                <span>Email me when this game is at this price or cheaper:</span>
               </div>
               <div className="CC__spt-choice-fields" onClick={(e) => e.stopPropagation()}>
-                <input
-                  className="CC__input CC__spt-inline"
-                  inputMode="decimal"
-                  aria-label={`Target price in ${currency}`}
-                  value={priceCents ? (Number(priceCents) / 100).toString() : ''}
-                  onFocus={choosePrice}
-                  onChange={(e) => {
-                    choosePrice()
-                    const n = Number.parseFloat(e.target.value)
-                    setPriceCents(Number.isFinite(n) ? String(Math.round(n * 100)) : '')
-                  }}
-                  required={kind === 'price'}
-                />
-                <RegionSelect value={cc} onChange={changeCountry} />
+                <div className="CC__spt-money">
+                  <span className="CC__spt-money-ccy" aria-hidden="true">
+                    {symbol}
+                  </span>
+                  <input
+                    className="CC__input CC__spt-inline"
+                    inputMode="decimal"
+                    aria-label={`Target price in ${currency}`}
+                    value={priceText}
+                    onFocus={choosePrice}
+                    onChange={(e) => {
+                      choosePrice()
+                      const next = sanitizeAmountInput(e.target.value, moneyLocale)
+                      setPriceText(next)
+                      setPriceCents(parseAmountToCents(next, moneyLocale))
+                    }}
+                    required={kind === 'price'}
+                  />
+                </div>
               </div>
             </div>
 
@@ -315,10 +333,14 @@ export default function AlertForm() {
               placeholder="Email"
               aria-label="Email"
             />
-            {siteKey ? <div className="CC__spt-turnstile" ref={turnstileBox} /> : null}
             <button className="CC__btn CC__btn--primary CC__spt-submit" type="submit" disabled={busy}>
               {busy ? 'Sending…' : 'Confirm'}
             </button>
+            <p className="CC__spt-hint CC__spt-privacy-note">
+              Privacy-friendly: you’ll receive emails exclusively when the price hits your target. Never
+              promos, marketing, or anything else.
+            </p>
+            {siteKey ? <div className="CC__spt-turnstile" ref={turnstileBox} /> : null}
           </div>
         </div>
       ) : null}
