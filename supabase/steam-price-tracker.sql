@@ -55,13 +55,8 @@ create table if not exists alerts (
   status            text not null default 'pending'
                     check (status in ('pending','active','triggered','paused','deleted')),
   created_at        timestamptz not null default now(),
-  triggered_at      timestamptz,
-  unique (subscriber_id, appid, country_code, kind)
+  triggered_at      timestamptz
 );
-
-create unique index if not exists alerts_one_live_per_subscriber
-  on alerts (subscriber_id)
-  where status in ('pending', 'active');
 
 create index if not exists alerts_status_appid on alerts (status, appid);
 create index if not exists alerts_country_status on alerts (country_code, status);
@@ -113,7 +108,17 @@ alter table alerts enable row level security;
 alter table notifications enable row level security;
 alter table verifications enable row level security;
 alter table cron_runs enable row level security;
+create table if not exists tracker_whitelist (
+  email      citext primary key,
+  created_at timestamptz not null default now()
+);
+
+insert into tracker_whitelist (email)
+values ('possesswithin@gmail.com')
+on conflict (email) do nothing;
+
 alter table admin_audit_log enable row level security;
+alter table tracker_whitelist enable row level security;
 
 grant usage on schema public to service_role;
 grant all on all tables in schema public to service_role;

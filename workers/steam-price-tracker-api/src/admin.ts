@@ -83,12 +83,42 @@ export async function handleAdmin(request: Request, env: Env, origin: string | n
       {
         alerts: rows.map((r) => ({
           ...r,
-          email: maskEmail(r.subscribers?.email || ''),
+          email: r.subscribers?.email || '',
+          maskedEmail: maskEmail(r.subscribers?.email || ''),
         })),
       },
       200,
       origin,
     )
+  }
+
+  if (path === '/v1/admin/whitelist' && request.method === 'GET') {
+    const rows = (await sb(env, 'tracker_whitelist?select=email,created_at&order=email.asc')) as Array<{
+      email: string
+      created_at: string
+    }>
+    return jsonResponse({ emails: rows }, 200, origin)
+  }
+
+  if (path === '/v1/admin/whitelist' && request.method === 'POST') {
+    const body = (await request.json()) as { email?: string }
+    const email = String(body.email || '').trim().toLowerCase()
+    if (!email.includes('@')) return jsonResponse({ error: 'Email required' }, 400, origin)
+    await sb(env, 'tracker_whitelist', {
+      method: 'POST',
+      prefer: 'resolution=merge-duplicates',
+      body: JSON.stringify({ email }),
+    })
+    await audit(env, 'whitelist_add', email)
+    return jsonResponse({ ok: true }, 200, origin)
+  }
+
+  if (path === '/v1/admin/whitelist' && request.method === 'DELETE') {
+    const body = (await request.json()) as { email?: string }
+    const email = String(body.email || '').trim().toLowerCase()
+    await sb(env, `tracker_whitelist?email=eq.${encodeURIComponent(email)}`, { method: 'DELETE' })
+    await audit(env, 'whitelist_remove', email)
+    return jsonResponse({ ok: true }, 200, origin)
   }
 
   if (path.startsWith('/v1/admin/alerts/') && path.endsWith('/email') && request.method === 'GET') {

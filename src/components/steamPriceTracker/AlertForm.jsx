@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   createAlert,
   currencyForCountry,
@@ -333,16 +334,19 @@ export default function AlertForm() {
 
       {status?.occupied && !status.alreadyAtTarget ? (
         <div className="CC__spt-banner" role="status">
-          <p>You’re watching {status.current?.name || status.current?.apps?.name}.</p>
-          <button type="button" className="CC__btn CC__btn--primary" onClick={() => void submit({ replace: true })}>
-            Track this instead
-          </button>
+          <p>{status.message || 'You’re at the alert limit.'}</p>
+          <Link className="CC__spt-manage-link" to="/tools/steam-price-tracker/alerts">
+            Manage on My alerts
+          </Link>
         </div>
       ) : null}
 
       {status?.duplicate ? (
         <p className="CC__spt-banner" role="status">
-          Already watching this. Change the target and send again.
+          Already watching this. Change the target and send again.{' '}
+          <Link className="CC__spt-manage-link" to="/tools/steam-price-tracker/alerts">
+            Manage it on My alerts
+          </Link>
         </p>
       ) : null}
 

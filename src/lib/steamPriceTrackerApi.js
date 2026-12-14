@@ -149,6 +149,13 @@ export function deleteAlert(id, token) {
   return api(`/v1/alerts/${id}?token=${encodeURIComponent(token)}`, { method: 'DELETE' })
 }
 
+export function updateAlert(id, token, body) {
+  return api(`/v1/alerts/${id}?token=${encodeURIComponent(token)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(body),
+  })
+}
+
 export function rearmAlert(id, token) {
   return api(`/v1/alerts/${id}/rearm?token=${encodeURIComponent(token)}`, { method: 'POST' })
 }

@@ -21,7 +21,7 @@ export function corsHeaders(origin: string | null): HeadersInit {
   const allowed = originAllowed(origin) ? origin : 'https://codedcitadel.com'
   return {
     'Access-Control-Allow-Origin': allowed,
-    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Accept, Authorization',
     'Access-Control-Max-Age': '86400',
   }

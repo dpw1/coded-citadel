@@ -4,6 +4,7 @@ import {
   handleConfirm,
   handleCreateAlert,
   handleDeleteAlert,
+  handleUpdateAlert,
   handleListAlerts,
   handleManageLink,
   handleRearm,
@@ -100,6 +101,9 @@ export default {
       const alertMatch = path.match(/^\/v1\/alerts\/([0-9a-f-]+)$/i)
       if (alertMatch && request.method === 'DELETE') {
         return handleDeleteAlert(alertMatch[1], url, env, origin)
+      }
+      if (alertMatch && request.method === 'PATCH') {
+        return handleUpdateAlert(alertMatch[1], request, url, env, origin)
       }
       const rearm = path.match(/^\/v1\/alerts\/([0-9a-f-]+)\/rearm$/i)
       if (rearm && request.method === 'POST') {

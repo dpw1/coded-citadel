@@ -13,6 +13,7 @@ import {
   rearmAlert,
   requestManageLink,
   setStoredManageToken,
+  updateAlert,
 } from '../lib/steamPriceTrackerApi'
 import '../App.css'
 import './SteamPriceTrackerPage.css'
@@ -89,10 +90,8 @@ function AlertsMain() {
           </p>
         ) : null}
         {!token ? (
-          <form className="CC__card CC__spt-form" onSubmit={sendLink}>
-            <label className="CC__spt-label" htmlFor="spt-manage-email">
-              Email
-            </label>
+          <form className="CC__spt-gate" onSubmit={sendLink}>
+            <p className="CC__spt-hint">We’ll email a private link to view and edit your alerts.</p>
             <input
               id="spt-manage-email"
               className="CC__input"
@@ -100,6 +99,8 @@ function AlertsMain() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email"
+              aria-label="Email"
             />
             <button className="CC__btn CC__btn--primary" type="submit">
               Email me a link
@@ -108,26 +109,37 @@ function AlertsMain() {
           </form>
         ) : (
           <>
-            <p className="CC__spt-hint">
-              Signed in as {data?.email || '…'}{' '}
-              <button
-                type="button"
-                className="CC__btn CC__btn--outline"
-                onClick={() => {
-                  setStoredManageToken('')
-                  setToken('')
-                  setData(null)
-                }}
-              >
-                Sign out
-              </button>
-            </p>
+            <div className="CC__spt-manage-bar">
+              <p className="CC__spt-manage-email">{data?.email || '…'}</p>
+              <div className="CC__spt-manage-bar-actions">
+                <Link className="CC__btn CC__btn--primary" to="/tools/steam-price-tracker">
+                  Add alert
+                </Link>
+                <button
+                  type="button"
+                  className="CC__btn CC__btn--outline"
+                  onClick={() => {
+                    setStoredManageToken('')
+                    setToken('')
+                    setData(null)
+                  }}
+                >
+                  Sign out
+                </button>
+              </div>
+            </div>
             <TrackedList
               alerts={data?.alerts}
               busyId={busyId}
               onDelete={async (id) => {
                 setBusyId(id)
                 await deleteAlert(id, token)
+                setData(await listAlerts(token))
+                setBusyId('')
+              }}
+              onUpdate={async (id, body) => {
+                setBusyId(id)
+                await updateAlert(id, token, body)
                 setData(await listAlerts(token))
                 setBusyId('')
               }}
@@ -140,9 +152,6 @@ function AlertsMain() {
               }}
             />
             {message ? <p className="CC__spt-hint">{message}</p> : null}
-            <p>
-              <Link to="/tools/steam-price-tracker">Track a different game</Link>
-            </p>
           </>
         )}
       </section>

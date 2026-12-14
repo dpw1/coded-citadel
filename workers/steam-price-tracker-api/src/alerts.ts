@@ -100,12 +100,28 @@ async function getOrCreateSubscriber(env: Env, email: string, source: string): P
   return created[0]
 }
 
-async function liveAlertFor(env: Env, subscriberId: string): Promise<(AlertRow & { apps?: { name: string; header_image: string } }) | null> {
-  const rows = (await sb(
+const FREE_ALERT_CAP = 3
+
+async function isWhitelisted(env: Env, email: string) {
+  try {
+    const rows = (await sb(
+      env,
+      `tracker_whitelist?email=eq.${encodeURIComponent(email)}&select=email`,
+    )) as Array<{ email: string }>
+    return Boolean(rows[0])
+  } catch {
+    return false
+  }
+}
+
+async function liveAlertsFor(
+  env: Env,
+  subscriberId: string,
+): Promise<Array<AlertRow & { apps?: { name: string; header_image: string } }>> {
+  return (await sb(
     env,
     `alerts?subscriber_id=eq.${subscriberId}&status=in.(pending,active)&select=*,apps(name,header_image)`,
   )) as Array<AlertRow & { apps?: { name: string; header_image: string } }>
-  return rows[0] || null
 }
 
 async function upsertApp(
@@ -197,72 +213,34 @@ export async function handleCreateAlert(request: Request, env: Env, origin: stri
   if (sub.unsubscribed_at) {
     return jsonResponse({ ok: true, message: NEUTRAL_CREATE }, 200, origin)
   }
-  const live = await liveAlertFor(env, sub.id)
-  if (live && !body.replace) {
-    if (live.appid === appid && live.kind === kind && live.country_code === cc) {
-      return jsonResponse(
-        {
-          duplicate: true,
-          current: live,
-          message: 'You’re already watching this.',
-        },
-        200,
-        origin,
-      )
-    }
+  const live = await liveAlertsFor(env, sub.id)
+  const unlimited = await isWhitelisted(env, email)
+  if (!unlimited && live.length >= FREE_ALERT_CAP) {
     return jsonResponse(
       {
         occupied: true,
-        current: {
-          ...live,
-          name: live.apps?.name,
-          header_image: live.apps?.header_image,
-        },
-        incoming: { appid, name: quote.name, header_image: quote.header_image, kind, threshold, cc },
-        message: `You’re already watching ${live.apps?.name || 'another game'}.`,
+        cap: FREE_ALERT_CAP,
+        current: live[0],
+        message: `You’re watching ${FREE_ALERT_CAP} games already. Delete one from My alerts to add another.`,
       },
       200,
       origin,
     )
   }
-  if (live && body.replace) {
-    await sb(env, `alerts?id=eq.${live.id}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ status: 'deleted' }),
-    })
-  }
-  let created: AlertRow
-  try {
-    const rows = (await sb(env, 'alerts', {
-      method: 'POST',
-      prefer: 'return=representation',
-      body: JSON.stringify({
-        subscriber_id: sub.id,
-        appid,
-        country_code: cc,
-        kind,
-        threshold_cents: thresholdCents,
-        threshold_percent: thresholdPercent,
-        status: sub.verified_at ? 'active' : 'pending',
-      }),
-    })) as AlertRow[]
-    created = rows[0]
-  } catch (err) {
-    const msg = String((err as Error).message || err)
-    if (msg.includes('alerts_one_live_per_subscriber') || msg.includes('23505')) {
-      const again = await liveAlertFor(env, sub.id)
-      return jsonResponse(
-        {
-          occupied: true,
-          current: again,
-          message: 'You’re already watching something.',
-        },
-        200,
-        origin,
-      )
-    }
-    throw err
-  }
+  const rows = (await sb(env, 'alerts', {
+    method: 'POST',
+    prefer: 'return=representation',
+    body: JSON.stringify({
+      subscriber_id: sub.id,
+      appid,
+      country_code: cc,
+      kind,
+      threshold_cents: thresholdCents,
+      threshold_percent: thresholdPercent,
+      status: sub.verified_at ? 'active' : 'pending',
+    }),
+  })) as AlertRow[]
+  const created = rows[0]
   if (!sub.verified_at) {
     const tokenRows = (await sb(env, 'verifications', {
       method: 'POST',
@@ -336,6 +314,42 @@ export async function handleDeleteAlert(id: string, url: URL, env: Env, origin: 
   return jsonResponse({ ok: true }, 200, origin)
 }
 
+export async function handleUpdateAlert(
+  id: string,
+  request: Request,
+  url: URL,
+  env: Env,
+  origin: string | null,
+) {
+  const token = url.searchParams.get('token') || ''
+  const body = (await request.json()) as { threshold?: number; kind?: string }
+  const threshold = Number(body.threshold)
+  if (!Number.isFinite(threshold) || threshold <= 0) {
+    return jsonResponse({ error: 'Enter a target.' }, 400, origin)
+  }
+  const subs = (await sb(
+    env,
+    `subscribers?manage_token=eq.${encodeURIComponent(token)}&select=id`,
+  )) as Array<{ id: string }>
+  if (!subs[0]) return jsonResponse({ error: 'Invalid link' }, 404, origin)
+  const existing = (await sb(
+    env,
+    `alerts?id=eq.${id}&subscriber_id=eq.${subs[0].id}&select=*`,
+  )) as AlertRow[]
+  const row = existing[0]
+  if (!row) return jsonResponse({ error: 'Not found' }, 404, origin)
+  const nextKind = body.kind === 'discount' || body.kind === 'price' ? body.kind : row.kind
+  const patch: Record<string, unknown> =
+    nextKind === 'price'
+      ? { kind: 'price', threshold_cents: Math.round(threshold), threshold_percent: null }
+      : { kind: 'discount', threshold_percent: Math.round(threshold), threshold_cents: null }
+  await sb(env, `alerts?id=eq.${id}&subscriber_id=eq.${subs[0].id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(patch),
+  })
+  return jsonResponse({ ok: true }, 200, origin)
+}
+
 export async function handleRearm(id: string, url: URL, env: Env, origin: string | null) {
   const token = url.searchParams.get('token') || ''
   const subs = (await sb(
@@ -344,10 +358,14 @@ export async function handleRearm(id: string, url: URL, env: Env, origin: string
   )) as SubRow[]
   const sub = subs[0]
   if (!sub) return jsonResponse({ error: 'Invalid link' }, 404, origin)
-  const live = await liveAlertFor(env, sub.id)
-  if (live && live.id !== id) {
+  const live = await liveAlertsFor(env, sub.id)
+  const unlimited = await isWhitelisted(env, sub.email)
+  if (!unlimited && live.length >= FREE_ALERT_CAP && !live.some((a) => a.id === id)) {
     return jsonResponse(
-      { occupied: true, current: live, message: 'You’re already watching something else.' },
+      {
+        occupied: true,
+        message: `You’re watching ${FREE_ALERT_CAP} games already. Delete one first.`,
+      },
       200,
       origin,
     )

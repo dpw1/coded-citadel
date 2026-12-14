@@ -346,10 +346,8 @@
               <span class="admin__sidebar-group-chevron" aria-hidden="true"></span>
             </button>
             <div class="admin__sidebar-group-items" id="sidebar-group-spt" role="group" aria-label="Steam Price Tracker">
-              <button type="button" class="admin__subtab admin__sidebar-subitem admin__subtab--active" role="tab" aria-selected="true" data-spt-subtab="health" id="spt-subtab-health">Health</button>
-              <button type="button" class="admin__subtab admin__sidebar-subitem" role="tab" aria-selected="false" data-spt-subtab="funnel" id="spt-subtab-funnel">Funnel</button>
-              <button type="button" class="admin__subtab admin__sidebar-subitem" role="tab" aria-selected="false" data-spt-subtab="alerts" id="spt-subtab-alerts">Alerts</button>
-              <button type="button" class="admin__subtab admin__sidebar-subitem" role="tab" aria-selected="false" data-spt-subtab="email" id="spt-subtab-email">Email</button>
+              <button type="button" class="admin__subtab admin__sidebar-subitem admin__subtab--active" role="tab" aria-selected="true" data-spt-subtab="alerts" id="spt-subtab-alerts">Alerts</button>
+              <button type="button" class="admin__subtab admin__sidebar-subitem" role="tab" aria-selected="false" data-spt-subtab="whitelist" id="spt-subtab-whitelist">Whitelist</button>
             </div>
           </div>
         </nav>
@@ -1759,41 +1757,32 @@
       </div>
       <p class="admin__status" id="spt-status">Token is stored in sessionStorage only.</p>
 
-      <div id="spt-subpanel-health" role="tabpanel">
-        <h3>Health</h3>
-        <pre class="admin__license-json" id="spt-health-json">{}</pre>
-        <h3>Top games</h3>
-        <pre class="admin__license-json" id="spt-games-json">{}</pre>
-        <h3>Sources</h3>
-        <pre class="admin__license-json" id="spt-sources-json">{}</pre>
-      </div>
-      <div id="spt-subpanel-funnel" role="tabpanel" hidden>
-        <div class="admin__kpis">
-          <div class="admin__kpi"><div class="admin__kpi-label">Created</div><div class="admin__kpi-value" id="spt-kpi-created">0</div></div>
-          <div class="admin__kpi"><div class="admin__kpi-label">Pending</div><div class="admin__kpi-value" id="spt-kpi-pending">0</div></div>
-          <div class="admin__kpi"><div class="admin__kpi-label">Active</div><div class="admin__kpi-value" id="spt-kpi-active">0</div></div>
-          <div class="admin__kpi"><div class="admin__kpi-label">Triggered</div><div class="admin__kpi-value" id="spt-kpi-triggered">0</div></div>
-        </div>
-      </div>
-      <div id="spt-subpanel-alerts" role="tabpanel" hidden>
+      <div id="spt-subpanel-alerts" role="tabpanel">
         <div class="admin__users-table-wrap">
           <table class="admin__users-table">
             <thead>
-              <tr><th>game</th><th>condition</th><th>cc</th><th>status</th><th>created</th><th>email</th><th></th></tr>
+              <tr><th>email</th><th>games</th></tr>
             </thead>
             <tbody id="spt-alerts-body"></tbody>
           </table>
         </div>
-        <form class="admin__gifts-form" id="spt-unsub-form">
-          <label class="admin__filter-group">
-            <span class="admin__filter-label">Force-unsubscribe email</span>
-            <input type="email" id="spt-unsub-email" class="admin__users-search" />
-          </label>
-          <button type="submit" class="admin__btn admin__btn--outline">Unsubscribe</button>
-        </form>
       </div>
-      <div id="spt-subpanel-email" role="tabpanel" hidden>
-        <pre class="admin__license-json" id="spt-email-json">{}</pre>
+      <div id="spt-subpanel-whitelist" role="tabpanel" hidden>
+        <form class="admin__gifts-form" id="spt-whitelist-form">
+          <label class="admin__filter-group">
+            <span class="admin__filter-label">Unlimited-tracker email</span>
+            <input type="email" id="spt-whitelist-email" class="admin__users-search" required />
+          </label>
+          <button type="submit" class="admin__btn">Add</button>
+        </form>
+        <div class="admin__users-table-wrap">
+          <table class="admin__users-table">
+            <thead>
+              <tr><th>email</th><th></th></tr>
+            </thead>
+            <tbody id="spt-whitelist-body"></tbody>
+          </table>
+        </div>
       </div>
     </section>
       </div>
