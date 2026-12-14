@@ -14,6 +14,9 @@ export function getTurnstileSiteKey() {
 const TOKEN_KEY = 'steamPriceTrackerManageToken'
 const EMAIL_KEY = 'steamPriceTrackerEmail'
 const CC_KEY = 'steamPriceTrackerCountry'
+const WISHLIST_CACHE_KEY = 'steamPriceTrackerWishlistCache'
+const GAME_TARGETS_KEY = 'steamPriceTrackerGameTargets'
+const WISHLIST_TTL_MS = 24 * 60 * 60 * 1000
 
 export function getStoredManageToken() {
   try {
@@ -60,6 +63,75 @@ export function getStoredCountry() {
 export function setStoredCountry(cc) {
   try {
     if (cc) localStorage.setItem(CC_KEY, cc)
+  } catch {
+    /* ignore */
+  }
+}
+
+export function getWishlistCache() {
+  try {
+    const raw = localStorage.getItem(WISHLIST_CACHE_KEY)
+    if (!raw) return null
+    const data = JSON.parse(raw)
+    if (!data?.savedAt || Date.now() - Number(data.savedAt) > WISHLIST_TTL_MS) {
+      localStorage.removeItem(WISHLIST_CACHE_KEY)
+      return null
+    }
+    return data
+  } catch {
+    return null
+  }
+}
+
+export function setWishlistCache(payload) {
+  try {
+    if (!payload) {
+      localStorage.removeItem(WISHLIST_CACHE_KEY)
+      return
+    }
+    localStorage.setItem(
+      WISHLIST_CACHE_KEY,
+      JSON.stringify({ ...payload, savedAt: Date.now() }),
+    )
+  } catch {
+    /* ignore */
+  }
+}
+
+export function getGameTargetsCache() {
+  try {
+    const raw = localStorage.getItem(GAME_TARGETS_KEY)
+    if (!raw) return {}
+    const data = JSON.parse(raw)
+    return data && typeof data === 'object' ? data : {}
+  } catch {
+    return {}
+  }
+}
+
+export function getGameTarget(appid) {
+  const all = getGameTargetsCache()
+  return all[String(appid)] || null
+}
+
+export function setGameTarget(appid, target) {
+  try {
+    const all = getGameTargetsCache()
+    if (!target) delete all[String(appid)]
+    else all[String(appid)] = target
+    localStorage.setItem(GAME_TARGETS_KEY, JSON.stringify(all))
+  } catch {
+    /* ignore */
+  }
+}
+
+export function setGameTargetsCache(map) {
+  try {
+    const all = getGameTargetsCache()
+    for (const [id, target] of Object.entries(map || {})) {
+      if (target) all[String(id)] = target
+    }
+    localStorage.setItem(GAME_TARGETS_KEY, JSON.stringify(all))
   } catch {
     /* ignore */
   }
@@ -131,6 +203,24 @@ export async function resolveGame(q, cc) {
 
 export function fetchPrice(appid, cc) {
   return api(`/v1/price?appid=${appid}&cc=${encodeURIComponent(cc)}`)
+}
+
+export async function fetchWishlist(q, cc) {
+  const query = `/v1/wishlist?q=${encodeURIComponent(q)}&cc=${encodeURIComponent(cc)}`
+  const base = getSteamPriceTrackerApiBase()
+  if (base) {
+    try {
+      return await api(query)
+    } catch {
+      /* local Vite proxy while the Worker route is not deployed yet */
+    }
+  }
+  const res = await fetch(
+    `/__spt/wishlist?q=${encodeURIComponent(q)}&cc=${encodeURIComponent(cc)}`,
+  )
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.error || 'Could not load that wishlist.')
+  return data
 }
 
 export function fetchSteamLow(appid, cc) {
@@ -256,6 +346,16 @@ export function parseAmountToCents(raw, locale) {
   return String(Math.round(n * 100))
 }
 
+export function percentOffFromTargetPrice(game, targetCents) {
+  const target = Number(targetCents)
+  if (targetCents === '' || targetCents == null || !Number.isFinite(target) || target < 0) return null
+  const base = game?.initial_cents ?? game?.final_cents
+  if (base == null || base <= 0) return null
+  if (target >= base) return 0
+  const pct = Math.round((1 - target / base) * 100)
+  return Math.max(0, Math.min(100, pct))
+}
+
 export function currencySymbol(currency = 'USD', locale) {
   const loc =
     locale || COUNTRY_OPTIONS.find((o) => o.currency === currency)?.locale || undefined
@@ -268,7 +368,7 @@ export function currencySymbol(currency = 'USD', locale) {
 }
 
 export function formatMoney(cents, currency = 'USD', locale) {
-  if (cents == null) return '—'
+  if (cents == null) return '-'
   const loc =
     locale || COUNTRY_OPTIONS.find((o) => o.currency === currency)?.locale || undefined
   try {

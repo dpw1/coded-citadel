@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseSteamAppId } from './urls'
+import { parseSteamAppId, parseWishlistInput } from './urls'
 
 describe('parseSteamAppId', () => {
   it('parses store URLs', () => {
@@ -18,5 +18,22 @@ describe('parseSteamAppId', () => {
 
   it('returns null for names', () => {
     expect(parseSteamAppId('Cyberpunk 2077')).toBeNull()
+  })
+})
+
+describe('parseWishlistInput', () => {
+  it('parses share links', () => {
+    expect(
+      parseWishlistInput(
+        'https://store.steampowered.com/wishlist/profiles/76561198058790702/?st=8961469577474427296',
+      ),
+    ).toEqual({ steamid: '76561198058790702', shareToken: '8961469577474427296' })
+  })
+
+  it('parses a SteamID64', () => {
+    expect(parseWishlistInput('76561198058790702')).toEqual({
+      steamid: '76561198058790702',
+      shareToken: null,
+    })
   })
 })

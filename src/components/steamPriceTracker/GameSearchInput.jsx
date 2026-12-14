@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import {
+  currencyForCountry,
   fetchSteamLow,
   formatMoney,
+  localeForCountry,
   parseSteamAppId,
   resolveGame,
   searchGames,
@@ -9,6 +11,8 @@ import {
 import RegionSelect from './RegionSelect'
 
 export default function GameSearchInput({ cc, onCountryChange, onSelect, selected, onClear }) {
+  const currency = currencyForCountry(cc)
+  const moneyLocale = localeForCountry(cc)
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
   const [items, setItems] = useState([])
@@ -112,7 +116,7 @@ export default function GameSearchInput({ cc, onCountryChange, onSelect, selecte
           <div className="CC__spt-picked-copy">
             <strong>{selected.name}</strong>
             <span>
-              {selected.is_free ? 'Free' : formatMoney(selected.final_cents, selected.currency)}
+              {selected.is_free ? 'Free' : formatMoney(selected.final_cents, currency, moneyLocale)}
               {selected.discount_percent ? ` · ${selected.discount_percent}% off` : ''}
             </span>
             {low ? (
@@ -193,7 +197,7 @@ export default function GameSearchInput({ cc, onCountryChange, onSelect, selecte
                 <span>
                   <strong>{item.name}</strong>
                   <small>
-                    {item.is_free ? 'Free' : formatMoney(item.final_cents, item.currency)}
+                    {item.is_free ? 'Free' : formatMoney(item.final_cents, currency, moneyLocale)}
                     {item.discount_percent ? ` · ${item.discount_percent}% off` : ''}
                   </small>
                 </span>

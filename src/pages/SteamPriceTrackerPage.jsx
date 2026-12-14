@@ -20,7 +20,7 @@ import {
 import '../App.css'
 import './SteamPriceTrackerPage.css'
 
-const TITLE = 'Steam Price Tracker — email alerts for Steam deals | Coded Citadel'
+const TITLE = 'Steam Price Tracker - email alerts for Steam deals | Coded Citadel'
 const DESC =
   'Watch one Steam game and get an email when the price drops or a sale hits your target discount. Free, no account.'
 

@@ -14,6 +14,7 @@ import {
 import { handleAdmin } from './admin'
 import { runCron } from './cron'
 import { cachedJson, getPrice, getSteamTwoYearLow, resolveQuery, searchStore } from './steam/client'
+import { fetchWishlist } from './steam/wishlist'
 
 function ccFrom(request: Request, url: URL) {
   const q = url.searchParams.get('cc')
@@ -87,6 +88,20 @@ export default {
         const cc = ccFrom(request, url)
         const items = await resolveQuery(env, q, cc)
         return jsonResponse({ items }, 200, origin)
+      }
+
+      if (path === '/v1/wishlist' && request.method === 'GET') {
+        const q = url.searchParams.get('url') || url.searchParams.get('q') || ''
+        const cc = ccFrom(request, url)
+        const cacheReq = new Request(url.toString(), request)
+        try {
+          const items = await cachedJson(cacheReq, 300, () => fetchWishlist(env, q, cc))
+          return jsonResponse({ items }, 200, origin)
+        } catch (err) {
+          const message = err instanceof Error ? err.message : 'Could not load that wishlist.'
+          const status = /paste|private|no games/i.test(message) ? 400 : 502
+          return jsonResponse({ error: message, items: [] }, status, origin)
+        }
       }
 
       if (path === '/v1/alerts' && request.method === 'POST') {

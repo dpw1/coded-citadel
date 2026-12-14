@@ -3,21 +3,28 @@ import { Link } from 'react-router-dom'
 import {
   createAlert,
   currencyForCountry,
-  currencySymbol,
   fetchPrice,
   formatAmountInput,
   formatMoney,
+  getGameTarget,
+  getGameTargetsCache,
   getStoredCountry,
   getStoredEmail,
   getTurnstileSiteKey,
+  getWishlistCache,
   localeForCountry,
-  parseAmountToCents,
-  sanitizeAmountInput,
   searchGames,
+  setGameTarget,
+  setGameTargetsCache,
   setStoredCountry,
   setStoredEmail,
+  setWishlistCache,
 } from '../../lib/steamPriceTrackerApi'
 import GameSearchInput from './GameSearchInput'
+import GamePriceFields from './GamePriceFields'
+import RegionSelect from './RegionSelect'
+import WishlistImport from './WishlistImport'
+import WishlistStepper from './WishlistStepper'
 
 function defaultPriceThreshold(game) {
   if (game?.final_cents == null) return ''
@@ -28,6 +35,16 @@ function defaultPriceThreshold(game) {
 function defaultDiscountThreshold(game) {
   if (game?.discount_percent) return String(Math.max(game.discount_percent + 5, 25))
   return '50'
+}
+
+function defaultAlertTarget(game, locale) {
+  const cents = defaultPriceThreshold(game)
+  return {
+    kind: 'price',
+    cents,
+    text: cents === '' ? '' : formatAmountInput(cents, locale),
+    percentOff: defaultDiscountThreshold(game),
+  }
 }
 
 function loadTurnstileScript() {
@@ -52,22 +69,34 @@ function loadTurnstileScript() {
   return window.__sptTurnstileLoader
 }
 
-function discountedCents(game, percent) {
-  const pct = Number(percent)
-  if (!Number.isFinite(pct) || pct <= 0) return null
-  const base = game?.initial_cents ?? game?.final_cents
-  if (base == null) return null
-  return Math.round(base * (1 - pct / 100))
-}
-
 export default function AlertForm() {
   const siteKey = getTurnstileSiteKey()
+  const [draft] = useState(() => getWishlistCache() || {})
   const [cc, setCc] = useState('US')
-  const [game, setGame] = useState(null)
+  const [mode, setMode] = useState(draft.mode === 'wishlist' ? 'wishlist' : 'search')
+  const [game, setGame] = useState(() => {
+    if (draft.step >= 3 && Array.isArray(draft.items) && Array.isArray(draft.selectedIds)) {
+      return draft.items.find((item) => draft.selectedIds.includes(item.appid)) || null
+    }
+    return null
+  })
+  const [pickedGames, setPickedGames] = useState(() => {
+    if (draft.step >= 3 && Array.isArray(draft.items) && Array.isArray(draft.selectedIds)) {
+      return draft.items.filter((item) => draft.selectedIds.includes(item.appid))
+    }
+    return []
+  })
+  const [wishUrl, setWishUrl] = useState(draft.url || '')
+  const [wishItems, setWishItems] = useState(() => (Array.isArray(draft.items) ? draft.items : []))
+  const [wishSelected, setWishSelected] = useState(
+    () => new Set(Array.isArray(draft.selectedIds) ? draft.selectedIds : []),
+  )
+  const [wishStep, setWishStep] = useState(draft.step || 1)
   const [kind, setKind] = useState('price')
   const [priceCents, setPriceCents] = useState('')
   const [priceText, setPriceText] = useState('')
   const [percentOff, setPercentOff] = useState('50')
+  const [targets, setTargets] = useState(() => getGameTargetsCache())
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -81,7 +110,17 @@ export default function AlertForm() {
   }, [])
 
   useEffect(() => {
-    if (!siteKey || !game) return undefined
+    setWishlistCache({
+      url: wishUrl,
+      items: wishItems,
+      selectedIds: [...wishSelected],
+      step: wishStep,
+      mode,
+    })
+  }, [wishUrl, wishItems, wishSelected, wishStep, mode])
+
+  useEffect(() => {
+    if (!siteKey || (!game && !(mode === 'wishlist' && wishStep === 4))) return undefined
     let cancelled = false
     void loadTurnstileScript().then(() => {
       if (cancelled || !turnstileBox.current || !window.turnstile) return
@@ -109,80 +148,124 @@ export default function AlertForm() {
       }
       turnstileId.current = ''
     }
-  }, [siteKey, game?.appid])
+  }, [siteKey, game?.appid, pickedGames.length, mode, wishStep])
 
   useEffect(() => {
-    if (!game?.appid) return
+    const games = pickedGames.length ? pickedGames : game ? [game] : []
+    if (!games.length) return undefined
     let cancelled = false
-    const appid = game.appid
-    async function refreshPrice() {
+    const locale = localeForCountry(cc)
+    async function refreshOne(appid) {
       try {
         const data = await fetchPrice(appid, cc)
-        if (cancelled || !data.price) throw new Error('no price')
-        applyPrice(data.price)
-        return
+        if (data.price) return data.price
       } catch {
-        /* local Steam search fallback */
+        /* fall through */
       }
       try {
         const data = await searchGames(String(appid), cc)
-        const hit = data.items?.find((item) => item.appid === appid)
-        if (!cancelled && hit) applyPrice(hit)
+        return data.items?.find((item) => item.appid === appid) || null
       } catch {
-        /* keep current cents, new currency symbol */
+        return null
       }
     }
-    function applyPrice(p) {
-      setGame((g) => (g && g.appid === p.appid ? { ...g, ...p } : g))
-      if (p.final_cents != null) {
-        const cents = defaultPriceThreshold(p)
-        setPriceCents(cents)
-        setPriceText(formatAmountInput(cents, localeForCountry(cc)))
+    void Promise.all(games.map((g) => refreshOne(g.appid))).then((quotes) => {
+      if (cancelled) return
+      const byId = new Map(quotes.filter(Boolean).map((p) => [p.appid, p]))
+      setPickedGames((list) =>
+        list.map((g) => (byId.get(g.appid) ? { ...g, ...byId.get(g.appid) } : g)),
+      )
+      setGame((g) => (g && byId.get(g.appid) ? { ...g, ...byId.get(g.appid) } : g))
+      if (games.length === 1) {
+        const cached = getGameTarget(games[0].appid)
+        if (cached) {
+          setKind(cached.kind || 'price')
+          setPriceCents(cached.cents ?? '')
+          setPriceText(cached.text ?? '')
+          if (cached.percentOff != null) setPercentOff(cached.percentOff)
+        } else {
+          const p = byId.get(games[0].appid)
+          if (p?.final_cents != null) {
+            const cents = defaultPriceThreshold(p)
+            setPriceCents(cents)
+            setPriceText(formatAmountInput(cents, locale))
+          }
+        }
+      } else {
+        setTargets((prev) => {
+          const next = { ...prev }
+          for (const g of games) {
+            if (next[g.appid]?.text || next[g.appid]?.percentOff || getGameTarget(g.appid)) {
+              if (!next[g.appid] && getGameTarget(g.appid)) next[g.appid] = getGameTarget(g.appid)
+              continue
+            }
+            const p = byId.get(g.appid) || g
+            next[g.appid] = defaultAlertTarget(p, locale)
+          }
+          return next
+        })
       }
-    }
-    void refreshPrice()
+    })
     return () => {
       cancelled = true
     }
-  }, [game?.appid, cc])
+  }, [game?.appid, pickedGames.map((g) => g.appid).join(','), cc])
 
   function changeCountry(next) {
     setCc(next)
     setStoredCountry(next)
     const currency = currencyForCountry(next)
     setGame((g) => (g ? { ...g, currency, country_code: next } : g))
-    setPriceText(formatAmountInput(priceCents, localeForCountry(next)))
-  }
-
-  function choosePrice() {
-    setKind('price')
-  }
-
-  function chooseDiscount() {
-    setKind('discount')
+    setPickedGames((list) => list.map((g) => ({ ...g, currency, country_code: next })))
+    const loc = localeForCountry(next)
+    setTargets((prev) => {
+      const mapped = {}
+      for (const [id, t] of Object.entries(prev)) {
+        mapped[id] = {
+          ...t,
+          text: t.cents === '' || t.cents == null ? t.text : formatAmountInput(t.cents, loc),
+        }
+      }
+      return mapped
+    })
+    setPriceText(formatAmountInput(priceCents, loc))
   }
 
   async function submit(extra = {}) {
-    if (!game?.appid) return
+    const games = pickedGames.length ? pickedGames : game ? [game] : []
+    if (!games.length) return
     setBusy(true)
     setStatus(null)
     try {
-      const body = {
-        email,
-        appid: game.appid,
-        cc,
-        kind,
-        threshold: kind === 'price' ? Number(priceCents) : Number(percentOff),
-        source: 'website',
-        ...extra,
+      let last = null
+      let created = 0
+      for (let i = 0; i < games.length; i += 1) {
+        const g = games[i]
+        const t = targets[g.appid]
+        const useRow = Boolean(t) && games.length >= 1 && mode === 'wishlist'
+        const body = {
+          email,
+          appid: g.appid,
+          cc,
+          kind: 'price',
+          threshold: Number(useRow ? t.cents : priceCents),
+          source: 'website',
+          ...extra,
+        }
+        if (i === 0 && siteKey && window.turnstile && turnstileId.current) {
+          body.turnstileToken = window.turnstile.getResponse(turnstileId.current) || undefined
+        }
+        last = await createAlert(body)
+        if (last?.ok && !last.occupied && !last.alreadyAtTarget) created += 1
+        if (last?.occupied) break
       }
-      if (siteKey && window.turnstile && turnstileId.current) {
-        body.turnstileToken = window.turnstile.getResponse(turnstileId.current) || undefined
-      }
-      const data = await createAlert(body)
       setStoredEmail(email)
       setStoredCountry(cc)
-      setStatus(data)
+      setStatus(
+        games.length > 1
+          ? { ...last, ok: true, created, total: games.length }
+          : last,
+      )
     } catch (err) {
       setStatus({ error: err.message })
     } finally {
@@ -199,132 +282,260 @@ export default function AlertForm() {
 
   const currency = currencyForCountry(cc) || game?.currency || 'USD'
   const moneyLocale = localeForCountry(cc)
-  const symbol = currencySymbol(currency, moneyLocale)
-  const offCents = discountedCents(game, percentOff)
-  const resultLine =
-    kind === 'discount' && Number(percentOff) > 0
-      ? `Email me when it’s ${percentOff}% off${offCents != null ? ` (${formatMoney(offCents, currency, moneyLocale)})` : ''}`
-      : kind === 'price' && Number(priceCents) > 0
-        ? `Email me when it’s ${formatMoney(Number(priceCents), currency, moneyLocale)} or less`
-        : 'Email me when it hits'
+  const wishPricing = mode === 'wishlist' && wishStep === 3 && pickedGames.length > 0
+  const wishEmail = mode === 'wishlist' && wishStep === 4 && pickedGames.length > 0
+  const watchingMany = wishPricing
+  const resultLine = watchingMany || wishEmail
+    ? 'We’ll email you when a game hits the price you chose - or goes lower.'
+    : Number(priceCents) > 0
+      ? `We’ll email you when the game hits ${formatMoney(Number(priceCents), currency, moneyLocale)} - or goes lower.`
+      : 'We’ll email you when the game hits your price - or goes lower.'
+  const ready = Boolean(game) || pickedGames.length > 0
 
   return (
     <form
-      className={`CC__spt-form${game ? ' is-ready' : ''}`}
+      className={`CC__spt-form${ready ? ' is-ready' : ''}`}
       onSubmit={(e) => {
         e.preventDefault()
+        if (mode === 'wishlist' && wishStep !== 4) return
         void submit()
       }}
     >
-      <GameSearchInput
-        cc={cc}
-        onCountryChange={changeCountry}
-        selected={game}
-        onSelect={(item) => {
-          setGame(item)
-          setStatus(null)
-          setKind('price')
-          setPercentOff(defaultDiscountThreshold(item))
-          if (item?.final_cents != null) {
-            const cents = defaultPriceThreshold(item)
-            setPriceCents(cents)
-            setPriceText(formatAmountInput(cents, localeForCountry(cc)))
+      <div className="CC__spt-modes" role="tablist" aria-label="How to add games">
+        <button
+          type="button"
+          className={mode === 'search' ? 'is-on' : undefined}
+          aria-selected={mode === 'search'}
+          onClick={() => {
+            setMode('search')
+            setPickedGames(game ? [game] : [])
+            setStatus(null)
+          }}
+        >
+          Search a game
+        </button>
+        <button
+          type="button"
+          className={mode === 'wishlist' ? 'is-on' : undefined}
+          aria-selected={mode === 'wishlist'}
+          onClick={() => {
+            setMode('wishlist')
+            if (wishStep < 1) setWishStep(1)
+            setGame(null)
+            setPickedGames([])
+            setStatus(null)
+          }}
+        >
+          Import wishlist
+        </button>
+      </div>
+
+      {mode === 'wishlist' ? (
+        <WishlistStepper
+          step={wishStep}
+          maxReachable={
+            (pickedGames.length || wishSelected.size) && wishStep >= 3
+              ? 4
+              : pickedGames.length || wishSelected.size
+                ? 3
+                : wishItems.length
+                  ? 2
+                  : 1
           }
-        }}
-        onClear={() => {
-          setGame(null)
-          setPriceCents('')
-          setPriceText('')
-          setPercentOff('50')
-          setStatus(null)
-        }}
-      />
+          onGoTo={(n) => {
+            if (n >= 3) {
+              const games = pickedGames.length
+                ? pickedGames
+                : wishItems.filter((item) => wishSelected.has(item.appid))
+              if (!games.length) return
+              setPickedGames(games)
+              setGame(games[0] || null)
+            }
+            setWishStep(n)
+            setStatus(null)
+          }}
+        />
+      ) : null}
 
-      {game ? (
+      {mode === 'wishlist' && wishStep < 3 ? (
+        <WishlistImport
+          cc={cc}
+          onCountryChange={changeCountry}
+          items={wishItems}
+          selectedIds={wishSelected}
+          onItems={setWishItems}
+          onSelectedIds={setWishSelected}
+          url={wishUrl}
+          onUrl={setWishUrl}
+          step={wishStep}
+          onStepChange={setWishStep}
+          onBack={() => {
+            setMode('search')
+            setWishStep(1)
+          }}
+          onContinue={(games) => {
+            const locale = localeForCountry(cc)
+            setPickedGames(games)
+            setGame(games[0] || null)
+            setStatus(null)
+            setKind('price')
+            setPercentOff('50')
+            const map = {}
+            for (const g of games) map[g.appid] = getGameTarget(g.appid) || defaultAlertTarget(g, locale)
+            setTargets(map)
+            setGameTargetsCache(map)
+            setWishStep(3)
+          }}
+        />
+      ) : null}
+
+      {mode === 'search' ? (
+        <GameSearchInput
+          cc={cc}
+          onCountryChange={changeCountry}
+          selected={game}
+          onSelect={(item) => {
+            setGame(item)
+            setPickedGames(item ? [item] : [])
+            setStatus(null)
+            const cached = item ? getGameTarget(item.appid) : null
+            if (cached) {
+              setKind(cached.kind || 'price')
+              setPriceCents(cached.cents ?? '')
+              setPriceText(cached.text ?? '')
+              setPercentOff(cached.percentOff || defaultDiscountThreshold(item))
+            } else {
+              setKind('price')
+              setPercentOff(defaultDiscountThreshold(item))
+              if (item?.final_cents != null) {
+                const cents = defaultPriceThreshold(item)
+                setPriceCents(cents)
+                setPriceText(formatAmountInput(cents, localeForCountry(cc)))
+              }
+            }
+          }}
+          onClear={() => {
+            setGame(null)
+            setPickedGames([])
+            setTargets({})
+            setPriceCents('')
+            setPriceText('')
+            setPercentOff('50')
+            setStatus(null)
+          }}
+        />
+      ) : null}
+
+      {watchingMany ? (
         <div className="CC__spt-setup">
-          <div className="CC__spt-choices" role="radiogroup" aria-label="When to email you">
-            <div
-              className={`CC__spt-choice${kind === 'price' ? ' is-on' : ''}`}
-              onClick={choosePrice}
-            >
-              <div className="CC__spt-choice-line">
-                <input
-                  type="radio"
-                  name="spt-kind"
-                  checked={kind === 'price'}
-                  onChange={choosePrice}
-                  aria-label="Email me when this game is at this price or cheaper:"
-                />
-                <span>Email me when this game is at this price or cheaper:</span>
-              </div>
-              <div className="CC__spt-choice-fields" onClick={(e) => e.stopPropagation()}>
-                <div className="CC__spt-money">
-                  <span className="CC__spt-money-ccy" aria-hidden="true">
-                    {symbol}
-                  </span>
-                  <input
-                    className="CC__input CC__spt-inline"
-                    inputMode="decimal"
-                    aria-label={`Target price in ${currency}`}
-                    value={priceText}
-                    onFocus={choosePrice}
-                    onChange={(e) => {
-                      choosePrice()
-                      const next = sanitizeAmountInput(e.target.value, moneyLocale)
-                      setPriceText(next)
-                      setPriceCents(parseAmountToCents(next, moneyLocale))
-                    }}
-                    required={kind === 'price'}
-                  />
-                </div>
-              </div>
+          <div className="CC__spt-picked CC__spt-picked--many">
+            <div className="CC__spt-picked-copy">
+              <strong>
+                Set prices for {pickedGames.length} {pickedGames.length === 1 ? 'game' : 'games'}
+              </strong>
+              <span>
+                We’ll email you when a game hits the price you choose - or goes lower.
+              </span>
             </div>
-
-            <span className="CC__spt-choices-or" aria-hidden="true">
-              or
-            </span>
-
-            <div
-              className={`CC__spt-choice${kind === 'discount' ? ' is-on' : ''}`}
-              onClick={chooseDiscount}
-            >
-              <div className="CC__spt-choice-line">
-                <input
-                  type="radio"
-                  name="spt-kind"
-                  checked={kind === 'discount'}
-                  onChange={chooseDiscount}
-                  aria-label="Alert when percent off"
-                />
-                <span>Email me when it’s</span>
-              </div>
-              <div className="CC__spt-choice-fields" onClick={(e) => e.stopPropagation()}>
-                <input
-                  className="CC__input CC__spt-inline CC__spt-inline--pct"
-                  inputMode="numeric"
-                  aria-label="Discount percent"
-                  value={percentOff}
-                  onFocus={chooseDiscount}
-                  onChange={(e) => {
-                    chooseDiscount()
-                    setPercentOff(e.target.value.replace(/[^\d]/g, '').slice(0, 3))
-                  }}
-                  required={kind === 'discount'}
-                />
-                <span>% off</span>
-                {offCents != null ? (
-                  <em className="CC__spt-choice-eq">
-                    ({formatMoney(offCents, currency, moneyLocale)})
-                  </em>
-                ) : null}
-              </div>
-            </div>
+            <RegionSelect value={cc} onChange={changeCountry} />
           </div>
-
+          <ul className="CC__spt-wish-price-list">
+            {pickedGames.map((g) => (
+              <li key={g.appid} className="CC__spt-wish-price-row">
+                <div className="CC__spt-wish-price-head">
+                  {g.header_image ? <img src={g.header_image} alt="" /> : <span className="CC__spt-wish-ph" />}
+                  <div className="CC__spt-wish-target-copy">
+                    <strong>{g.name}</strong>
+                    <small>
+                      Now {g.is_free ? 'Free' : formatMoney(g.final_cents, currency, moneyLocale)}
+                      {g.discount_percent ? ` · ${g.discount_percent}% off` : ''}
+                    </small>
+                  </div>
+                </div>
+                <GamePriceFields
+                  game={g}
+                  cc={cc}
+                  compact
+                  name={`spt-kind-${g.appid}`}
+                  value={targets[g.appid] || defaultAlertTarget(g, moneyLocale)}
+                  onChange={(next) => {
+                    setTargets((prev) => ({ ...prev, [g.appid]: next }))
+                    setGameTarget(g.appid, next)
+                  }}
+                />
+              </li>
+            ))}
+          </ul>
           <p className="CC__spt-result" aria-live="polite">
             {resultLine}
           </p>
+          <button
+            type="button"
+            className="CC__btn CC__btn--primary"
+            onClick={() => {
+              setWishStep(4)
+              setStatus(null)
+            }}
+          >
+            Add email
+          </button>
+        </div>
+      ) : null}
 
+      {wishEmail ? (
+        <div className="CC__spt-setup">
+          <p className="CC__spt-result" aria-live="polite">
+            {resultLine}
+          </p>
+          <div className="CC__spt-mail">
+            <input
+              className="CC__input"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+              placeholder="Email"
+              aria-label="Email"
+            />
+            <button className="CC__btn CC__btn--primary CC__spt-submit" type="submit" disabled={busy}>
+              {busy
+                ? 'Sending…'
+                : pickedGames.length === 1
+                  ? 'Watch 1 game'
+                  : `Watch ${pickedGames.length} games`}
+            </button>
+            <p className="CC__spt-hint CC__spt-privacy-note">
+              Privacy-friendly: you’ll receive emails exclusively when the price hits your target. Never
+              promos, marketing, or anything else.
+            </p>
+            {siteKey ? <div className="CC__spt-turnstile" ref={turnstileBox} /> : null}
+          </div>
+        </div>
+      ) : null}
+
+      {mode === 'search' && game ? (
+        <div className="CC__spt-setup">
+          <GamePriceFields
+            game={game}
+            cc={cc}
+            name="spt-kind"
+            value={{
+              kind,
+              text: priceText,
+              cents: priceCents,
+              percentOff,
+            }}
+            onChange={(next) => {
+              setKind('price')
+              setPriceText(next.text ?? priceText)
+              setPriceCents(next.cents ?? priceCents)
+              if (game?.appid) setGameTarget(game.appid, next)
+            }}
+          />
+          <p className="CC__spt-result" aria-live="polite">
+            {resultLine}
+          </p>
           <div className="CC__spt-mail">
             <input
               id="spt-email"
@@ -378,11 +589,16 @@ export default function AlertForm() {
 
       {status?.ok && !status.occupied && !status.alreadyAtTarget ? (
         <div className="CC__spt-banner" role="status">
-          {status.immediate ? (
+          {status.created != null && status.total > 1 ? (
+            <p>
+              Set up {status.created} of {status.total} games. Confirm <strong>{email}</strong> if
+              asked - alerts are not active until you click the link.
+            </p>
+          ) : status.immediate ? (
             <p>Watching. We’ll email {email}.</p>
           ) : (
             <p>
-              Confirm <strong>{email}</strong> — the alert isn’t active yet.
+              Confirm <strong>{email}</strong> - the alert isn’t active yet.
             </p>
           )}
         </div>

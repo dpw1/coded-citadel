@@ -1,8 +1,14 @@
-# Coded Citadel landing page — agent guide
+# Coded Citadel landing page - agent guide
 
 **Read this file first** when working in this repo. It maps how the site is built and where content lives.
 
 Live site: **https://codedcitadel.com** (GitHub Pages; `CNAME` in repo root).
+
+---
+
+## Copy punctuation
+
+Do **not** use the em dash (Unicode U+2014) in user-facing copy, meta titles, comments you add for users, or edits to this guide. Use an ASCII hyphen (`-`) instead, with spaces when it separates clauses. Example: `We’ll email you when the price you chose - or goes lower.` The same rule applies to placeholders (use `-` for empty table cells). Blog and marketing voice still follow **`back-end/writing-style.md`**, but the em dash is never allowed anywhere in this repo.
 
 ---
 
@@ -16,7 +22,7 @@ Live site: **https://codedcitadel.com** (GitHub Pages; `CNAME` in repo root).
 | Backend-ish | Node scripts in `back-end/` (build time, not a runtime server) |
 | Admin | Static `admin/` (extension ops dashboards; separate from public SPA) |
 
-Dev: `npm run dev` · Production build: `npm run build` (see **Build pipeline** below — **no** blog manifest regen). Blog pipeline scripts remain for manual use (`generate-blog-manifest`, `import-blog-screenshots`, `apply-blog-views`).
+Dev: `npm run dev` · Production build: `npm run build` (see **Build pipeline** below - **no** blog manifest regen). Blog pipeline scripts remain for manual use (`generate-blog-manifest`, `import-blog-screenshots`, `apply-blog-views`).
 
 ---
 
@@ -36,7 +42,7 @@ Defined in `src/App.jsx`:
 | `/work` | Hire / portfolio | Client work |
 | `/tools` | Web tools index | `ToolsIndexPage.jsx` |
 | `/tools/steam-price-tracker` | Steam price alerts | SaaS UI → Cloudflare Worker API (see **Steam Price Tracker** below) |
-| `/tools/steam-price-tracker/alerts` | Manage alerts | Email magic link + `sessionStorage` manage token |
+| `/tools/steam-price-tracker/alerts` | Manage alerts | Email magic link + `localStorage` manage token / email |
 | `/tools/steam-price-tracker/confirmed` | Post–confirm email | Redirect target from Worker `/v1/confirm` |
 | `/my-alerts` | Redirect | → `/tools/steam-price-tracker/alerts` |
 | `/contact`, `/affiliate`, `/links`, `/guides`, `/image-search` | Marketing | See **Link-in-bio** and **Image search** below |
@@ -53,18 +59,18 @@ Defined in `src/App.jsx`:
 
 | What | Source of truth | Generated into |
 |------|-----------------|----------------|
-| **Blog posts** | `blogs/*.md` (YAML frontmatter + Markdown) | `src/data/blog.json`, `public/blog-content/*.html` via **`npm run generate-blog-manifest`** (manual — not run on `dev` or `build`) |
+| **Blog posts** | `blogs/*.md` (YAML frontmatter + Markdown) | `src/data/blog.json`, `public/blog-content/*.html` via **`npm run generate-blog-manifest`** (manual - not run on `dev` or `build`) |
 | **Blog images** | Often imported from `blogs/` paths | `public/blog-images/` (`import-blog-screenshots`) |
 | **Extension catalog** | Chrome Web Store scrape + overrides | `src/data/apps.json` (`extract-chrome-apps`, `sync-apps-custom-data`) |
 | **Public extension API + homepage catalog** | `apps.json` + `apps-custom-data.json` + `blog.json` | `src/data/all-extensions.json` and `public/all-extensions.json` via **`npm run generate-all-extensions`** (runs on full `build`) |
 | **Sitemap** | Routes + blog slugs + guide slugs | `public/sitemap.xml` (`generate-sitemap`); prerender list in `vite.config.js` |
 | **YouTube embeds** | Channel fetch | `src/data/youtube-videos.json` |
-| **Analytics snapshots** | CWS scrape + manual GA fetch | `src/data/ga-db.json`, `website-analytics.json`, `portfolio-analytics.json`, etc. **Website GA is not refreshed on `npm run build`** — use `npm run fetch-website-analytics` when needed. |
+| **Analytics snapshots** | CWS scrape + manual GA fetch | `src/data/ga-db.json`, `website-analytics.json`, `portfolio-analytics.json`, etc. **Website GA is not refreshed on `npm run build`** - use `npm run fetch-website-analytics` when needed. |
 | **Blog redirects** | `blog-redirects.json` | Merged in blog manifest |
 | **Site short links** | `redirects.json` | External redirects in `src/App.jsx` via `StoreRedirectPage` |
-| **Reel guides hub** | `src/data/guides.json` | `/guides` + `/guides/:slug` — see **Link-in-bio pages** below |
-| **Homepage web tools** | `src/data/home-tools.json` | Tools block on `/` (`#tools`) — `path` is an in-app route (e.g. `/image-search`) |
-| **Userscripts** | GitHub [dpw1/violent-monkey-scripts](https://github.com/dpw1/violent-monkey-scripts) `main` (private; clone into `.cache/`; local sibling for `npm run dev`) — see **`../violent-monkey-scripts/documentation.md`** | `src/data/userscripts.json` + `public/scripts/*.user.js` via **`npm run generate-userscripts`** (runs on full `build`) |
+| **Reel guides hub** | `src/data/guides.json` | `/guides` + `/guides/:slug` - see **Link-in-bio pages** below |
+| **Homepage web tools** | `src/data/home-tools.json` | Tools block on `/` (`#tools`) - `path` is an in-app route (e.g. `/image-search`) |
+| **Userscripts** | GitHub [dpw1/violent-monkey-scripts](https://github.com/dpw1/violent-monkey-scripts) `main` (private; clone into `.cache/`; local sibling for `npm run dev`) - see **`../violent-monkey-scripts/documentation.md`** | `src/data/userscripts.json` + `public/scripts/*.user.js` via **`npm run generate-userscripts`** (runs on full `build`) |
 | **Home “Most popular”** | `src/constants/featuredExtensionSlugs.js` | First **`HOME_MOST_POPULAR_LIMIT`** (3) curated slugs for `#ext`; full slug list kept for `/links` alignment |
 | **Home extension filters** | `shared/home-extension-catalog.mjs` | Category pills, counts, `homeCategory`; mirrored in `homeExtensionFilters.js` |
 
@@ -85,7 +91,7 @@ Order matters. From `package.json`:
 
 Manual / optional: `fetch-website-analytics`, `fetch-website-analytics:force`, `fetch-extension-changelogs:force`, blog manifest, `sync-home-instagram-reels`.
 
-**Extension catalog note:** `extract-chrome-apps` may pull **pt-BR** taglines into `apps.json`. Public UI must stay **English** — use `appTagline()` / `appCardSummary()` and `appFilterLabel()` from `src/utils/apps.js` (see **Homepage** below), not raw `app.tagline` in React.
+**Extension catalog note:** `extract-chrome-apps` may pull **pt-BR** taglines into `apps.json`. Public UI must stay **English** - use `appTagline()` / `appCardSummary()` and `appFilterLabel()` from `src/utils/apps.js` (see **Homepage** below), not raw `app.tagline` in React.
 
 ---
 
@@ -95,12 +101,12 @@ Wrapped in **`.CC__home`** (`src/pages/HomePage.css`). Design tokens and primiti
 
 | Section | Component | Anchor | Notes |
 |---------|-----------|--------|--------|
-| Hero | `src/components/home/HomeHeroSection.jsx` | — | Top spacing on `.CC__home-hero` (inner uses `.CC__container`; avoid putting vertical padding on the same node as `.CC__container` — shorthand `padding: 0 …` resets `padding-top`) |
+| Hero | `src/components/home/HomeHeroSection.jsx` | - | Top spacing on `.CC__home-hero` (inner uses `.CC__container`; avoid putting vertical padding on the same node as `.CC__container` - shorthand `padding: 0 …` resets `padding-top`) |
 | Most popular | `HomeExtensionsSection.jsx` | `#ext` | Three curated cards from `all-extensions.json` via `publicExtensions.js` |
-| All extensions | same | — | Same catalog JSON; filter pills (`HOME_CATALOG_FILTERS`), pagination |
+| All extensions | same | - | Same catalog JSON; filter pills (`HOME_CATALOG_FILTERS`), pagination |
 | Tools | `HomeWebToolsSection.jsx` | `#tools` | Driven by `home-tools.json` |
-| Instagram reels | `HomeInstagramReelsSection.jsx` | `#reels` | `src/data/home-instagram-reels.json` + `public/home-instagram-reels/` — refresh with **`npm run sync-home-instagram-reels`** (no Meta API; build-time og scrape) |
-| About | inline in `HomePage.jsx` | `#about` | Legacy **`AppsGridSection`** (`#apps`) is commented out — use extension sections above instead |
+| Instagram reels | `HomeInstagramReelsSection.jsx` | `#reels` | `src/data/home-instagram-reels.json` + `public/home-instagram-reels/` - refresh with **`npm run sync-home-instagram-reels`** (no Meta API; build-time og scrape) |
+| About | inline in `HomePage.jsx` | `#about` | Legacy **`AppsGridSection`** (`#apps`) is commented out - use extension sections above instead |
 
 **Shared section spacing:** add **`CC__home-section`** to homepage blocks; use **`CC__home-section--follow`** when a section sits directly under another (e.g. All extensions after Most popular). Tokens on **`.CC__home`**: `--CC__home-section-gap-top`, `--CC__home-section-pad-bottom`.
 
@@ -128,8 +134,8 @@ Cross-site feed and **source of truth for homepage extension UI** (safe, public 
 **Top-level fields:**
 
 - `schemaVersion`, `generatedAt`, `catalogUpdatedAt`, `siteUrl`, `count`
-- **`homeCatalogFilters`** — chip counts for All / Instagram / YouTube / Claude / Gmail / Discord (homepage-visible extensions only; respects hidden slugs)
-- **`extensions[]`** — one object per listed (or discontinued) extension
+- **`homeCatalogFilters`** - chip counts for All / Instagram / YouTube / Claude / Gmail / Discord (homepage-visible extensions only; respects hidden slugs)
+- **`extensions[]`** - one object per listed (or discontinued) extension
 
 **Per extension (high level):** `slug`, `title`, **`shortDescription`** (Chrome **`tagline`**: `apps-custom-data.json` → `taglineEn` → `apps.json` `tagline`; not `description.short`), `description` (full store/listing body), `image`, `heroImage`, `screenshots`, `users`, `totalInstalls`, `homeCategory`, store `category`, `tags`, `urls` (landing, Chrome Web Store, blog, GitHub, YouTube, privacy), `build`, `quickStartHtml`, etc.
 
@@ -198,18 +204,18 @@ D:\CodedCitadel\
 | | |
 |---|---|
 | **Local path** | `D:\CodedCitadel\violent-monkey-scripts` (or `../violent-monkey-scripts` from this repo) |
-| **Script-side docs** | `../violent-monkey-scripts/documentation.md` — versioning, new scripts, GitHub workflow from the scripts repo perspective |
+| **Script-side docs** | `../violent-monkey-scripts/documentation.md` - versioning, new scripts, GitHub workflow from the scripts repo perspective |
 | **Web (GitHub)** | [https://github.com/dpw1/violent-monkey-scripts](https://github.com/dpw1/violent-monkey-scripts) |
 | **Clone (HTTPS)** | `https://github.com/dpw1/violent-monkey-scripts.git` |
 | **Default branch** | `main` |
 
 That GitHub repo holds only `*.user.js` sources and its own `documentation.md`. **Pushing violent-monkey-scripts alone does not update [codedcitadel.com/scripts](https://codedcitadel.com/scripts)** until you regenerate and publish from **landing-page** (see **Live site vs GitHub** below).
 
-**Policy — always push the scripts repo first**
+**Policy - always push the scripts repo first**
 
 Whenever you change anything under **`D:\CodedCitadel\violent-monkey-scripts\`** (or `../violent-monkey-scripts`):
 
-1. **Commit and push to GitHub (`origin` / `main`) immediately** — do not leave script-only changes only on disk. GitHub is the durable source other machines and future builds should trust.
+1. **Commit and push to GitHub (`origin` / `main`) immediately** - do not leave script-only changes only on disk. GitHub is the durable source other machines and future builds should trust.
 2. Then run the **landing-page** generate + publish flow so the live site matches what you just pushed.
 
 **`npm run build` enforces this:** it runs **`check-userscripts-git`** on `D:\CodedCitadel\violent-monkey-scripts` (or `USERSCRIPTS_DIR`). If that folder has **uncommitted files** or **commits not on `origin`**, the **build fails** and prints `git add` / `git commit` / `git push origin main`. Skip only with **`USERSCRIPTS_GIT_CHECK=0`**. `npm run dev` does **not** run this check.
@@ -221,21 +227,21 @@ Skipping the GitHub push creates drift (stale local folder, CI, or another machi
 1. Edit `*.user.js` in **violent-monkey-scripts** (bump **`@version`** when users should get updates).
 2. **Commit + push to `origin` `main` right away** (step 1 of the policy above).
 3. In **landing-page**, run **`npm run generate-userscripts`** or full **`npm run build`**. The generator **clones/refreshes `main` from GitHub** into `.cache/violent-monkey-scripts/` (not the possibly stale sibling folder), then copies into `public/scripts/`, refreshes `src/data/userscripts.json`, and syncs how-to images / preview media.
-4. Commit landing-page outputs (`userscripts.json`, `public/scripts/`, new `public/scripts-media/`) and deploy (`publish-to-github.bat` or your usual GitHub Pages flow). The live site is still static — it updates when this publish lands, using whatever was on GitHub **`main`** at generate time.
+4. Commit landing-page outputs (`userscripts.json`, `public/scripts/`, new `public/scripts-media/`) and deploy (`publish-to-github.bat` or your usual GitHub Pages flow). The live site is still static - it updates when this publish lands, using whatever was on GitHub **`main`** at generate time.
 
 Live URLs after publish:
 
 | What | Where |
 |------|--------|
 | Catalog & detail pages | `https://codedcitadel.com/scripts`, `/scripts/:slug` |
-| Install / update files | `https://codedcitadel.com/scripts/{slug}.user.js` — keep `@downloadURL` and `@updateURL` on that pattern |
+| Install / update files | `https://codedcitadel.com/scripts/{slug}.user.js` - keep `@downloadURL` and `@updateURL` on that pattern |
 
 **Generator:** `back-end/generate-userscripts.mjs` + `back-end/lib/userscripts.mjs` + **`back-end/lib/fetch-userscripts-from-github.mjs`**. **Dev watch:** `back-end/vite-plugin-userscripts-dev.mjs` regenerates from the **local** sibling (`USERSCRIPTS_FROM_GITHUB=0`) so unpushed edits still hot-reload.
 
 | URL | Role |
 |-----|------|
 | `/scripts` | Index: hero (“Open source and safe.”), **How to use** modal (`ScriptHowToModal`), catalog grid + `HomeFilterChips` |
-| `/scripts/:slug` | Detail: hero (text + optional preview video), **Copy code** / **Install via ViolentMonkey** — **no** on-page source viewer; **All extensions** grid at bottom (`HomeExtensionsSection`, `showPopular={false}`) |
+| `/scripts/:slug` | Detail: hero (text + optional preview video), **Copy code** / **Install via ViolentMonkey** - **no** on-page source viewer; **All extensions** grid at bottom (`HomeExtensionsSection`, `showPopular={false}`) |
 | `/scripts/{slug}.user.js` | **Static file** under `public/scripts/` (`@downloadURL` / Install). **Not** a React route. |
 
 ### Vite dev: `/scripts/:slug` vs static files
@@ -260,7 +266,7 @@ Inside the `.user.js` file, between `// ==CC-HowTo==` and `// ==/CC-HowTo==`:
 
 - Numbered steps: `// 1. …`, `// 2. …`
 - **Links in the copy modal:** markdown `[label](https://…)` in step text → stored as `parts[]` with `href` in `userscripts.json`; `ScriptCopyModal` renders `<a target="_blank">`. If no markdown link, generator may auto-link phrases like “Go to **Spotify**” using the script’s first `@match` origin (`linkifyHowToText` in `userscripts.mjs`).
-- **Screenshots — public website files only (never `D:\` / `C:\` / Downloads):**
+- **Screenshots - public website files only (never `D:\` / `C:\` / Downloads):**
   1. Put the image in **violent-monkey-scripts:** `media/{slug}/howto-{n}.jpg` (e.g. `media/spotify-mass-unfollow/howto-2.jpg`).
   2. In the how-to block, reference the **site path** visitors will load:
      `// @image /scripts-media/{slug}/howto-{n}.jpg`
@@ -268,11 +274,11 @@ Inside the `.user.js` file, between `// ==CC-HowTo==` and `// ==/CC-HowTo==`:
   4. **Do not** use `D:/GoogleChromeDownloads/…` or any machine-local path. Those are invisible to other users; the generator warns and ignores them.
 - Clipboard copy **omits** the whole how-to block (`userscriptSource.js`).
 
-**Custom catalog fields:** `src/data/userscripts-custom-data.json` per slug — e.g. `videoSource` (absolute path to a screen recording for card/detail preview).
+**Custom catalog fields:** `src/data/userscripts-custom-data.json` per slug - e.g. `videoSource` (absolute path to a screen recording for card/detail preview).
 
-**Preview videos:** `back-end/lib/optimize-userscript-video.mjs` writes `preview.mp4`, optional `preview.webm`, `poster.jpg` (720px, 18fps, no audio). Requires **`ffmpeg`** on PATH. Locked files may log `EBUSY` on delete — non-fatal.
+**Preview videos:** `back-end/lib/optimize-userscript-video.mjs` writes `preview.mp4`, optional `preview.webm`, `poster.jpg` (720px, 18fps, no audio). Requires **`ffmpeg`** on PATH. Locked files may log `EBUSY` on delete - non-fatal.
 
-### Versioning (`@version`) — last segment is **always three digits**
+### Versioning (`@version`) - last segment is **always three digits**
 
 `@version` in **violent-monkey-scripts** must be `MAJOR.MINOR.XXX` where **XXX is exactly three digits**. Never ship `1.1.0` or `1.1.1`.
 
@@ -299,7 +305,7 @@ Per release: bump `@version` (three-digit patch) → `@downloadURL` / `@updateUR
 
 ### Live site vs GitHub (fetch at build time)
 
-**Yes — the generator pulls `*.user.js` from GitHub `main` on `npm run generate-userscripts` and `npm run build`.** The public site itself is still **static** (GitHub Pages): visitors do **not** hit GitHub on each page load. Live URLs update when you **publish landing-page** after that generate.
+**Yes - the generator pulls `*.user.js` from GitHub `main` on `npm run generate-userscripts` and `npm run build`.** The public site itself is still **static** (GitHub Pages): visitors do **not** hit GitHub on each page load. Live URLs update when you **publish landing-page** after that generate.
 
 The scripts repo is **private**, so anonymous `raw.githubusercontent.com` / unauthenticated API **404**. Fetch uses **`git clone` / `git fetch`** with your machine’s Git credentials, or **`GITHUB_TOKEN`** from `.env` (same token as extension changelogs). Cache: **`.cache/violent-monkey-scripts/`** (gitignored).
 
@@ -339,7 +345,7 @@ Same **`event_tracker`** table as extension flows. Event types **`copy_click`** 
 
 ### Script implementation notes (sibling repo)
 
-Logic for each site lives in **`violent-monkey-scripts/`**, not in the React app. Example: `spotify-mass-unfollow.user.js` — checkboxes on cards, capture-phase clicks on the card to toggle selection without opening Spotify’s link, floating Unfollow + selected list + post-run `.txt` download prompt. Keep `@version` as a **three-digit patch** (`1.1.001`, then `1.1.002`) when users should update from `@updateURL`.
+Logic for each site lives in **`violent-monkey-scripts/`**, not in the React app. Example: `spotify-mass-unfollow.user.js` - checkboxes on cards, capture-phase clicks on the card to toggle selection without opening Spotify’s link, floating Unfollow + selected list + post-run `.txt` download prompt. Keep `@version` as a **three-digit patch** (`1.1.001`, then `1.1.002`) when users should update from `@updateURL`.
 
 Shared filter chips on index: `HomeFilterChips.jsx` + `HomeExtensionCategoryIcon.jsx` (e.g. Spotify uses Simple Icons green logo).
 
@@ -356,26 +362,67 @@ Website SaaS (no Chrome extension in this repo). Users pick a Steam game, set a 
 | Public UI | `src/pages/SteamPriceTrackerPage.jsx`, `src/components/steamPriceTracker/*`, `SteamPriceTrackerPage.css` | Calls Worker only; **no** `VITE_SUPABASE_*` for this tool |
 | API client | `src/lib/steamPriceTrackerApi.js` | Base URL from `VITE_STEAM_PRICE_TRACKER_API_URL` |
 | Worker | `workers/steam-price-tracker-api/` | Wrangler; dedicated Cloudflare account in `wrangler.toml` |
-| Database | Dedicated Supabase project | Schema **`supabase/steam-price-tracker.sql`**; RLS on, **no anon policies** — service role only |
+| Database | Dedicated Supabase project | **`https://wpvxyhunvssfgnqxquyb.supabase.co`**. Schema **`supabase/steam-price-tracker.sql`**; RLS on, **no anon policies** - service role only |
 | Email | Resend | From `alerts@mail.codedcitadel.com` (domain `mail.codedcitadel.com` on Resend) |
 | Bot check | Cloudflare Turnstile | Site key in repo `.env` / GitHub secret; secret on Worker |
-| Admin | `admin/` → sidebar **Steam Price Tracker** | Bearer `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` in `sessionStorage`; **`admin/steam-price-tracker-admin.js`**, **`admin/spt-admin-config.js`** |
+| Admin | `admin/` → sidebar **Steam Price Tracker** | Bearer `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` (Wrangler secret; paste into panel → `sessionStorage` key `STEAM_PRICE_TRACKER_ADMIN_TOKEN`). **`admin/steam-price-tracker-admin.js`**, **`admin/spt-admin-config.js`** |
 
 **Isolation:** Use env names `*_STEAM_PRICE_TRACKER` and a separate Supabase + Cloudflare account from image-search / other Citadel tools.
 
 ### Product rules (current)
 
-- **Multiple alerts per email:** Same game can have **more than one** live alert (different targets). Free accounts: up to **3** live alerts (`pending` + `active`). **`tracker_whitelist`** rows get **unlimited** live alerts (seed: `possesswithin@gmail.com`).
+- **Multiple alerts per email:** Same game can have **more than one** live alert (different targets). Free accounts: up to **3** live alerts (`pending` + `active`). **`tracker_whitelist`** emails are **Pro Users** (unlimited live alerts; seed: `possesswithin@gmail.com`).
+- **Default price target:** 50% of the current Steam price, rounded to **whole currency units** (cents always `00`). Display uses the region decimal mark (BRL `44,00`, USD `44.00`).
+- **Free = 0:** A **price** alert fires when `final_cents <= threshold`. If Steam reports the game as free / `$0`, that is **0 cents**, so a “notify at $5” alert **does** email. If Steam omits a price (`final_cents` is `null`), we **do not** notify. Creating an alert when the game is already at/below target is rejected (`alreadyAtTarget`).
 - **Edit:** My alerts → **Edit** → `PATCH /v1/alerts/:id?token=` with `{ kind, threshold }` (price threshold in **cents** in API).
 - **One email per subscriber** can still only have one **active** slot in the old schema; existing DBs must run **`supabase/steam-price-tracker-migrate-multi.sql`** (drops one-alert-per-subscriber index + unique on game/kind).
-- **Confirm flow:** Create → Resend confirm email → user hits Worker `GET /v1/confirm?token=` → redirect to production **`/tools/steam-price-tracker/confirmed`** (not localhost).
-- **Manage:** `GET /v1/alerts?token=` lists alerts; manage link emailed from **`/v1/manage-link`**.
+- **Confirm / manage emails:** Worker uses the **request Origin** when it is `localhost` / `127.0.0.1` (any port) so local testing links land on Vite. Production stays `SITE_ORIGIN_STEAM_PRICE_TRACKER` (`https://codedcitadel.com`). Confirm URLs include `&site=`; `handleConfirm` validates that origin (open-redirect safe). Cron / triggered emails always use production.
+- **Manage:** `GET /v1/alerts?token=` lists alerts and attaches matching **`app_prices`** (currency, current price). UI formats money from `app_prices.currency` or `currencyForCountry(country_code)` - never assume USD. Game titles on `/alerts` link to SteamDB (`https://steamdb.info/app/{id}/`).
+- **Session-ish email:** Create-alert and list-alerts store the address in `localStorage` (`steamPriceTrackerEmail`). Tracker **My alerts** shows it; `/alerts` title is **Steam Price Tracker** with subtitle “View alerts you added to the email ‘…’”.
+
+### Public UI notes (agents)
+
+- **Top spacing:** Tracker, `/alerts`, and `/confirmed` share **`.CC__spt-shell`** (`SteamPriceTrackerPage.css`) for `padding-top`. Do **not** put vertical padding on the same node as **`.CC__container`** - that class’s `padding: 0 …` shorthand resets `padding-top` (homepage docs say the same).
+- **Mode tabs:** **Search a game** and **Import wishlist** (`.CC__spt-modes`) stay visible on the tracker form at all times; they are not hidden when a mode is active.
+- **Search a game:** After a game is picked, region picker sits **next to** `.CC__spt-picked-copy`. Target is **price only** (`GamePriceFields.jsx`) - no separate “% off” alert type. The UI still shows **(N% off)** next to the amount when it can be derived from list price vs the user’s target (`percentOffFromTargetPrice` in `steamPriceTrackerApi.js`). Email + **Confirm** on one row; privacy note; Turnstile **below** the note (explicit render when a game is selected).
+- **Money display:** Format and currency symbol follow the **region** (`currencyForCountry(cc)`, `localeForCountry(cc)`), not raw `item.currency` from Steam when the shop returns USD for a non-US region.
+- **`GET /v1/low`:** 2-year Steam historical low via IsThereAnyDeal (`ITAD_API_KEY_STEAM_PRICE_TRACKER`). If the secret is missing, the UI omits the line. Steam shop id in ITAD is **61**.
+
+### Wishlist import (public UI)
+
+Implemented in **`AlertForm.jsx`** with **`WishlistStepper.jsx`**, **`WishlistImport.jsx`**, and **`GamePriceFields.jsx`** (`compact` layout on step 3).
+
+**Four-step progress bar** (`.CC__spt-steps`): numbered circles on one track, labels centered under each step. Completed steps show a checkmark. Steps the user has already reached are **clickable** (`maxReachable`) to jump back without a separate Return link on step 3/4.
+
+| Step | Label | UI |
+|------|--------|-----|
+| 1 | Load wishlist | Paste URL + region + **Load**. How-to: link opens modal; image **`public/steam-price-tracker/wishlist-share-guide.jpg`**. Step 1 content wrapped in **`.CC__spt-process`**. **Back to search** returns to Search tab. |
+| 2 | Select games | Grid: **4 columns** (desktop), **20 per page**, search-in-list filter. Toolbar: **Select all (N)** / **Unselect all (N)** for the current page (`N = visible count`). Primary: **Define the price for 1 game** / **Define prices for N games**. **Return** goes to step 1 (keeps loaded list). |
+| 3 | Set prices | Header **`.CC__spt-picked-copy`**: title + subtitle (“We'll email you when a game hits the price you choose - or goes lower.”). One row per game: art + name + current price, then target price + **(N% off)**. Region picker in header. **Add email** advances to step 4 (no submit yet). |
+| 4 | Add email | Email field, privacy note, Turnstile, submit **Watch 1 game** / **Watch N games**. Form submit only runs on this step for wishlist mode. |
+
+**Alerts created from wishlist** use `kind: 'price'` only; per-game thresholds come from step 3 (`targets` keyed by `appid`).
+
+**Client cache (`localStorage`, `steamPriceTrackerApi.js`):**
+
+| Key | TTL / behavior |
+|-----|----------------|
+| `steamPriceTrackerWishlistCache` | **24 hours** - URL, fetched items, selected ids, current step, mode. Restored on page load so refresh keeps the flow. |
+| `steamPriceTrackerGameTargets` | No TTL - per-`appid` target `{ kind, cents, text, percentOff }` for search and wishlist. |
+
+**Wishlist fetch (backend):**
+
+- Worker **`GET /v1/wishlist?url=&cc=`** (`workers/steam-price-tracker-api/src/steam/wishlist.ts`, input parsing in **`urls.ts`**: profile id, `?st=` share token, `GetWishlist` / `GetWishlistSortedFiltered`).
+- Local dev without Worker URL: Vite **`/__spt/wishlist`** (`back-end/lib/spt-wishlist-proxy.mjs`, wired in **`vite.config.js`**).
+- Browser never calls Steam directly (CORS); same pattern as search proxy.
+
+Deploy Worker after wishlist route changes: `cd workers/steam-price-tracker-api && npx wrangler deploy`.
 
 ### Worker API (summary)
 
 | Method | Path | Auth |
 |--------|------|------|
-| GET | `/v1/search`, `/v1/price`, `/v1/resolve` | Public (+ CORS) |
+| GET | `/v1/search`, `/v1/price`, `/v1/resolve`, `/v1/wishlist`, `/v1/low`, `/v1/health` | Public (+ CORS) |
 | POST | `/v1/alerts` | Turnstile when secret set |
 | PATCH | `/v1/alerts/:id?token=` | Manage token |
 | DELETE | `/v1/alerts/:id?token=` | Manage token |
@@ -383,28 +430,36 @@ Website SaaS (no Chrome extension in this repo). Users pick a Steam game, set a 
 | GET | `/v1/confirm`, `/v1/unsubscribe` | Email links |
 | GET/POST/DELETE | `/v1/admin/*` | Bearer admin token |
 
+**CORS:** `codedcitadel.com`, `localhost` / `127.0.0.1`, and **`Origin: null`** (static `admin/index.html` opened as `file://`).
+
 Cron: `0 * * * *` in `wrangler.toml` → `src/cron.ts`.
 
-Deploy Worker: `cd workers/steam-price-tracker-api && npx wrangler deploy`. Secrets: **`supabase/README-steam-price-tracker.md`**.
+Deploy Worker: `cd workers/steam-price-tracker-api && npx wrangler deploy`. Secrets: **`supabase/README-steam-price-tracker.md`**. Cloudflare **cannot** read secret values after `wrangler secret put`.
 
 ### Site env & CI
 
 **Repo root `.env` (gitignored):**
 
-- `VITE_STEAM_PRICE_TRACKER_API_URL` — Worker URL (required for search/alerts in dev and build)
-- `VITE_TURNSTILE_SITE_KEY_STEAM_PRICE_TRACKER` — public Turnstile sitekey
+- `VITE_STEAM_PRICE_TRACKER_API_URL` - Worker URL (required for search/alerts in dev and build)
+- `VITE_TURNSTILE_SITE_KEY_STEAM_PRICE_TRACKER` - public Turnstile sitekey
 
-**GitHub Actions** (`.github/workflows/deploy.yml`): same two as repository secrets for Pages build. Worker secrets stay on Wrangler only — never commit service role, Resend, or Turnstile **secret**.
+**GitHub Actions** (`.github/workflows/deploy.yml`): same two as repository secrets for Pages build. Worker secrets stay on Wrangler only - never commit service role, Resend, or Turnstile **secret**.
 
 ### Local dev
 
-- `npm run dev` — Vite dev server (often **5174** if 5173 is busy). Worker CORS allows any `localhost` / `127.0.0.1` port.
+- `npm run dev` - Vite (5173/5174/…). Worker CORS allows any `localhost` / `127.0.0.1` port.
+- Request a **new** manage/confirm email **from localhost** so the link uses that origin. Old emails still point at production (`localStorage` is per-origin).
 - Without `VITE_STEAM_PRICE_TRACKER_API_URL`, game search falls back to Vite middleware **`/__spt/search`** (`vite.config.js` → Steam storesearch).
-- Turnstile uses **explicit** render in `AlertForm.jsx` after a game is selected.
+- Turnstile uses **explicit** render in `AlertForm.jsx` after a game is selected (search) or on wishlist **step 4** (email).
+- Without Worker URL, wishlist load uses **`/__spt/wishlist`** (same as **`/__spt/search`** for search).
 
 ### Admin UI (static)
 
-Subtabs: **Alerts** (table: email → list of tracked games/conditions), **Whitelist** (add/remove unlimited emails). No Health/Funnel tabs. Default API URL in **`spt-admin-config.js`**: `https://steam-price-tracker-api.codedcitadel-51b.workers.dev`.
+Open `admin/index.html#/steam-price-tracker/alerts`. Subtabs: **Alerts**, **Pro Users** (`#/steam-price-tracker/pro-users`; old `#/.../whitelist` still works). No Health/Funnel tabs.
+
+**Alerts table:** email, **Pro user?** (yes/no from `tracker_whitelist`), games (**View all** modal if more than one), ccy, last checked (`app_prices.checked_at` as “X hours ago”), last checked price. **Pro Users** tab is whitelist CRUD (API still `/v1/admin/whitelist`).
+
+Panel shows Worker + Supabase URLs from **`spt-admin-config.js`** (Worker also from `/v1/health` `supabaseHost`). Defaults: `https://steam-price-tracker-api.codedcitadel-51b.workers.dev` and `https://wpvxyhunvssfgnqxquyb.supabase.co`.
 
 ### Agent pointers
 
@@ -416,6 +471,8 @@ Subtabs: **Alerts** (table: email → list of tracked games/conditions), **White
 | Privacy route | `src/content/privacy/steam-price-tracker.jsx`; prerender in `vite.config.js` |
 | Home card | `src/data/home-tools.json` |
 | Header nav | `SiteHeader.jsx` → Tools dropdown |
+| Wishlist import UI | `WishlistImport.jsx`, `WishlistStepper.jsx`, `GamePriceFields.jsx`; styles in `SteamPriceTrackerPage.css` (`.CC__spt-steps`, `.CC__spt-wish-*`) |
+| Wishlist API + dev proxy | `workers/.../wishlist.ts`, `urls.ts`; `spt-wishlist-proxy.mjs`; `fetchWishlist` in `steamPriceTrackerApi.js` |
 
 ---
 
@@ -447,17 +504,17 @@ Static assets: **`public/`** (favicon, `blog-images/`, `guides-images/`, `image-
 
 ## `back-end/` layout (high level)
 
-Node **build and sync scripts** only — not deployed as an API for the static site (Vite plugins may expose dev-only endpoints).
+Node **build and sync scripts** only - not deployed as an API for the static site (Vite plugins may expose dev-only endpoints).
 
 Important scripts:
 
-- `generate-blog-manifest.mjs` — blog pipeline
+- `generate-blog-manifest.mjs` - blog pipeline
 - `generate-sitemap.mjs`
-- `generate-all-extensions.mjs` — public catalog in `src/data/all-extensions.json` (app source of truth for marketing UI) and `public/all-extensions.json` (URL feed)
-- `generate-userscripts.mjs` — fetch GitHub `violent-monkey-scripts` (or local override) → `public/scripts/` + `src/data/userscripts.json` (+ how-to images, video transcodes)
-- `lib/fetch-userscripts-from-github.mjs` — shallow clone/refresh into `.cache/violent-monkey-scripts/`
-- `lib/check-userscripts-git.mjs` — **`npm run check-userscripts-git`**: fail if sibling scripts repo is dirty or not pushed
-- `lib/userscripts.mjs` — header parse, `parseHowToSteps`, `parseHowToMarkdown`, `linkifyHowToText`
+- `generate-all-extensions.mjs` - public catalog in `src/data/all-extensions.json` (app source of truth for marketing UI) and `public/all-extensions.json` (URL feed)
+- `generate-userscripts.mjs` - fetch GitHub `violent-monkey-scripts` (or local override) → `public/scripts/` + `src/data/userscripts.json` (+ how-to images, video transcodes)
+- `lib/fetch-userscripts-from-github.mjs` - shallow clone/refresh into `.cache/violent-monkey-scripts/`
+- `lib/check-userscripts-git.mjs` - **`npm run check-userscripts-git`**: fail if sibling scripts repo is dirty or not pushed
+- `lib/userscripts.mjs` - header parse, `parseHowToSteps`, `parseHowToMarkdown`, `linkifyHowToText`
 - `extract-chrome-apps.mjs` / `sync-apps-custom-data.mjs`
 - `fetch-website-analytics.mjs` (manual; not in `fetch-live-stats`), `maybe-fetch-extension-changelogs.mjs`, `fetch-youtube-videos.mjs`, …
 
@@ -467,7 +524,7 @@ See `package.json` `"scripts"` for the full chain.
 
 ## `admin/`
 
-Internal dashboards (HTML/JS) for extension accounts, quotas, churn, etc. Linked from extension ops docs in sibling repos; not part of the React app routes. **Steam Price Tracker:** alerts by email + whitelist CRUD (Worker admin API, token in session).
+Internal dashboards (HTML/JS) for extension accounts, quotas, churn, etc. Linked from extension ops docs in sibling repos; not part of the React app routes. **Steam Price Tracker:** alerts by email (last check / price / Pro user) + **Pro Users** CRUD (`tracker_whitelist`; Worker admin API, bearer token in session).
 
 ---
 
@@ -475,18 +532,18 @@ Internal dashboards (HTML/JS) for extension accounts, quotas, churn, etc. Linked
 
 **If the user asks about blog posts, SEO, content briefs, keywords, schema, or how-tos for the site:**
 
-1. **`back-end/seo-documentation.md`** — SEO workflow, links into vendored `back-end/claude-seo/`, blog checklist, manifest/sitemap commands.
-2. **`back-end/writing-style.md`** — Coded Citadel blog voice (derived from existing `blogs/*.md`), frontmatter rules, structure.
+1. **`back-end/seo-documentation.md`** - SEO workflow, links into vendored `back-end/claude-seo/`, blog checklist, manifest/sitemap commands.
+2. **`back-end/writing-style.md`** - Coded Citadel blog voice (derived from existing `blogs/*.md`), frontmatter rules, structure.
 
 Also useful:
 
-- **`samples/seo-google-guide.md`** — Google Search fundamentals (local reference).
-- **`blog-redirects.json`** — old slug → new slug when renaming posts.
-- **`redirects.json`** — path → external URL for marketing short links (CWS, partner tools, etc.).
+- **`samples/seo-google-guide.md`** - Google Search fundamentals (local reference).
+- **`blog-redirects.json`** - old slug → new slug when renaming posts.
+- **`redirects.json`** - path → external URL for marketing short links (CWS, partner tools, etc.).
 
 Do **not** invent blog voice from generic SEO templates alone; follow **`writing-style.md`** and **`seo-documentation.md`** together.
 
-**Pre-publish checklist for agents:** **`AI-workflow/ai-updates-before-publish.md`** (build verification, quick-start, syndication). Note: that file’s live-stats section may still mention website GA from an older build chain — **`fetch-live-stats`** now only runs extension changelogs; see **Build pipeline** above.
+**Pre-publish checklist for agents:** **`AI-workflow/ai-updates-before-publish.md`** (build verification, quick-start, syndication). Note: that file’s live-stats section may still mention website GA from an older build chain - **`fetch-live-stats`** now only runs extension changelogs; see **Build pipeline** above.
 
 ---
 
@@ -514,6 +571,6 @@ Site is static output from Vite (`dist/`). `publish-to-github.bat` runs `npm run
 - [ ] Extension card or landing tagline/title → **`appTagline()`** / **`appFilterLabel()`**; fix English in `apps.json` or `apps-custom-data.json` after scrape if needed.
 - [ ] Extension page copy (long body) → often `apps.json` or store scrape + `sync-apps-custom-data`.
 - [ ] SEO / blog writing task → open **`back-end/seo-documentation.md`** and **`back-end/writing-style.md`**.
-- [ ] Steam Price Tracker UI → `src/components/steamPriceTracker/`, `SteamPriceTrackerPage.jsx`; API → `steamPriceTrackerApi.js`; never expose Supabase anon to the browser for this tool.
-- [ ] Steam Price Tracker Worker / secrets / schema → **`workers/steam-price-tracker-api/`**, **`supabase/README-steam-price-tracker.md`**; existing DB multi-alert → **`supabase/steam-price-tracker-migrate-multi.sql`**.
-- [ ] Steam Price Tracker admin → `admin/steam-price-tracker-admin.js`; set Worker URL in `spt-admin-config.js` and bearer token in the panel.
+- [ ] Steam Price Tracker UI → `src/components/steamPriceTracker/`, `SteamPriceTrackerPage.jsx`; shared top pad **`.CC__spt-shell`**; API → `steamPriceTrackerApi.js`; never expose Supabase anon to the browser for this tool.
+- [ ] Steam Price Tracker Worker / secrets / schema → **`workers/steam-price-tracker-api/`**, **`supabase/README-steam-price-tracker.md`**; existing DB multi-alert → **`supabase/steam-price-tracker-migrate-multi.sql`**. Local magic links need a request from localhost after deploy.
+- [ ] Steam Price Tracker admin → `admin/steam-price-tracker-admin.js`; Worker + Supabase URLs in `spt-admin-config.js`; paste `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` in the panel (session only).

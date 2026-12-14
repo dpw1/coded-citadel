@@ -9,6 +9,7 @@ import liveStatsApiPlugin from './back-end/vite-plugin-live-stats-api.mjs'
 import userscriptsDevPlugin from './back-end/vite-plugin-userscripts-dev.mjs'
 import { getLiveDavinciPluginSlugs } from './back-end/lib/davinci-plugins.mjs'
 import { getLiveUserscriptSlugs } from './back-end/lib/userscripts.mjs'
+import { fetchWishlistItems } from './back-end/lib/spt-wishlist-proxy.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -94,7 +95,7 @@ function steamPriceTrackerSearchProxyPlugin() {
   const handle = async (req, res, next) => {
     const raw = req.url || ''
     const pathOnly = raw.split('?')[0] || ''
-    if (pathOnly !== '/__spt/search') {
+    if (pathOnly !== '/__spt/search' && pathOnly !== '/__spt/wishlist') {
       next()
       return
     }
@@ -102,6 +103,19 @@ function steamPriceTrackerSearchProxyPlugin() {
       const url = new URL(raw, 'http://localhost')
       const q = url.searchParams.get('q') || ''
       const cc = url.searchParams.get('cc') || 'US'
+      if (pathOnly === '/__spt/wishlist') {
+        try {
+          const items = await fetchWishlistItems(q, cc)
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ items }))
+        } catch (err) {
+          res.statusCode = 400
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ items: [], error: err.message || 'Could not load that wishlist.' }))
+        }
+        return
+      }
       const steam = await fetch(
         `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(q)}&cc=${encodeURIComponent(cc)}&l=en`,
         { headers: { Accept: 'application/json' } },
