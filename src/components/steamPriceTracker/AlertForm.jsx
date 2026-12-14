@@ -280,6 +280,10 @@ export default function AlertForm() {
               </div>
             </div>
 
+            <span className="CC__spt-choices-or" aria-hidden="true">
+              or
+            </span>
+
             <div
               className={`CC__spt-choice${kind === 'discount' ? ' is-on' : ''}`}
               onClick={chooseDiscount}

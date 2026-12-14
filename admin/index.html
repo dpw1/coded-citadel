@@ -1746,7 +1746,10 @@
 
     <section class="admin__panel" id="panel-spt" role="tabpanel" aria-labelledby="tab-spt" hidden>
       <div class="admin__panel-actions admin__panel-actions--with-url">
-        <span class="admin__panel-supabase-url" id="spt-api-url-label" title="Worker API"></span>
+        <span class="admin__spt-urls">
+          <span class="admin__panel-supabase-url" id="spt-api-url-label" title="Cloudflare Worker API"></span>
+          <span class="admin__panel-supabase-url" id="spt-supabase-url-label" title="Supabase project for Steam Price Tracker"></span>
+        </span>
         <label class="admin__filter-group">
           <span class="admin__filter-label">Admin token</span>
           <input type="password" id="spt-admin-token" class="admin__users-search" placeholder="Bearer token" autocomplete="off" />

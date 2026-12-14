@@ -5,6 +5,10 @@
     return String(window.STEAM_PRICE_TRACKER_API_URL || '').replace(/\/+$/, '')
   }
 
+  function supabaseUrl() {
+    return String(window.STEAM_PRICE_TRACKER_SUPABASE_URL || '').replace(/\/+$/, '')
+  }
+
   function token() {
     return sessionStorage.getItem(TOKEN_KEY) || ''
   }
@@ -175,6 +179,15 @@
   function bind() {
     const urlLabel = document.getElementById('spt-api-url-label')
     if (urlLabel) urlLabel.textContent = apiBase()
+    const sbLabel = document.getElementById('spt-supabase-url-label')
+    if (sbLabel) sbLabel.textContent = supabaseUrl()
+    void fetch(apiBase() + '/v1/health')
+      .then((res) => res.json())
+      .then((data) => {
+        const host = data.supabaseHost
+        if (host && sbLabel) sbLabel.textContent = `https://${host}`
+      })
+      .catch(() => {})
     const input = document.getElementById('spt-admin-token')
     if (input && token()) input.value = token()
 

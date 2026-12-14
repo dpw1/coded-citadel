@@ -241,6 +241,16 @@
   gap: 0.5rem;
 }
 
+.CC__spt-choices-or {
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: calc(0.82rem + 2px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: var(--CC__color-text-muted);
+}
+
 @media (min-width: 720px) {
   .CC__spt-choices {
     flex-direction: row;

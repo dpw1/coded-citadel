@@ -3380,6 +3380,14 @@ code {
   }
 }
 
+.admin__spt-urls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  flex: 1;
+}
+
 .admin__users-pill--spt-no {
   color: #fca5a5;
   background: rgba(239, 68, 68, 0.12);
