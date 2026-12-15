@@ -112,25 +112,25 @@ export default function GameSearchInput({ cc, onCountryChange, onSelect, selecte
     return (
       <div className="CC__spt-picked">
         {selected.header_image ? <img src={selected.header_image} alt="" /> : null}
-        <div className="CC__spt-picked-main">
-          <div className="CC__spt-picked-copy">
-            <strong>{selected.name}</strong>
-            <span>
-              {selected.is_free ? 'Free' : formatMoney(selected.final_cents, currency, moneyLocale)}
-              {selected.discount_percent ? ` · ${selected.discount_percent}% off` : ''}
+        <div className="CC__spt-picked-copy">
+          <strong>{selected.name}</strong>
+          <span>
+            {selected.is_free ? 'Free' : formatMoney(selected.final_cents, currency, moneyLocale)}
+            {selected.discount_percent ? ` · ${selected.discount_percent}% off` : ''}
+          </span>
+          {low ? (
+            <span className="CC__spt-steam-low">
+              Lowest on Steam in 2 years:{' '}
+              {formatMoney(low.cents, low.currency || selected.currency)}
             </span>
-            {low ? (
-              <span className="CC__spt-steam-low">
-                Lowest on Steam in 2 years:{' '}
-                {formatMoney(low.cents, low.currency || selected.currency)}
-              </span>
-            ) : null}
-          </div>
-          <RegionSelect value={cc} onChange={onCountryChange} />
+          ) : null}
         </div>
-        <button type="button" className="CC__spt-picked-clear" onClick={clear}>
-          Change
-        </button>
+        <div className="CC__spt-picked-tools">
+          <RegionSelect value={cc} onChange={onCountryChange} />
+          <button type="button" className="CC__spt-picked-clear" onClick={clear}>
+            Change
+          </button>
+        </div>
       </div>
     )
   }

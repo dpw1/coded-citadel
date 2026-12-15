@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   createAlert,
   currencyForCountry,
   fetchPrice,
-  formatAmountInput,
+  formatWholeUnits,
   formatMoney,
   getGameTarget,
   getGameTargetsCache,
   getStoredCountry,
   getStoredEmail,
+  getStoredManageToken,
   getTurnstileSiteKey,
   getWishlistCache,
+  listAlerts,
   localeForCountry,
+  sanitizeWholeUnits,
   searchGames,
   setGameTarget,
   setGameTargetsCache,
@@ -25,6 +28,16 @@ import GamePriceFields from './GamePriceFields'
 import RegionSelect from './RegionSelect'
 import WishlistImport from './WishlistImport'
 import WishlistStepper from './WishlistStepper'
+
+function isLiveAlert(alert) {
+  return alert.status === 'pending' || alert.status === 'active' || alert.status === 'paused'
+}
+
+function alertPriceLabel(alert, currency, locale) {
+  if (alert.kind === 'discount') return `${alert.threshold_percent}% off`
+  if (Number(alert.threshold_cents) === 0) return 'Free'
+  return formatMoney(alert.threshold_cents, currency, locale)
+}
 
 function defaultPriceThreshold(game) {
   if (game?.final_cents == null) return ''
@@ -42,7 +55,7 @@ function defaultAlertTarget(game, locale) {
   return {
     kind: 'price',
     cents,
-    text: cents === '' ? '' : formatAmountInput(cents, locale),
+    text: cents === '' ? '' : formatWholeUnits(cents),
     percentOff: defaultDiscountThreshold(game),
   }
 }
@@ -70,6 +83,7 @@ function loadTurnstileScript() {
 }
 
 export default function AlertForm() {
+  const navigate = useNavigate()
   const siteKey = getTurnstileSiteKey()
   const [draft] = useState(() => getWishlistCache() || {})
   const [cc, setCc] = useState('US')
@@ -214,14 +228,14 @@ export default function AlertForm() {
         if (cached) {
           setKind(cached.kind || 'price')
           setPriceCents(cached.cents ?? '')
-          setPriceText(cached.text ?? '')
+          setPriceText(formatWholeUnits(cached.cents) || sanitizeWholeUnits(cached.text) || '')
           if (cached.percentOff != null) setPercentOff(cached.percentOff)
         } else {
           const p = byId.get(games[0].appid)
           if (p?.final_cents != null) {
             const cents = defaultPriceThreshold(p)
             setPriceCents(cents)
-            setPriceText(formatAmountInput(cents, locale))
+            setPriceText(formatWholeUnits(cents))
           }
         }
       } else {
@@ -256,20 +270,66 @@ export default function AlertForm() {
       for (const [id, t] of Object.entries(prev)) {
         mapped[id] = {
           ...t,
-          text: t.cents === '' || t.cents == null ? t.text : formatAmountInput(t.cents, loc),
+          text: t.cents === '' || t.cents == null ? t.text : formatWholeUnits(t.cents),
         }
       }
       return mapped
     })
-    setPriceText(formatAmountInput(priceCents, loc))
+    setPriceText(formatWholeUnits(priceCents))
   }
 
   async function submit(extra = {}) {
-    const games = pickedGames.length ? pickedGames : game ? [game] : []
+    let games = pickedGames.length ? pickedGames : game ? [game] : []
     if (!games.length) return
     setBusy(true)
     setStatus(null)
     try {
+      const token = getStoredManageToken()
+      const typedMail = (email || '').trim().toLowerCase()
+      let accountAlerts = []
+      let sameAccount = false
+      if (token) {
+        try {
+          const data = await listAlerts(token)
+          const account = String(data.email || '').trim().toLowerCase()
+          sameAccount = Boolean(account && typedMail && account === typedMail)
+          if (sameAccount) accountAlerts = (data.alerts || []).filter(isLiveAlert)
+        } catch {
+          sameAccount = false
+        }
+      }
+      if (sameAccount && !extra.allowAnother) {
+        const wishlist = mode === 'wishlist'
+        const matches = games
+          .map((g) => {
+            const t = targets[g.appid]
+            const cents = Number(wishlist && t ? t.cents : priceCents)
+            const alertsForGame = accountAlerts.filter((a) => Number(a.appid) === Number(g.appid))
+            return alertsForGame.length ? { game: g, alerts: alertsForGame, cents } : null
+          })
+          .filter(Boolean)
+        if (matches.length) {
+          setStatus({ existing: matches })
+          return
+        }
+      }
+      if (sameAccount && extra.allowAnother) {
+        const wishlist = mode === 'wishlist'
+        games = games.filter((g) => {
+          const t = targets[g.appid]
+          const cents = Number(wishlist && t ? t.cents : priceCents)
+          return !accountAlerts.some(
+            (a) =>
+              Number(a.appid) === Number(g.appid) &&
+              a.kind !== 'discount' &&
+              Number(a.threshold_cents) === cents,
+          )
+        })
+        if (!games.length) {
+          setStatus({ error: 'You already have an alert at that price. Edit it from My alerts.' })
+          return
+        }
+      }
       let last = null
       let created = 0
       let turnstileToken = extra.turnstileToken
@@ -296,6 +356,15 @@ export default function AlertForm() {
       }
       setStoredEmail(email)
       setStoredCountry(cc)
+      const ok = last?.ok && !last.occupied && !last.alreadyAtTarget
+      const n = games.length > 1 ? created : ok ? 1 : 0
+      if (n > 0 && ok) {
+        const qs = new URLSearchParams({ success: 'true' })
+        if (games[0]?.name) qs.set('game', games[0].name)
+        if (n > 1) qs.set('count', String(n))
+        navigate(`/tools/steam-price-tracker/alerts?${qs}`)
+        return
+      }
       setStatus(
         games.length > 1
           ? { ...last, ok: true, created, total: games.length }
@@ -438,7 +507,7 @@ export default function AlertForm() {
             if (cached) {
               setKind(cached.kind || 'price')
               setPriceCents(cached.cents ?? '')
-              setPriceText(cached.text ?? '')
+              setPriceText(formatWholeUnits(cached.cents) || sanitizeWholeUnits(cached.text) || '')
               setPercentOff(cached.percentOff || defaultDiscountThreshold(item))
             } else {
               setKind('price')
@@ -446,7 +515,7 @@ export default function AlertForm() {
               if (item?.final_cents != null) {
                 const cents = defaultPriceThreshold(item)
                 setPriceCents(cents)
-                setPriceText(formatAmountInput(cents, localeForCountry(cc)))
+                setPriceText(formatWholeUnits(cents))
               }
             }
           }}
@@ -585,7 +654,7 @@ export default function AlertForm() {
               aria-label="Email"
             />
             <button className="CC__btn CC__btn--primary CC__spt-submit" type="submit" disabled={busy}>
-              {busy ? 'Sending…' : 'Confirm'}
+              {busy ? 'Sending…' : 'Send'}
             </button>
             <p className="CC__spt-hint CC__spt-privacy-note">
               Privacy-friendly: you’ll receive emails exclusively when the price hits your target. Never
@@ -614,13 +683,47 @@ export default function AlertForm() {
         </div>
       ) : null}
 
-      {status?.duplicate ? (
-        <p className="CC__spt-banner" role="status">
-          Already watching this. Change the target and send again.{' '}
-          <Link className="CC__spt-manage-link" to="/tools/steam-price-tracker/alerts">
-            Manage it on My alerts
-          </Link>
-        </p>
+      {status?.existing?.length ? (
+        <div className="CC__spt-banner" role="status">
+          {status.existing.map((match) => {
+            const labels = [...new Set(match.alerts.map((a) => alertPriceLabel(a, currency, moneyLocale)))]
+            const nextLabel =
+              Number(match.cents) === 0 ? 'Free' : formatMoney(match.cents, currency, moneyLocale)
+            const samePrice = match.alerts.some(
+              (a) => a.kind !== 'discount' && Number(a.threshold_cents) === Number(match.cents),
+            )
+            return (
+              <div key={match.game.appid} className="CC__spt-existing">
+                <p>
+                  You’re already watching <strong>{match.game.name}</strong> at {labels.join(', ')}.
+                </p>
+                {samePrice ? (
+                  <p>That’s the same price as this alert.</p>
+                ) : (
+                  <p>Want another alert at {nextLabel}, or edit the one you have?</p>
+                )}
+                <div className="CC__spt-banner-actions">
+                  {samePrice ? null : (
+                    <button
+                      type="button"
+                      className="CC__btn CC__btn--primary"
+                      disabled={busy}
+                      onClick={() => void submit({ allowAnother: true })}
+                    >
+                      Add another at {nextLabel}
+                    </button>
+                  )}
+                  <Link
+                    className="CC__btn CC__btn--outline"
+                    to={`/tools/steam-price-tracker/alerts?edit=${match.alerts[0].id}`}
+                  >
+                    Edit existing
+                  </Link>
+                </div>
+              </div>
+            )
+          })}
+        </div>
       ) : null}
 
       {status?.ok && !status.occupied && !status.alreadyAtTarget ? (

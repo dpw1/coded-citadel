@@ -332,6 +332,25 @@ export function formatAmountInput(cents, locale) {
   return `${whole}${sep}${frac}`
 }
 
+export function formatWholeUnits(cents) {
+  if (cents === '' || cents == null || !Number.isFinite(Number(cents))) return ''
+  return String(Math.round(Number(cents) / 100))
+}
+
+export function sanitizeWholeUnits(raw) {
+  const digits = String(raw).replace(/\D/g, '')
+  if (!digits) return ''
+  return String(Number.parseInt(digits, 10))
+}
+
+export function wholeUnitsToCents(raw) {
+  const s = String(raw).trim()
+  if (!s) return ''
+  const n = Number.parseInt(s, 10)
+  if (!Number.isFinite(n) || n < 0) return ''
+  return String(n * 100)
+}
+
 export function sanitizeAmountInput(raw, locale) {
   const sep = decimalSeparator(locale)
   const other = sep === ',' ? '.' : ','

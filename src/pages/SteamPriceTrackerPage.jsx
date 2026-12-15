@@ -52,13 +52,15 @@ function ToolMain() {
 }
 
 function AlertsMain() {
-  const [params] = useSearchParams()
+  const [params, setSearchParams] = useSearchParams()
   const tokenFromUrl = params.get('token') || ''
+  const editId = params.get('edit') || ''
   const unsubscribed = params.get('unsubscribed') === '1'
   const [email, setEmail] = useState('')
   const [token, setToken] = useState(() => tokenFromUrl || getStoredManageToken())
   const [data, setData] = useState(null)
   const [message, setMessage] = useState('')
+  const [toast, setToast] = useState('')
   const [busyId, setBusyId] = useState('')
 
   useEffect(() => {
@@ -67,6 +69,28 @@ function AlertsMain() {
       setToken(tokenFromUrl)
     }
   }, [tokenFromUrl])
+
+  useEffect(() => {
+    if (params.get('success') !== 'true') return
+    const game = params.get('game') || 'this game'
+    const count = Number(params.get('count') || '1')
+    setToast(
+      count > 1
+        ? `Now watching ${count} games. We’ll email you when a price hits your target.`
+        : `Now watching ${game}. We’ll email you when it hits your target.`,
+    )
+    const next = new URLSearchParams(params)
+    next.delete('success')
+    next.delete('game')
+    next.delete('count')
+    setSearchParams(next, { replace: true })
+  }, [params, setSearchParams])
+
+  useEffect(() => {
+    if (!toast) return undefined
+    const id = window.setTimeout(() => setToast(''), 8000)
+    return () => window.clearTimeout(id)
+  }, [toast])
 
   useEffect(() => {
     if (!token) return
@@ -99,6 +123,14 @@ function AlertsMain() {
             ? `View alerts you added to the email ‘${data?.email || getStoredEmail()}’`
             : 'View and edit alerts tied to your email.'}
         </p>
+        {toast ? (
+          <p className="CC__spt-toast" role="status">
+            {toast}
+            <button type="button" className="CC__spt-toast-dismiss" onClick={() => setToast('')}>
+              Close
+            </button>
+          </p>
+        ) : null}
         {unsubscribed ? (
           <p className="CC__spt-banner" role="status">
             You’re unsubscribed. All live alerts were removed.
@@ -144,6 +176,8 @@ function AlertsMain() {
             </div>
             <TrackedList
               alerts={data?.alerts}
+              loading={data === null}
+              initialEdit={editId}
               busyId={busyId}
               onDelete={async (id) => {
                 setBusyId(id)

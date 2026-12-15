@@ -1,12 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   currencyForCountry,
-  formatAmountInput,
+  formatWholeUnits,
   formatMoney,
-  humanCondition,
   localeForCountry,
-  parseAmountToCents,
-  sanitizeAmountInput,
+  sanitizeWholeUnits,
+  wholeUnitsToCents,
 } from '../../lib/steamPriceTrackerApi'
 
 function statusLabel(status) {
@@ -16,9 +15,35 @@ function statusLabel(status) {
   return 'Watching'
 }
 
-export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyId }) {
+export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyId, loading, initialEdit }) {
   const [editing, setEditing] = useState('')
   const [draft, setDraft] = useState('')
+
+  useEffect(() => {
+    if (!initialEdit || !alerts?.length) return
+    const alert = alerts.find((a) => a.id === initialEdit)
+    if (!alert) return
+    setEditing(alert.id)
+    const isPrice = alert.kind !== 'discount'
+    setDraft(isPrice ? formatWholeUnits(alert.threshold_cents) : String(alert.threshold_percent ?? ''))
+  }, [initialEdit, alerts])
+
+  if (loading) {
+    return (
+      <ul className="CC__spt-list" aria-busy="true" aria-label="Loading alerts">
+        {[0, 1, 2].map((i) => (
+          <li key={i} className="CC__spt-row CC__spt-row--skeleton">
+            <div className="CC__skeleton CC__spt-skel-art" />
+            <div className="CC__spt-row-body">
+              <div className="CC__skeleton CC__spt-skel-line CC__spt-skel-line--title" />
+              <div className="CC__skeleton CC__spt-skel-line" />
+              <div className="CC__skeleton CC__spt-skel-line CC__spt-skel-line--short" />
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
 
   if (!alerts?.length) {
     return (
@@ -40,7 +65,7 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
         const isEdit = editing === alert.id
         const isPrice = alert.kind !== 'discount'
         const currentVal = isPrice
-          ? formatAmountInput(alert.threshold_cents, locale)
+          ? formatWholeUnits(alert.threshold_cents)
           : String(alert.threshold_percent ?? '')
         return (
           <li key={alert.id} className="CC__spt-row">
@@ -60,8 +85,8 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
                   className="CC__spt-edit"
                   onSubmit={(e) => {
                     e.preventDefault()
-                    const cents = isPrice ? Number(parseAmountToCents(draft, locale)) : Number.parseFloat(draft)
-                    if (!Number.isFinite(cents) || cents <= 0) return
+                    const cents = isPrice ? Number(wholeUnitsToCents(draft)) : Number.parseFloat(draft)
+                    if (!Number.isFinite(cents) || cents < 0) return
                     void onUpdate(alert.id, {
                       kind: isPrice ? 'price' : 'discount',
                       threshold: isPrice ? cents : Math.round(cents),
@@ -72,10 +97,10 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
                     {isPrice ? `Target (${currency})` : 'Percent off'}
                     <input
                       className="CC__input"
-                      inputMode="decimal"
+                      inputMode={isPrice ? 'numeric' : 'decimal'}
                       value={draft}
                       onChange={(e) =>
-                        setDraft(isPrice ? sanitizeAmountInput(e.target.value, locale) : e.target.value)
+                        setDraft(isPrice ? sanitizeWholeUnits(e.target.value) : e.target.value)
                       }
                       autoFocus
                     />
@@ -96,11 +121,23 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
               ) : (
                 <>
                   <p className="CC__spt-row-cond">
-                    {humanCondition(alert, { name, currency, locale })}
+                    <span>
+                      Notify me at:{' '}
+                      {isPrice
+                        ? Number(alert.threshold_cents) === 0
+                          ? 'Free'
+                          : formatMoney(alert.threshold_cents, currency, locale)
+                        : `${alert.threshold_percent}% off`}
+                    </span>
+                    <span>
+                      Now:{' '}
+                      {price?.is_free || price?.final_cents === 0
+                        ? 'Free'
+                        : price?.final_cents != null
+                          ? formatMoney(price.final_cents, currency, locale)
+                          : '-'}
+                    </span>
                   </p>
-                  {price?.final_cents != null ? (
-                    <p className="CC__spt-hint">Now {formatMoney(price.final_cents, currency, locale)}</p>
-                  ) : null}
                   <div className="CC__spt-row-actions">
                     <button
                       type="button"

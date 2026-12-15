@@ -1,11 +1,10 @@
 import {
   currencyForCountry,
   currencySymbol,
-  formatAmountInput,
   localeForCountry,
-  parseAmountToCents,
   percentOffFromTargetPrice,
-  sanitizeAmountInput,
+  sanitizeWholeUnits,
+  wholeUnitsToCents,
 } from '../../lib/steamPriceTrackerApi'
 
 export default function GamePriceFields({
@@ -40,22 +39,27 @@ export default function GamePriceFields({
           </span>
           <input
             className="CC__input CC__spt-inline"
-            inputMode="decimal"
+            inputMode="numeric"
+            pattern="[0-9]*"
             aria-label={`Target price in ${currency}`}
             value={priceText}
             required
             onChange={(e) => {
-              const next = sanitizeAmountInput(e.target.value, moneyLocale)
+              const next = sanitizeWholeUnits(e.target.value)
               onChange({
                 ...value,
                 kind: 'price',
                 text: next,
-                cents: parseAmountToCents(next, moneyLocale),
+                cents: wholeUnitsToCents(next),
               })
             }}
           />
         </div>
-        {percentOff != null ? (
+        {cents !== '' && cents != null && Number(cents) === 0 ? (
+          <span className="CC__spt-choice-pct" aria-live="polite">
+            (free)
+          </span>
+        ) : percentOff != null ? (
           <span className="CC__spt-choice-pct" aria-live="polite">
             ({percentOff}% off)
           </span>
