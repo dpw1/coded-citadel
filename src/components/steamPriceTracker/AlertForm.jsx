@@ -102,6 +102,33 @@ export default function AlertForm() {
   const [busy, setBusy] = useState(false)
   const turnstileBox = useRef(null)
   const turnstileId = useRef('')
+  const turnstileTokenRef = useRef('')
+
+  function rememberTurnstileToken(token) {
+    turnstileTokenRef.current = token || ''
+  }
+
+  function waitForTurnstileToken(ms = 12000) {
+    return new Promise((resolve, reject) => {
+      const started = Date.now()
+      const tick = () => {
+        const fromWidget =
+          (turnstileId.current && window.turnstile?.getResponse?.(turnstileId.current)) || ''
+        const token = turnstileTokenRef.current || fromWidget
+        if (token) {
+          rememberTurnstileToken(token)
+          resolve(token)
+          return
+        }
+        if (Date.now() - started >= ms) {
+          reject(new Error('Please complete the security check, then try again.'))
+          return
+        }
+        window.setTimeout(tick, 150)
+      }
+      tick()
+    })
+  }
 
   useEffect(() => {
     setEmail(getStoredEmail())
@@ -132,9 +159,15 @@ export default function AlertForm() {
         }
         turnstileId.current = ''
       }
+      rememberTurnstileToken('')
       turnstileId.current = window.turnstile.render(turnstileBox.current, {
         sitekey: siteKey,
         action: 'spt-alert',
+        appearance: 'always',
+        callback: (token) => rememberTurnstileToken(token),
+        'expired-callback': () => rememberTurnstileToken(''),
+        'timeout-callback': () => rememberTurnstileToken(''),
+        'error-callback': () => rememberTurnstileToken(''),
       })
     })
     return () => {
@@ -239,6 +272,10 @@ export default function AlertForm() {
     try {
       let last = null
       let created = 0
+      let turnstileToken = extra.turnstileToken
+      if (siteKey && !turnstileToken) {
+        turnstileToken = await waitForTurnstileToken()
+      }
       for (let i = 0; i < games.length; i += 1) {
         const g = games[i]
         const t = targets[g.appid]
@@ -252,9 +289,7 @@ export default function AlertForm() {
           source: 'website',
           ...extra,
         }
-        if (i === 0 && siteKey && window.turnstile && turnstileId.current) {
-          body.turnstileToken = window.turnstile.getResponse(turnstileId.current) || undefined
-        }
+        if (i === 0 && turnstileToken) body.turnstileToken = turnstileToken
         last = await createAlert(body)
         if (last?.ok && !last.occupied && !last.alreadyAtTarget) created += 1
         if (last?.occupied) break
@@ -270,6 +305,7 @@ export default function AlertForm() {
       setStatus({ error: err.message })
     } finally {
       setBusy(false)
+      rememberTurnstileToken('')
       if (turnstileId.current && window.turnstile) {
         try {
           window.turnstile.reset(turnstileId.current)

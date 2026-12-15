@@ -365,7 +365,7 @@ Website SaaS (no Chrome extension in this repo). Users pick a Steam game, set a 
 | Database | Dedicated Supabase project | **`https://wpvxyhunvssfgnqxquyb.supabase.co`**. Schema **`supabase/steam-price-tracker.sql`**; RLS on, **no anon policies** - service role only |
 | Email | Resend | From `alerts@mail.codedcitadel.com` (domain `mail.codedcitadel.com` on Resend) |
 | Bot check | Cloudflare Turnstile | Site key in repo `.env` / GitHub secret; secret on Worker |
-| Admin | `admin/` → sidebar **Steam Price Tracker** | Bearer `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` (Wrangler secret; paste into panel → `sessionStorage` key `STEAM_PRICE_TRACKER_ADMIN_TOKEN`). **`admin/steam-price-tracker-admin.js`**, **`admin/spt-admin-config.js`** |
+| Admin | `admin/` → sidebar **Steam Price Tracker** | Static Worker secret `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` (does not expire). Load it from gitignored **`admin/spt-admin-secrets.local.js`** (`window.STEAM_PRICE_TRACKER_ADMIN_TOKEN`) or paste once into the panel (`localStorage` key `STEAM_PRICE_TRACKER_ADMIN_TOKEN`). **`admin/steam-price-tracker-admin.js`**, **`admin/spt-admin-config.js`**, example **`admin/spt-admin-secrets.local.example.js`** |
 
 **Isolation:** Use env names `*_STEAM_PRICE_TRACKER` and a separate Supabase + Cloudflare account from image-search / other Citadel tools.
 
@@ -524,7 +524,7 @@ See `package.json` `"scripts"` for the full chain.
 
 ## `admin/`
 
-Internal dashboards (HTML/JS) for extension accounts, quotas, churn, etc. Linked from extension ops docs in sibling repos; not part of the React app routes. **Steam Price Tracker:** alerts by email (last check / price / Pro user) + **Pro Users** CRUD (`tracker_whitelist`; Worker admin API, bearer token in session).
+Internal dashboards (HTML/JS) for extension accounts, quotas, churn, etc. Linked from extension ops docs in sibling repos; not part of the React app routes. **Steam Price Tracker:** alerts by email (last check / price / Pro user) + **Pro Users** CRUD (`tracker_whitelist`; Worker admin API, static bearer token in `spt-admin-secrets.local.js` / `localStorage`).
 
 ---
 
@@ -573,4 +573,4 @@ Site is static output from Vite (`dist/`). `publish-to-github.bat` runs `npm run
 - [ ] SEO / blog writing task → open **`back-end/seo-documentation.md`** and **`back-end/writing-style.md`**.
 - [ ] Steam Price Tracker UI → `src/components/steamPriceTracker/`, `SteamPriceTrackerPage.jsx`; shared top pad **`.CC__spt-shell`**; API → `steamPriceTrackerApi.js`; never expose Supabase anon to the browser for this tool.
 - [ ] Steam Price Tracker Worker / secrets / schema → **`workers/steam-price-tracker-api/`**, **`supabase/README-steam-price-tracker.md`**; existing DB multi-alert → **`supabase/steam-price-tracker-migrate-multi.sql`**. Local magic links need a request from localhost after deploy.
-- [ ] Steam Price Tracker admin → `admin/steam-price-tracker-admin.js`; Worker + Supabase URLs in `spt-admin-config.js`; paste `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` in the panel (session only).
+- [ ] Steam Price Tracker admin → `admin/steam-price-tracker-admin.js`; Worker + Supabase URLs in `spt-admin-config.js`; put `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` in gitignored `admin/spt-admin-secrets.local.js` (copy from `spt-admin-secrets.local.example.js`) so it never expires.

@@ -1752,13 +1752,13 @@
         </span>
         <label class="admin__filter-group">
           <span class="admin__filter-label">Admin token</span>
-          <input type="password" id="spt-admin-token" class="admin__users-search" placeholder="Bearer token" autocomplete="off" />
+          <input type="password" id="spt-admin-token" class="admin__users-search" placeholder="Bearer token (saved on this machine)" autocomplete="off" />
         </label>
-        <button type="button" class="admin__btn admin__btn--outline" id="spt-token-save">Save</button>
+        <button type="button" class="admin__btn admin__btn--outline" id="spt-token-save">Save on this machine</button>
         <button type="button" class="admin__btn admin__btn--outline" id="spt-refresh">Refresh</button>
         <button type="button" class="admin__btn" id="spt-cron">Run cron</button>
       </div>
-      <p class="admin__status" id="spt-status">Token is stored in sessionStorage only.</p>
+      <p class="admin__status" id="spt-status">Admin token is saved on this machine and does not expire.</p>
 
       <div id="spt-subpanel-alerts" role="tabpanel">
         <div class="admin__users-table-wrap">
@@ -1987,6 +1987,7 @@
   <script src="./stt-sample.js"></script>
   <script src="./stt-admin.js"></script>
   <script src="./spt-admin-config.js"></script>
+  <script src="./spt-admin-secrets.local.js"></script>
   <script src="./steam-price-tracker-admin.js"></script>
 </body>
 </html>

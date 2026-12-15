@@ -9,14 +9,57 @@
     return String(window.STEAM_PRICE_TRACKER_SUPABASE_URL || '').replace(/\/+$/, '')
   }
 
+  function bakedToken() {
+    return String(window.STEAM_PRICE_TRACKER_ADMIN_TOKEN || '').trim()
+  }
+
+  function storedToken() {
+    try {
+      const local = localStorage.getItem(TOKEN_KEY)
+      if (local) return local
+      const session = sessionStorage.getItem(TOKEN_KEY)
+      if (session) {
+        localStorage.setItem(TOKEN_KEY, session)
+        sessionStorage.removeItem(TOKEN_KEY)
+        return session
+      }
+    } catch {
+      /* file:// storage can throw */
+    }
+    return ''
+  }
+
+  function persistToken(value) {
+    const v = String(value || '').trim()
+    try {
+      if (v) localStorage.setItem(TOKEN_KEY, v)
+      else localStorage.removeItem(TOKEN_KEY)
+      sessionStorage.removeItem(TOKEN_KEY)
+    } catch {
+      /* ignore */
+    }
+    return v
+  }
+
   function token() {
-    return sessionStorage.getItem(TOKEN_KEY) || ''
+    return bakedToken() || storedToken()
   }
 
   function toast(text) {
     if (typeof Toastify === 'function') {
       Toastify({ text, duration: 2400, gravity: 'bottom', position: 'right' }).showToast()
     }
+  }
+
+  function setStatus(text) {
+    const status = document.getElementById('spt-status')
+    if (status) status.textContent = text
+  }
+
+  function tokenSourceLabel() {
+    if (bakedToken()) return 'Admin token is loaded from spt-admin-secrets.local.js (this machine, no expiry).'
+    if (storedToken()) return 'Admin token is saved in this browser (localStorage, no expiry).'
+    return 'Paste the Worker ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER once. It is saved on this machine and does not expire.'
   }
 
   function escapeHtml(value) {
@@ -29,7 +72,7 @@
 
   async function sptFetch(path, options = {}) {
     const t = token()
-    if (!t) throw new Error('Save the admin token first (session only).')
+    if (!t) throw new Error('Add the admin token (local secrets file or the field below).')
     const res = await fetch(apiBase() + path, {
       ...options,
       headers: {
@@ -165,15 +208,38 @@
   }
 
   async function refresh() {
-    const status = document.getElementById('spt-status')
     try {
-      if (status) status.textContent = 'Loading…'
+      if (!token()) {
+        setStatus(tokenSourceLabel())
+        return
+      }
+      setStatus('Loading…')
       await loadWhitelist()
       await loadAlerts()
-      if (status) status.textContent = 'Loaded.'
+      setStatus('Loaded. ' + tokenSourceLabel())
     } catch (e) {
-      if (status) status.textContent = String(e.message || e)
+      setStatus(String(e.message || e))
     }
+  }
+
+  function bindTokenField() {
+    const input = document.getElementById('spt-admin-token')
+    const current = token()
+    if (input) {
+      if (current) input.value = current
+      const persistFromField = () => {
+        persistToken(input.value)
+        setStatus(tokenSourceLabel())
+      }
+      input.addEventListener('change', persistFromField)
+      input.addEventListener('blur', persistFromField)
+    }
+    document.getElementById('spt-token-save')?.addEventListener('click', () => {
+      const v = persistToken(document.getElementById('spt-admin-token')?.value)
+      toast(v ? 'Token saved on this machine (does not expire)' : 'Token cleared')
+      setStatus(tokenSourceLabel())
+      if (v) void refresh()
+    })
   }
 
   function bind() {
@@ -188,15 +254,9 @@
         if (host && sbLabel) sbLabel.textContent = `https://${host}`
       })
       .catch(() => {})
-    const input = document.getElementById('spt-admin-token')
-    if (input && token()) input.value = token()
+    bindTokenField()
+    setStatus(tokenSourceLabel())
 
-    document.getElementById('spt-token-save')?.addEventListener('click', () => {
-      const v = document.getElementById('spt-admin-token')?.value?.trim() || ''
-      if (v) sessionStorage.setItem(TOKEN_KEY, v)
-      else sessionStorage.removeItem(TOKEN_KEY)
-      toast('Token saved in sessionStorage')
-    })
     document.getElementById('spt-refresh')?.addEventListener('click', () => void refresh())
     document.getElementById('spt-cron')?.addEventListener('click', async () => {
       try {

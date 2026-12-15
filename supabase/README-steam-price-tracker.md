@@ -30,6 +30,8 @@ SUPABASE_SERVICE_ROLE_STEAM_PRICE_TRACKER=eyJ...
 RESEND_API_KEY_STEAM_PRICE_TRACKER=
 TURNSTILE_SECRET_STEAM_PRICE_TRACKER=
 ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER=
+# Static secret (not a JWT). Put the same value in gitignored admin/spt-admin-secrets.local.js
+# so the file:// admin panel does not depend on sessionStorage.
 ITAD_API_KEY_STEAM_PRICE_TRACKER=
 ```
 

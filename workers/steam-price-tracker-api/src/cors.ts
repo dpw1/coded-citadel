@@ -3,10 +3,9 @@ const ALLOWED = new Set([
   'https://www.codedcitadel.com',
 ])
 
-export function originAllowed(origin: string | null): origin is string {
-  if (!origin) return false
-  // Static admin/index.html is opened as file://, which sends Origin: null.
-  if (origin === 'null') return true
+export function originAllowed(origin: string | null): boolean {
+  // file:// admin has Origin "null" or no Origin at all.
+  if (!origin || origin === 'null') return true
   if (ALLOWED.has(origin)) return true
   try {
     const url = new URL(origin)
@@ -20,7 +19,13 @@ export function originAllowed(origin: string | null): origin is string {
 }
 
 export function corsHeaders(origin: string | null): HeadersInit {
-  const allowed = originAllowed(origin) ? origin : 'https://codedcitadel.com'
+  // ACAO "null" is unreliable in Chromium for file://. Use * when there is no http origin.
+  const allowed =
+    !origin || origin === 'null'
+      ? '*'
+      : originAllowed(origin)
+        ? origin
+        : 'https://codedcitadel.com'
   return {
     'Access-Control-Allow-Origin': allowed,
     'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',

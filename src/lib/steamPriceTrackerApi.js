@@ -147,13 +147,25 @@ async function api(path, options = {}) {
     ...(options.headers || {}),
   }
   if (options.body) headers['Content-Type'] = 'application/json'
-  const res = await fetch(`${base}${path}`, {
-    ...options,
-    headers,
-  })
-  const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(data.error || res.statusText)
-  return data
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 25000)
+  try {
+    const res = await fetch(`${base}${path}`, {
+      ...options,
+      headers,
+      signal: options.signal || ctrl.signal,
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error(data.error || res.statusText)
+    return data
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      throw new Error('That request took too long. Check your connection and try again.')
+    }
+    throw err
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 async function searchSteamStore(q, cc) {
