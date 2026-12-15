@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coded Citadel - UI kit v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ui-kit-v2.css">
+</head>
+<body>
+
+<a class="KIT__skip" href="#main">Skip to content</a>
+
+<aside class="KIT__sidebar" id="sidebar" aria-label="UI kit sections">
+  <div class="KIT__sidebar-head">
+    <button type="button" class="KIT__toggle" id="toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Expand navigation">
+      <span class="KIT__toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <span class="KIT__brand">Coded Citadel v2</span>
+  </div>
+
+  <nav class="KIT__nav" id="kit-nav">
+    <p class="KIT__nav-group" data-nav-group="foundations">Foundations</p>
+    <a href="#colors" data-nav data-tab="tab-foundations"><span class="KIT__dot" style="background:var(--CC__color-primary)"></span><span class="KIT__nav-text">Colors</span></a>
+    <a href="#gradients" data-nav data-tab="tab-foundations"><span class="KIT__dot" style="background:var(--CC__gradient-accent)"></span><span class="KIT__nav-text">Gradients</span></a>
+    <a href="#type" data-nav data-tab="tab-foundations"><span class="KIT__dot KIT__dot--glyph">Aa</span><span class="KIT__nav-text">Typography</span></a>
+    <a href="#spacing" data-nav data-tab="tab-foundations"><span class="KIT__dot KIT__dot--glyph">+</span><span class="KIT__nav-text">Spacing</span></a>
+    <a href="#radius" data-nav data-tab="tab-foundations"><span class="KIT__dot KIT__dot--radius"></span><span class="KIT__nav-text">Radius</span></a>
+    <a href="#shadows" data-nav data-tab="tab-foundations"><span class="KIT__dot KIT__dot--shadow"></span><span class="KIT__nav-text">Shadows</span></a>
+    <a href="#motion" data-nav data-tab="tab-foundations"><span class="KIT__dot KIT__dot--glyph">~</span><span class="KIT__nav-text">Motion</span></a>
+
+    <p class="KIT__nav-group" data-nav-group="components">Components</p>
+    <a href="#buttons" data-nav data-tab="tab-components"><span class="KIT__dot KIT__dot--glyph">B</span><span class="KIT__nav-text">Buttons</span></a>
+    <a href="#cards" data-nav data-tab="tab-components"><span class="KIT__dot KIT__dot--glyph">C</span><span class="KIT__nav-text">Cards</span></a>
+    <a href="#chips" data-nav data-tab="tab-components"><span class="KIT__dot KIT__dot--glyph">o</span><span class="KIT__nav-text">Chips and tabs</span></a>
+    <a href="#inputs" data-nav data-tab="tab-components"><span class="KIT__dot KIT__dot--glyph">I</span><span class="KIT__nav-text">Inputs</span></a>
+    <a href="#badges" data-nav data-tab="tab-components"><span class="KIT__dot KIT__dot--glyph">*</span><span class="KIT__nav-text">Badges</span></a>
+    <a href="#modal" data-nav data-tab="tab-components"><span class="KIT__dot KIT__dot--glyph">M</span><span class="KIT__nav-text">Modal</span></a>
+    <a href="#states" data-nav data-tab="tab-components"><span class="KIT__dot KIT__dot--glyph">S</span><span class="KIT__nav-text">States</span></a>
+    <a href="#rules" data-nav data-tab="tab-components"><span class="KIT__dot KIT__dot--glyph">!</span><span class="KIT__nav-text">Agent rules</span></a>
+
+    <p class="KIT__nav-group" data-nav-group="patterns">Patterns</p>
+    <a href="#pat-header" data-nav data-tab="tab-patterns"><span class="KIT__dot KIT__dot--glyph">H</span><span class="KIT__nav-text">Section header</span></a>
+    <a href="#pat-hero" data-nav data-tab="tab-patterns"><span class="KIT__dot KIT__dot--glyph">Y</span><span class="KIT__nav-text">Hero block</span></a>
+    <a href="#pat-grid" data-nav data-tab="tab-patterns"><span class="KIT__dot KIT__dot--glyph">G</span><span class="KIT__nav-text">Feature grid</span></a>
+    <a href="#pat-stats" data-nav data-tab="tab-patterns"><span class="KIT__dot KIT__dot--glyph">N</span><span class="KIT__nav-text">Stat row</span></a>
+    <a href="#pat-cta" data-nav data-tab="tab-patterns"><span class="KIT__dot KIT__dot--glyph">A</span><span class="KIT__nav-text">CTA band</span></a>
+    <a href="#pat-footer" data-nav data-tab="tab-patterns"><span class="KIT__dot KIT__dot--glyph">F</span><span class="KIT__nav-text">Footer</span></a>
+  </nav>
+</aside>
+
+<main class="KIT__main" id="main">
+
+  <header class="KIT__hero KIT__docs-head">
+    <span class="KIT__eyebrow">Design system v2</span>
+    <h1 class="KIT__h1">Coded Citadel UI kit</h1>
+    <p class="KIT__lede">
+      Preview of the refreshed tokens and primitives. Tokens live in
+      <code>ui-kit-v2.css</code> until they merge into
+      <code>src/styles/ui-kit.css</code>. Oswald and Inter stay. Accent is Iris.
+    </p>
+    <div class="KIT__hero-meta">
+      <span><strong>Oswald</strong> display</span>
+      <span><strong>Inter</strong> body</span>
+      <span><strong>Iris</strong> accent</span>
+    </div>
+  </header>
+
+  <div class="KIT__tabs" role="tablist" aria-label="UI kit views">
+    <button type="button" class="KIT__tab" role="tab" id="tab-foundations-btn" aria-controls="tab-foundations" aria-selected="true" tabindex="0">Foundations</button>
+    <button type="button" class="KIT__tab" role="tab" id="tab-components-btn" aria-controls="tab-components" aria-selected="false" tabindex="-1">Components</button>
+    <button type="button" class="KIT__tab" role="tab" id="tab-patterns-btn" aria-controls="tab-patterns" aria-selected="false" tabindex="-1">Patterns</button>
+    <button type="button" class="KIT__tab" role="tab" id="tab-example-btn" aria-controls="tab-example" aria-selected="false" tabindex="-1">Example</button>
+    <span class="KIT__tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+  </div>
+
+  <!-- ===================== FOUNDATIONS ===================== -->
+  <section role="tabpanel" id="tab-foundations" aria-labelledby="tab-foundations-btn">
+
+    <section id="colors" class="KIT__section">
+      <h2 class="KIT__h2">Colors</h2>
+      <p class="KIT__note">Iris is the only accent. Green is reserved for live status and positive deltas - never marketing copy.</p>
+      <div class="KIT__swatches">
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-bg-base)"></span><b>bg-base</b><code>#0A0A0C</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-bg-surface)"></span><b>bg-surface</b><code>#101013</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-bg-card)"></span><b>bg-card</b><code>#16161B</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-bg-elevated)"></span><b>bg-elevated</b><code>#1C1C22</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-bg-overlay)"></span><b>bg-overlay</b><code>#202028</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-primary)"></span><b>primary</b><code>#8B85F5</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-primary-400)"></span><b>primary-400</b><code>#A5A0FF</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-primary-soft)"></span><b>primary-soft</b><code>12% iris</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-text-main)"></span><b>text-main</b><code>#F4F4F6</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-text-body)"></span><b>text-body</b><code>#C6C6CF</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-text-muted)"></span><b>text-muted</b><code>#8A8A96</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-text-sub)"></span><b>text-sub</b><code>#5E5E6B</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-border)"></span><b>border</b><code>#232329</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-border-strong)"></span><b>border-strong</b><code>#32323B</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-success)"></span><b>success</b><code>status only</code></div>
+        <div class="KIT__swatch"><span class="KIT__chipcolor" style="background:var(--CC__color-danger)"></span><b>danger</b><code>#F2555A</code></div>
+      </div>
+    </section>
+
+    <section id="gradients" class="KIT__section">
+      <h2 class="KIT__h2">Gradients</h2>
+      <p class="KIT__note">Near-flat surfaces. Accent gradient is for primary fills only. Glow sits behind the hero.</p>
+      <div class="KIT__grads">
+        <figure><div class="KIT__grad" style="background:var(--CC__gradient-surface)"></div><figcaption><b>--CC__gradient-surface</b>Cards, panels</figcaption></figure>
+        <figure><div class="KIT__grad" style="background:var(--CC__gradient-accent)"></div><figcaption><b>--CC__gradient-accent</b>Primary CTA fill</figcaption></figure>
+        <figure><div class="KIT__grad" style="background:var(--CC__gradient-glow)"></div><figcaption><b>--CC__gradient-glow</b>Hero backdrop</figcaption></figure>
+        <figure><div class="KIT__grad" style="background:var(--CC__gradient-hairline)"></div><figcaption><b>--CC__gradient-hairline</b>Fading dividers</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="type" class="KIT__section">
+      <h2 class="KIT__h2">Typography</h2>
+      <p class="KIT__note"><strong>Oswald</strong> for titles and display numbers (weight 600), <strong>Inter</strong> for body and UI. All sizes are fluid <code>clamp()</code> tokens.</p>
+      <div class="KIT__kit-panel">
+        <div class="KIT__typerow"><span class="KIT__token">--CC__text-5xl</span><p style="font-family:var(--CC__font-display);font-size:var(--CC__text-5xl);font-weight:600;line-height:1.1;letter-spacing:-0.01em">Hero headline</p></div>
+        <div class="KIT__typerow"><span class="KIT__token">--CC__text-4xl</span><p style="font-family:var(--CC__font-display);font-size:var(--CC__text-4xl);font-weight:600;line-height:1.1;letter-spacing:-0.01em">Page headline</p></div>
+        <div class="KIT__typerow"><span class="KIT__token">--CC__text-3xl</span><p style="font-family:var(--CC__font-display);font-size:var(--CC__text-3xl);font-weight:600">Section headline</p></div>
+        <div class="KIT__typerow"><span class="KIT__token">--CC__text-2xl</span><p style="font-family:var(--CC__font-display);font-size:var(--CC__text-2xl);font-weight:600">Subsection title</p></div>
+        <div class="KIT__typerow"><span class="KIT__token">--CC__text-xl</span><p style="font-size:var(--CC__text-xl);font-weight:600">Card title</p></div>
+        <div class="KIT__typerow"><span class="KIT__token">--CC__text-lg</span><p style="font-size:var(--CC__text-lg);color:var(--CC__color-text-body)">Lede / intro paragraph</p></div>
+        <div class="KIT__typerow"><span class="KIT__token">--CC__text-base</span><p style="font-size:var(--CC__text-base);color:var(--CC__color-text-body)">Body copy - the default reading size.</p></div>
+        <div class="KIT__typerow"><span class="KIT__token">--CC__text-sm</span><p style="font-size:var(--CC__text-sm);color:var(--CC__color-text-muted)">Secondary text, card summaries, captions.</p></div>
+        <div class="KIT__typerow"><span class="KIT__token">--CC__text-xs</span><p style="font-size:var(--CC__text-xs);color:var(--CC__color-text-muted)">Tags, badges, eyebrows.</p></div>
+      </div>
+      <div class="KIT__kit-panel KIT__kit-panel--pad" style="margin-top:1rem">
+        <p class="CC__section-eyebrow">Section eyebrow</p>
+        <p class="CC__section-title">Section title</p>
+        <p class="KIT__note" style="margin-top:0.75rem">Eyebrow is muted, not accent. Title is sentence case Oswald 600.</p>
+      </div>
+      <pre class="KIT__code">&lt;p class="CC__section-eyebrow"&gt;About me&lt;/p&gt;
+&lt;h2 class="CC__section-title"&gt;Welcome&lt;/h2&gt;</pre>
+    </section>
+
+    <section id="spacing" class="KIT__section">
+      <h2 class="KIT__h2">Spacing</h2>
+      <p class="KIT__note">Use <code>--CC__space-section</code> between page sections and <code>--CC__space-block</code> inside them.</p>
+      <div class="KIT__kit-panel KIT__kit-panel--pad KIT__spacing">
+        <div><span class="KIT__token">--CC__space-2xs</span><i style="width:var(--CC__space-2xs)"></i><code>0.35rem</code></div>
+        <div><span class="KIT__token">--CC__space-xs</span><i style="width:var(--CC__space-xs)"></i><code>0.5rem</code></div>
+        <div><span class="KIT__token">--CC__space-sm</span><i style="width:var(--CC__space-sm)"></i><code>1rem</code></div>
+        <div><span class="KIT__token">--CC__space-md</span><i style="width:var(--CC__space-md)"></i><code>2rem</code></div>
+        <div><span class="KIT__token">--CC__space-lg</span><i style="width:var(--CC__space-lg)"></i><code>4rem</code></div>
+        <div><span class="KIT__token">--CC__space-xl</span><i style="width:var(--CC__space-xl)"></i><code>6rem</code></div>
+        <div><span class="KIT__token">--CC__space-block</span><i style="width:var(--CC__space-block)"></i><code>clamp 2-3rem</code></div>
+        <div><span class="KIT__token">--CC__space-section</span><i style="width:var(--CC__space-section)"></i><code>clamp 4-7rem</code></div>
+      </div>
+    </section>
+
+    <section id="radius" class="KIT__section">
+      <h2 class="KIT__h2">Radius</h2>
+      <p class="KIT__note">Never write <code>calc(var(--CC__radius) * 2)</code> - use a named step.</p>
+      <div class="KIT__radii">
+        <div><span style="border-radius:var(--CC__radius-sm)"></span><b>sm</b><code>6px</code></div>
+        <div><span style="border-radius:var(--CC__radius-md)"></span><b>md</b><code>10px</code></div>
+        <div><span style="border-radius:var(--CC__radius-lg)"></span><b>lg</b><code>14px</code></div>
+        <div><span style="border-radius:var(--CC__radius-xl)"></span><b>xl</b><code>20px</code></div>
+        <div><span style="border-radius:var(--CC__radius-2xl)"></span><b>2xl</b><code>28px</code></div>
+        <div><span style="border-radius:var(--CC__radius-pill)"></span><b>pill</b><code>999px</code></div>
+      </div>
+    </section>
+
+    <section id="shadows" class="KIT__section">
+      <h2 class="KIT__h2">Elevation</h2>
+      <div class="KIT__shadows">
+        <div style="box-shadow:var(--CC__shadow-sm)"><b>shadow-sm</b><code>small tiles</code></div>
+        <div style="box-shadow:var(--CC__shadow-md)"><b>shadow-md</b><code>card hover lift</code></div>
+        <div style="box-shadow:var(--CC__shadow-lg)"><b>shadow-lg</b><code>popovers</code></div>
+        <div style="box-shadow:var(--CC__shadow-modal)"><b>shadow-modal</b><code>dialogs</code></div>
+        <div style="box-shadow:var(--CC__shadow-accent)"><b>shadow-accent</b><code>primary hover</code></div>
+      </div>
+    </section>
+
+    <section id="motion" class="KIT__section">
+      <h2 class="KIT__h2">Motion</h2>
+      <p class="KIT__note">Hover the tiles. All durations collapse under <code>prefers-reduced-motion</code>.</p>
+      <div class="KIT__motion">
+        <div class="KIT__motion-tile" style="transition:transform var(--CC__duration-fast) var(--CC__ease-out)"><b>duration-fast</b><code>120ms · ease-out</code></div>
+        <div class="KIT__motion-tile" style="transition:transform var(--CC__duration-base) var(--CC__ease-out)"><b>duration-base</b><code>220ms · ease-out</code></div>
+        <div class="KIT__motion-tile" style="transition:transform var(--CC__duration-slow) var(--CC__ease-soft)"><b>duration-slow</b><code>480ms · ease-soft</code></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== COMPONENTS ===================== -->
+  <section role="tabpanel" id="tab-components" aria-labelledby="tab-components-btn" hidden>
+
+    <section id="buttons" class="KIT__section">
+      <h2 class="KIT__h2">Buttons</h2>
+      <p class="KIT__note">Three ranks, identical on every page. Icon modifiers use <code>::before</code> - no extra markup.</p>
+      <div class="KIT__kit-panel KIT__kit-panel--pad">
+        <div class="KIT__row">
+          <button type="button" class="CC__btn CC__btn--primary CC__btn--chrome-extension">Add to Chrome</button>
+          <button type="button" class="CC__btn CC__btn--outline CC__btn--instagram">View on Instagram</button>
+          <button type="button" class="CC__btn CC__btn--outline">Browse extensions</button>
+          <button type="button" class="CC__btn CC__btn--ghost">Learn more</button>
+          <button type="button" class="CC__btn CC__btn--primary CC__btn--sm">Small</button>
+          <button type="button" class="CC__btn CC__btn--primary CC__btn--lg">Large</button>
+          <button type="button" class="CC__btn CC__btn--primary" disabled>Disabled</button>
+        </div>
+        <p class="KIT__caption">Modifiers: <code>CC__btn--chrome-extension</code> · <code>CC__btn--instagram</code> · <code>CC__btn--ghost</code> · <code>--sm</code> · <code>--lg</code></p>
+      </div>
+      <pre class="KIT__code">&lt;button class="CC__btn CC__btn--primary CC__btn--chrome-extension"&gt;Add to Chrome&lt;/button&gt;
+&lt;a class="CC__btn CC__btn--outline CC__btn--instagram" href="#instagram"&gt;View on Instagram&lt;/a&gt;</pre>
+    </section>
+
+    <section id="cards" class="KIT__section">
+      <h2 class="KIT__h2">Cards</h2>
+      <p class="KIT__note">Add <code>CC__card--lift</code> for hover elevation.</p>
+      <div class="KIT__cards">
+        <article class="CC__card CC__card--lift">
+          <div class="KIT__card-media"><span class="KIT__play">&#9654;</span></div>
+          <div class="KIT__card-body">
+            <div class="KIT__card-head"><h3>YouTube Filter Pro</h3><span>YouTube</span></div>
+            <p>Filter YouTube search by duration, views, date and channel so you only see what is worth watching.</p>
+            <a class="CC__btn CC__btn--primary CC__btn--chrome-extension KIT__card-cta" href="#cards">Add to Chrome</a>
+          </div>
+        </article>
+        <article class="CC__card CC__card--lift">
+          <div class="KIT__card-media"></div>
+          <div class="KIT__card-body">
+            <div class="KIT__card-head"><h3>Gmail to PDF</h3><span>Email</span></div>
+            <p>Save any email as PDF, HTML, TXT or JSON.</p>
+            <span class="CC__badge CC__badge--muted">133 daily users</span>
+          </div>
+        </article>
+      </div>
+      <pre class="KIT__code">&lt;article class="CC__card CC__card--lift"&gt;...&lt;/article&gt;</pre>
+    </section>
+
+    <section id="chips" class="KIT__section">
+      <h2 class="KIT__h2">Chips and tabs</h2>
+      <p class="KIT__note">Filter chips expose state with <code>aria-pressed</code>. Active state is an accent tint, not inverted white.</p>
+      <div class="KIT__kit-panel KIT__kit-panel--pad">
+        <div class="KIT__row">
+          <button type="button" class="CC__chip CC__chip--on" aria-pressed="true">All <span class="KIT__count">15</span></button>
+          <button type="button" class="CC__chip" aria-pressed="false">Instagram <span class="KIT__count">4</span></button>
+          <button type="button" class="CC__chip" aria-pressed="false">YouTube <span class="KIT__count">6</span></button>
+          <button type="button" class="CC__chip" aria-pressed="false">Email and apps <span class="KIT__count">5</span></button>
+        </div>
+        <p class="KIT__caption">Minimum tap target padded to 44px. Live region announces the result count.</p>
+      </div>
+      <pre class="KIT__code">&lt;button class="CC__chip" aria-pressed="true"&gt;All&lt;/button&gt;
+&lt;p aria-live="polite" class="visually-hidden"&gt;15 extensions shown&lt;/p&gt;</pre>
+    </section>
+
+    <section id="inputs" class="KIT__section">
+      <h2 class="KIT__h2">Form inputs</h2>
+      <div class="KIT__kit-panel KIT__kit-panel--pad">
+        <form class="KIT__form" onsubmit="return false">
+          <input class="CC__input" type="email" placeholder="you@email.com" aria-label="Email">
+          <button type="submit" class="CC__btn CC__btn--primary">Send me the link</button>
+        </form>
+        <p class="KIT__caption">Focus: accent border plus a 3px ring from <code>--CC__color-primary-subtle</code>.</p>
+      </div>
+      <pre class="KIT__code">&lt;input class="CC__input" type="email" placeholder="you@email.com" aria-label="Email" /&gt;</pre>
+    </section>
+
+    <section id="badges" class="KIT__section">
+      <h2 class="KIT__h2">Badges</h2>
+      <p class="KIT__note">Accent badge carries social proof. Muted badge is for secondary metadata. No borders.</p>
+      <div class="KIT__kit-panel KIT__kit-panel--pad">
+        <div class="KIT__row">
+          <span class="CC__badge">9.4k daily users</span>
+          <span class="CC__badge">New</span>
+          <span class="CC__badge CC__badge--muted">133 daily users</span>
+          <span class="CC__badge CC__badge--muted">Coming soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="modal" class="KIT__section">
+      <h2 class="KIT__h2">Modal</h2>
+      <p class="KIT__note">Video dialog. Trap focus, restore on close, close on Escape or backdrop click.</p>
+      <div class="KIT__modal-demo">
+        <div class="KIT__modal">
+          <div class="KIT__modal-head">
+            <span class="KIT__modal-title">Instagram DM Exporter</span>
+            <span class="KIT__modal-close">x</span>
+          </div>
+          <div class="KIT__modal-video"><span class="KIT__play">&#9654;</span></div>
+          <div class="KIT__modal-foot"><span class="CC__btn CC__btn--primary CC__btn--chrome-extension">Add to Chrome</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="states" class="KIT__section">
+      <h2 class="KIT__h2">States</h2>
+      <div class="KIT__states">
+        <div class="KIT__kit-panel KIT__kit-panel--pad">
+          <b class="KIT__sub">Loading</b>
+          <div class="CC__skeleton" style="height:9rem;margin-bottom:0.6rem"></div>
+          <div class="CC__skeleton" style="height:0.9rem;width:70%;margin-bottom:0.4rem"></div>
+          <div class="CC__skeleton" style="height:0.9rem;width:45%"></div>
+        </div>
+        <div class="KIT__kit-panel KIT__kit-panel--pad">
+          <b class="KIT__sub">Empty</b>
+          <p class="KIT__empty">No extensions in this category yet.</p>
+        </div>
+        <div class="KIT__kit-panel KIT__kit-panel--pad">
+          <b class="KIT__sub">Focus</b>
+          <p class="KIT__caption" style="margin-bottom:0.75rem">Tab into this button - ring uses <code>--CC__focus-ring</code>.</p>
+          <button type="button" class="CC__btn CC__btn--outline">Focus me</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="KIT__section">
+      <h2 class="KIT__h2">Agent rules</h2>
+      <ul class="KIT__rules">
+        <li><b>Edit tokens, not values.</b> Change <code>ui-kit-v2.css</code> (later <code>src/styles/ui-kit.css</code>); never hardcode hex, px radius, shadows or durations in page CSS.</li>
+        <li><b>One accent.</b> Iris only. <code>--CC__color-success</code> is for live status and positive deltas.</li>
+        <li><b>Three button ranks.</b> Primary, outline, ghost. Same system on every route. No <code>.CC__home</code> button split.</li>
+        <li><b>Named radius steps.</b> Use <code>--CC__radius-lg</code> / <code>-xl</code> / <code>-2xl</code>, not <code>calc()</code> on the base radius.</li>
+        <li><b>Oswald titles, Inter body.</b> Use <code>--CC__font-display</code> for headings and display numbers only. Weight 600 on display.</li>
+        <li><b>Motion tiers.</b> Fast 120ms, base 220ms, slow 480ms with <code>--CC__ease-soft</code>. Honor <code>prefers-reduced-motion</code>.</li>
+        <li><b>Every interactive element needs a visible focus state</b> and a 44px minimum tap target.</li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- ===================== PATTERNS ===================== -->
+  <section role="tabpanel" id="tab-patterns" aria-labelledby="tab-patterns-btn" hidden>
+
+    <section id="pat-header" class="KIT__section">
+      <h2 class="KIT__h2">Section header</h2>
+      <div class="KIT__kit-panel KIT__kit-panel--pad">
+        <p class="CC__section-eyebrow">Most popular</p>
+        <h3 class="CC__section-title">Tools people use every day</h3>
+      </div>
+    </section>
+
+    <section id="pat-hero" class="KIT__section">
+      <h2 class="KIT__h2">Hero block</h2>
+      <div class="CC__hero" style="padding:2rem 0">
+        <div class="CC__hero__inner">
+          <p class="CC__section-eyebrow" data-reveal>Privacy friendly, no AI-slop.</p>
+          <h3 class="CC__hero__title" style="font-size:var(--CC__text-3xl)">I build Chrome extensions that make your life easier.</h3>
+          <p class="CC__hero__lede">If you are on social media - whether professionally or just for fun - I have tools that will improve your experience.</p>
+          <div class="CC__cluster">
+            <a href="#pat-hero" class="CC__btn CC__btn--primary">Browse extensions</a>
+            <a href="#pat-hero" class="CC__btn CC__btn--outline CC__btn--instagram">View on Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pat-grid" class="KIT__section">
+      <h2 class="KIT__h2">Feature grid</h2>
+      <div class="CC__feature-grid">
+        <article class="CC__card CC__card--lift">
+          <div class="CC__card-pad">
+            <span class="CC__icon-tile" aria-hidden="true">1</span>
+            <h3>Filter the noise</h3>
+            <p>Keep search results to the videos and posts that are actually worth your time.</p>
+          </div>
+        </article>
+        <article class="CC__card CC__card--lift">
+          <div class="CC__card-pad">
+            <span class="CC__icon-tile" aria-hidden="true">2</span>
+            <h3>Export what you need</h3>
+            <p>Save DMs, emails and lists as files you can open anywhere.</p>
+          </div>
+        </article>
+        <article class="CC__card CC__card--lift">
+          <div class="CC__card-pad">
+            <span class="CC__icon-tile" aria-hidden="true">3</span>
+            <h3>Stay in control</h3>
+            <p>No accounts required for most tools. Privacy notes sit next to every install.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pat-stats" class="KIT__section">
+      <h2 class="KIT__h2">Stat row</h2>
+      <div class="CC__panel">
+        <div class="CC__stats">
+          <div>
+            <div class="CC__stat__value">40+</div>
+            <div class="CC__stat__label">Chrome extensions</div>
+          </div>
+          <div>
+            <div class="CC__stat__value">2M+</div>
+            <div class="CC__stat__label">Total installs</div>
+          </div>
+          <div>
+            <div class="CC__stat__value">9.4k</div>
+            <div class="CC__stat__label">Daily users on one tool</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pat-cta" class="KIT__section">
+      <h2 class="KIT__h2">CTA band</h2>
+      <div class="CC__panel CC__panel--2xl CC__stack" style="text-align:center;align-items:center">
+        <h3 class="CC__section-title">Get new tools in your inbox</h3>
+        <p class="CC__hero__lede" style="margin-bottom:0">Short notes when something useful ships. No weekly slog.</p>
+        <form class="CC__cta-form" onsubmit="return false" style="width:100%;max-width:28rem;justify-content:center">
+          <input class="CC__input" type="email" placeholder="you@email.com" aria-label="Email">
+          <button type="submit" class="CC__btn CC__btn--primary">Notify me</button>
+        </form>
+        <p class="CC__note">Unsubscribe anytime. I do not sell addresses.</p>
+      </div>
+    </section>
+
+    <section id="pat-footer" class="KIT__section">
+      <h2 class="KIT__h2">Footer</h2>
+      <div class="CC__page-footer">
+        <div>
+          <b>Product</b>
+          <a href="#pat-footer">Extensions</a>
+          <a href="#pat-footer">Web tools</a>
+          <a href="#pat-footer">Scripts</a>
+        </div>
+        <div>
+          <b>Company</b>
+          <a href="#pat-footer">About</a>
+          <a href="#pat-footer">Blog</a>
+          <a href="#pat-footer">Contact</a>
+        </div>
+        <div>
+          <b>Legal</b>
+          <a href="#pat-footer">Privacy</a>
+          <a href="#pat-footer">Terms</a>
+        </div>
+      </div>
+      <hr class="CC__divider" style="margin-top:1.5rem">
+      <p class="CC__copyright">Coded Citadel</p>
+    </section>
+  </section>
+
+  <!-- ===================== EXAMPLE ===================== -->
+  <section role="tabpanel" id="tab-example" aria-labelledby="tab-example-btn" hidden>
+    <div class="KIT__example-wrap">
+      <div class="CC__container">
+        <nav class="CC__site-nav" id="ex-nav" aria-label="Example site">
+          <a class="CC__wordmark" href="#tab-example">Coded Citadel</a>
+          <div class="CC__cluster">
+            <a class="CC__btn CC__btn--ghost CC__btn--sm" href="#ex-features">Extensions</a>
+            <a class="CC__btn CC__btn--ghost CC__btn--sm" href="#ex-tools">Tools</a>
+            <a class="CC__btn CC__btn--ghost CC__btn--sm" href="#ex-about">About</a>
+            <a class="CC__btn CC__btn--ghost CC__btn--sm" href="#ex-blog">Blog</a>
+            <a class="CC__btn CC__btn--primary CC__btn--sm" href="#ex-cta">Get the link</a>
+          </div>
+        </nav>
+      </div>
+
+      <section class="CC__hero" aria-label="Hero">
+        <div class="CC__hero__inner CC__container">
+          <p class="CC__section-eyebrow" data-reveal data-reveal-delay="1">Privacy friendly, no AI-slop.</p>
+          <h1 class="CC__hero__title" data-reveal data-reveal-delay="2">I build Chrome extensions that make your life easier.</h1>
+          <p class="CC__hero__lede" data-reveal data-reveal-delay="3">If you are on social media - whether professionally or just for fun - I have tools that will improve your experience. Check them out.</p>
+          <div class="CC__cluster" data-reveal data-reveal-delay="4">
+            <a href="#ex-features" class="CC__btn CC__btn--primary">Browse extensions</a>
+            <a href="#ex-features" class="CC__btn CC__btn--outline CC__btn--instagram">View on Instagram</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="CC__container">
+        <div class="CC__cluster CC__trust" data-reveal>
+          <span>Instagram</span>
+          <span>YouTube</span>
+          <span>Gmail</span>
+          <span>Discord</span>
+          <span>Chrome Web Store</span>
+        </div>
+      </div>
+
+      <section class="CC__section" id="ex-features">
+        <div class="CC__container">
+          <p class="CC__section-eyebrow">Most popular</p>
+          <h2 class="CC__section-title">Three tools people open every day</h2>
+          <div class="CC__feature-grid" style="margin-top:var(--CC__space-block)">
+            <article class="CC__card CC__card--lift" data-reveal data-reveal-delay="1">
+              <div class="CC__card-pad">
+                <span class="CC__icon-tile" aria-hidden="true">YT</span>
+                <h3>YouTube Filter Pro</h3>
+                <p>Filter search by duration, views, date and channel so you only see what is worth watching.</p>
+              </div>
+            </article>
+            <article class="CC__card CC__card--lift" data-reveal data-reveal-delay="2">
+              <div class="CC__card-pad">
+                <span class="CC__icon-tile" aria-hidden="true">IG</span>
+                <h3>Instagram DM Exporter</h3>
+                <p>Save conversations as files you can search, archive, or hand to a client.</p>
+              </div>
+            </article>
+            <article class="CC__card CC__card--lift" data-reveal data-reveal-delay="3">
+              <div class="CC__card-pad">
+                <span class="CC__icon-tile" aria-hidden="true">GM</span>
+                <h3>Gmail to PDF</h3>
+                <p>Export any email as PDF, HTML, TXT or JSON without leaving the inbox.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="CC__section" id="ex-stats">
+        <div class="CC__container">
+          <hr class="CC__divider">
+          <div class="CC__stats" style="padding:var(--CC__space-block) 0">
+            <div data-reveal data-reveal-delay="1">
+              <div class="CC__stat__value" data-count="40" data-suffix="+">0</div>
+              <div class="CC__stat__label">Chrome extensions</div>
+            </div>
+            <div data-reveal data-reveal-delay="2">
+              <div class="CC__stat__value" data-count="2" data-suffix="M+">0</div>
+              <div class="CC__stat__label">Total installs</div>
+            </div>
+            <div data-reveal data-reveal-delay="3">
+              <div class="CC__stat__value" data-count="9.4" data-decimals="1" data-suffix="k">0</div>
+              <div class="CC__stat__label">Daily users on one tool</div>
+            </div>
+          </div>
+          <hr class="CC__divider">
+        </div>
+      </section>
+
+      <section class="CC__section" id="ex-tools">
+        <div class="CC__container">
+          <div class="CC__panel CC__showcase">
+            <div class="CC__ph CC__ph--video" id="ex-ph">YouTube Filter Pro</div>
+            <div class="CC__stack">
+              <p class="CC__section-eyebrow">Showcase</p>
+              <h2 class="CC__section-title">Pick a category</h2>
+              <p style="color:var(--CC__color-text-body);font-size:var(--CC__text-sm);line-height:var(--CC__leading-relaxed)">Chips switch the placeholder label. Same primitive as the catalog filters.</p>
+              <p aria-live="polite" class="visually-hidden" id="ex-chip-live">YouTube Filter Pro shown</p>
+              <div class="CC__cluster" id="ex-chips">
+                <button type="button" class="CC__chip" aria-pressed="true" data-ph="YouTube Filter Pro">YouTube</button>
+                <button type="button" class="CC__chip" aria-pressed="false" data-ph="Instagram DM Exporter">Instagram</button>
+                <button type="button" class="CC__chip" aria-pressed="false" data-ph="Gmail to PDF">Gmail</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="CC__section" id="ex-cta">
+        <div class="CC__container">
+          <div class="CC__panel CC__panel--2xl CC__stack" style="text-align:center;align-items:center;max-width:40rem;margin:0 auto">
+            <h2 class="CC__section-title">Get new tools in your inbox</h2>
+            <p class="CC__hero__lede" style="margin-bottom:0">A short note when something useful ships.</p>
+            <form class="CC__cta-form" onsubmit="return false" style="width:100%;justify-content:center">
+              <input class="CC__input" type="email" placeholder="you@email.com" aria-label="Email">
+              <button type="submit" class="CC__btn CC__btn--primary">Notify me</button>
+            </form>
+            <p class="CC__note">Unsubscribe anytime. I do not sell addresses.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="CC__section" id="ex-about" style="padding-bottom:var(--CC__space-lg)">
+        <div class="CC__container">
+          <div class="CC__page-footer">
+            <div>
+              <b>Product</b>
+              <a href="#ex-features">Extensions</a>
+              <a href="#ex-tools">Tools</a>
+              <a href="#ex-cta">Scripts</a>
+            </div>
+            <div>
+              <b>Company</b>
+              <a href="#ex-about">About</a>
+              <a href="#ex-blog">Blog</a>
+              <a href="#ex-cta">Contact</a>
+            </div>
+            <div id="ex-blog">
+              <b>Legal</b>
+              <a href="#ex-about">Privacy</a>
+              <a href="#ex-about">Terms</a>
+            </div>
+          </div>
+          <hr class="CC__divider" style="margin-top:1.5rem">
+          <p class="CC__copyright">Coded Citadel - example built from kit primitives</p>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <footer class="KIT__footer">
+    <span>Coded Citadel UI kit v2</span>
+    <span>ui-kit-v2.css</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'))
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')) })
+  var indicator = document.getElementById('tab-indicator')
+  var body = document.body
+  var navLinks = [].slice.call(document.querySelectorAll('[data-nav]'))
+  var navGroups = [].slice.call(document.querySelectorAll('[data-nav-group]'))
+  var sidebar = document.getElementById('sidebar')
+  var toggle = document.getElementById('toggle')
+
+  function tabIdFromHash() {
+    var h = (location.hash || '').replace('#', '')
+    if (h.indexOf('tab-') === 0 && document.getElementById(h)) return h
+    var link = document.querySelector('[data-nav][href="#' + h + '"]')
+    if (link) return link.getAttribute('data-tab')
+    return 'tab-foundations'
+  }
+
+  function moveIndicator(tab) {
+    if (!indicator || !tab || tab.getAttribute('aria-controls') === 'tab-example') return
+    indicator.style.width = tab.offsetWidth + 'px'
+    indicator.style.transform = 'translateX(' + tab.offsetLeft + 'px)'
+  }
+
+  function filterNav(tabId) {
+    navLinks.forEach(function (a) {
+      a.style.display = a.getAttribute('data-tab') === tabId ? '' : 'none'
+    })
+    navGroups.forEach(function (g) {
+      var key = g.getAttribute('data-nav-group')
+      var map = { foundations: 'tab-foundations', components: 'tab-components', patterns: 'tab-patterns' }
+      g.style.display = map[key] === tabId ? '' : 'none'
+    })
+  }
+
+  function activateTab(tabId, setHash) {
+    tabs.forEach(function (tab, i) {
+      var on = tab.getAttribute('aria-controls') === tabId
+      tab.setAttribute('aria-selected', String(on))
+      tab.tabIndex = on ? 0 : -1
+      tab.classList.toggle('KIT__tab--on', on)
+      if (panels[i]) {
+        if (on) panels[i].removeAttribute('hidden')
+        else panels[i].setAttribute('hidden', '')
+      }
+      if (on) moveIndicator(tab)
+    })
+    body.classList.toggle('KIT--example', tabId === 'tab-example')
+    filterNav(tabId)
+    window.scrollTo(0, 0)
+    if (setHash !== false) {
+      if (history.replaceState) history.replaceState(null, '', '#' + tabId)
+      else location.hash = tabId
+    }
+    if (tabId === 'tab-example') setupExample()
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      activateTab(tab.getAttribute('aria-controls'))
+    })
+    tab.addEventListener('keydown', function (e) {
+      var next = index
+      if (e.key === 'ArrowRight') next = (index + 1) % tabs.length
+      else if (e.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length
+      else if (e.key === 'Home') next = 0
+      else if (e.key === 'End') next = tabs.length - 1
+      else return
+      e.preventDefault()
+      tabs[next].focus()
+      activateTab(tabs[next].getAttribute('aria-controls'))
+    })
+  })
+
+  window.addEventListener('resize', function () {
+    var current = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true' })[0]
+    if (current) moveIndicator(current)
+  })
+
+  toggle.addEventListener('click', function () {
+    var open = sidebar.classList.toggle('KIT__sidebar--open')
+    toggle.setAttribute('aria-expanded', String(open))
+    toggle.setAttribute('aria-label', open ? 'Collapse navigation' : 'Expand navigation')
+  })
+
+  function setActiveNav() {
+    var visible = navLinks.filter(function (a) { return a.style.display !== 'none' })
+    var sections = visible.map(function (link) { return document.querySelector(link.getAttribute('href')) })
+    var index = 0
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i] && sections[i].getBoundingClientRect().top <= 140) index = i
+    }
+    visible.forEach(function (link, i) {
+      link.classList.toggle('KIT__nav--active', i === index)
+    })
+  }
+
+  window.addEventListener('scroll', setActiveNav, { passive: true })
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      sidebar.classList.remove('KIT__sidebar--open')
+      toggle.setAttribute('aria-expanded', 'false')
+      var tabId = link.getAttribute('data-tab')
+      if (tabId) activateTab(tabId, false)
+    })
+  })
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  var revealReady = false
+
+  function setupReveal() {
+    var nodes = [].slice.call(document.querySelectorAll('[data-reveal]'))
+    if (reduce) {
+      nodes.forEach(function (el) { el.classList.add('CC__reveal--in') })
+      return
+    }
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach(function (el) { el.classList.add('CC__reveal--in') })
+      return
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('CC__reveal--in')
+        io.unobserve(entry.target)
+        if (entry.target.querySelector('[data-count]')) {
+          countEl(entry.target.querySelector('[data-count]'))
+        }
+        if (entry.target.hasAttribute('data-count')) countEl(entry.target)
+      })
+    }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' })
+    nodes.forEach(function (el) { io.observe(el) })
+  }
+
+  var counted = {}
+  function countEl(el) {
+    if (!el || counted[el]) return
+    counted[el] = true
+    var target = parseFloat(el.getAttribute('data-count'), 10)
+    var suffix = el.getAttribute('data-suffix') || ''
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10)
+    if (reduce) {
+      el.textContent = (decimals ? target.toFixed(decimals) : String(Math.round(target))) + suffix
+      return
+    }
+    var start = null
+    var dur = 900
+    function frame(t) {
+      if (!start) start = t
+      var p = Math.min(1, (t - start) / dur)
+      var val = target * p
+      el.textContent = (decimals ? val.toFixed(decimals) : String(Math.round(val))) + suffix
+      if (p < 1) requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame)
+  }
+
+  function setupExample() {
+    setupReveal()
+    var nav = document.getElementById('ex-nav')
+    if (nav && !nav._wired) {
+      nav._wired = true
+      window.addEventListener('scroll', function () {
+        nav.classList.toggle('CC__site-nav--scrolled', window.scrollY > 40)
+      }, { passive: true })
+    }
+    var chips = document.getElementById('ex-chips')
+    var ph = document.getElementById('ex-ph')
+    var live = document.getElementById('ex-chip-live')
+    if (chips && !chips._wired) {
+      chips._wired = true
+      chips.addEventListener('click', function (e) {
+        var btn = e.target.closest('.CC__chip')
+        if (!btn) return
+        ;[].slice.call(chips.querySelectorAll('.CC__chip')).forEach(function (c) {
+          c.setAttribute('aria-pressed', String(c === btn))
+        })
+        var label = btn.getAttribute('data-ph')
+        if (ph) ph.textContent = label
+        if (live) live.textContent = label + ' shown'
+      })
+    }
+  }
+
+  activateTab(tabIdFromHash(), false)
+  setActiveNav()
+  setupReveal()
+})()
+</script>
+</body>
+</html>

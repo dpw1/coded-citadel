@@ -73,6 +73,7 @@ function getPrerenderRoutes() {
     '/contact',
     '/privacy-policies',
     '/links',
+    '/guides',
     '/image-search',
     '/tools',
     '/tools/steam-price-tracker',
@@ -83,6 +84,7 @@ function getPrerenderRoutes() {
     ...scriptSlugs.map((slug) => `/scripts/${slug}`),
     ...PRIVACY_POLICY_SLUGS.map((slug) => `/privacy-policy/${slug}`),
     ...TERMS_OF_SERVICE_SLUGS.map((slug) => `/terms-of-service/${slug}`),
+    ...guideSlugs.map((slug) => `/guides/${slug}`),
     ...blogPosts.map((post) => `/blog/${post.slug}`),
   ]
 }
@@ -211,8 +213,12 @@ export default defineConfig(({ mode }) => {
       routes: getPrerenderRoutes(),
       renderer: '@prerenderer/renderer-puppeteer',
       rendererOptions: {
+        // Default 0 = unlimited parallel tabs; ~120 routes can exhaust RAM and kill Chromium on Windows.
+        maxConcurrentRoutes: 4,
+        inject: true,
         renderAfterTime: 2000,
         headless: true,
+        args: ['--disable-dev-shm-usage', '--disable-gpu'],
       },
     }),
   ],

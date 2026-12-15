@@ -39,6 +39,11 @@
   margin-bottom: 1.25rem;
 }
 
+.CC__spt-hero-tag {
+  grid-column: 1 / -1;
+  margin-bottom: 0.35rem;
+}
+
 .CC__spt-title {
   font-family: var(--CC__font-display);
   font-size: clamp(1.75rem, 3.5vw, 2.75rem);
@@ -55,6 +60,279 @@
   color: var(--CC__color-text-muted);
   font-size: 1rem;
   line-height: 1.4;
+}
+
+.CC__spt-block-head {
+  margin: var(--CC__space-lg) 0 var(--CC__space-md);
+}
+
+.CC__spt-block-title {
+  margin: 0 0 var(--CC__space-xs);
+  font-family: var(--CC__font-display);
+  font-size: var(--CC__text-2xl);
+  font-weight: var(--CC__weight-bold);
+  letter-spacing: -0.02em;
+  line-height: var(--CC__leading-tight);
+}
+
+.CC__spt-block-sub {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--CC__color-text-muted);
+  font-size: var(--CC__text-base);
+  line-height: 1.45;
+}
+
+.CC__spt-block-head--pricing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--CC__space-sm);
+}
+
+.CC__spt-block-head--pricing .CC__spt-block-title,
+.CC__spt-block-head--pricing .CC__spt-block-sub {
+  margin: 0;
+}
+
+.CC__spt-billing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.9rem;
+  width: 100%;
+  max-width: 28rem;
+  align-self: center;
+}
+
+.CC__spt-billing__label:first-of-type {
+  justify-self: end;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.CC__spt-billing__label:last-of-type {
+  justify-self: start;
+}
+
+.CC__spt-billing__label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--CC__text-sm);
+  font-weight: var(--CC__weight-semibold);
+  color: var(--CC__color-text-muted);
+  line-height: 1.2;
+}
+
+.CC__spt-billing__label--on {
+  color: var(--CC__color-text-main);
+}
+
+.CC__spt-billing__save {
+  font-size: var(--CC__text-xs);
+  font-weight: var(--CC__weight-medium);
+  color: var(--CC__color-primary);
+}
+
+.CC__spt-billing__switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 3.15rem;
+  height: 1.7rem;
+  padding: 0;
+  border: 1px solid var(--CC__color-border-glow);
+  border-radius: var(--CC__radius-pill);
+  background: var(--CC__color-bg-elevated);
+  cursor: pointer;
+  transition:
+    background var(--CC__duration-base) var(--CC__ease-out),
+    border-color var(--CC__duration-base) var(--CC__ease-out),
+    box-shadow var(--CC__duration-base) var(--CC__ease-out);
+}
+
+.CC__spt-billing__switch:hover {
+  border-color: var(--CC__color-primary-ring);
+}
+
+.CC__spt-billing__switch--yearly {
+  background: var(--CC__color-primary);
+  border-color: var(--CC__color-primary);
+  box-shadow: 0 0 0 4px var(--CC__color-primary-soft);
+}
+
+.CC__spt-billing__knob {
+  position: absolute;
+  top: 0.18rem;
+  left: 0.18rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--CC__color-text-main);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform var(--CC__duration-base) var(--CC__ease-out);
+}
+
+.CC__spt-billing__switch--yearly .CC__spt-billing__knob {
+  transform: translateX(1.4rem);
+}
+
+.CC__spt-how {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--CC__space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.CC__spt-how > li {
+  min-width: 0;
+}
+
+.CC__spt-how .CC__card {
+  height: 100%;
+}
+
+.CC__spt-how__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--CC__color-bg-elevated);
+}
+
+.CC__spt-how__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.CC__spt-how__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--CC__space-xs);
+  padding: var(--CC__space-md);
+}
+
+.CC__spt-how__title {
+  margin: 0;
+  font-family: var(--CC__font-display);
+  font-size: var(--CC__text-xl);
+  font-weight: var(--CC__weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.CC__spt-how__sub {
+  margin: 0;
+  color: var(--CC__color-text-muted);
+  font-size: var(--CC__text-sm);
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .CC__spt-how {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.CC__spt-plans {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--CC__space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.CC__spt-plans > li {
+  min-width: 0;
+}
+
+.CC__spt-plan {
+  height: 100%;
+  padding: var(--CC__space-md);
+  gap: 0;
+  text-align: center;
+}
+
+.CC__spt-plan--featured {
+  border-color: var(--CC__color-primary-ring);
+  box-shadow: 0 0 0 1px var(--CC__color-primary-soft);
+}
+
+.CC__spt-plan__top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--CC__space-xs);
+  flex-wrap: wrap;
+}
+
+.CC__spt-plan__name {
+  margin: 0;
+  font-family: var(--CC__font-display);
+  font-size: var(--CC__text-xl);
+  font-weight: var(--CC__weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.CC__spt-plan__price {
+  margin: 0.85rem 0 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+  font-family: var(--CC__font-display);
+  font-size: var(--CC__text-3xl);
+  font-weight: var(--CC__weight-bold);
+  line-height: 1;
+}
+
+.CC__spt-plan__price small {
+  font-family: var(--CC__font-sans);
+  font-size: var(--CC__text-sm);
+  font-weight: var(--CC__weight-medium);
+  color: var(--CC__color-text-muted);
+}
+
+.CC__spt-plan__pros {
+  list-style: none;
+  margin: 1.15rem 0 1.35rem;
+  padding: 0;
+  flex: 1;
+  border-top: 1px solid var(--CC__color-divider);
+}
+
+.CC__spt-plan__pros li {
+  padding: 0.8rem 0.25rem;
+  border-bottom: 1px solid var(--CC__color-divider);
+  color: var(--CC__color-text-muted);
+  font-size: var(--CC__text-sm);
+  line-height: 1.35;
+}
+
+.CC__spt-plan .CC__btn {
+  align-self: stretch;
+  justify-content: center;
+  border-radius: var(--CC__radius-pill);
+}
+
+@media (min-width: 768px) {
+  .CC__spt-plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.CC__spt-contact {
+  margin-top: var(--CC__space-lg);
+  max-width: 42rem;
 }
 
 .CC__spt-manage-link {

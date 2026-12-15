@@ -18,6 +18,7 @@ const GUIDES_INDEX_DESCRIPTION =
   'Quick guides from Coded Citadel — tap a topic to read the full guide.'
 
 function openGuideRedirect(redirectUrl) {
+  if (typeof window !== 'undefined' && window.__PRERENDER_INJECTED) return
   window.location.assign(redirectUrl)
 }
 

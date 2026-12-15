@@ -11,7 +11,11 @@ function isValidEmail(raw) {
   return EMAIL_REGEX.test(value)
 }
 
-export default function ContactForm({ idPrefix = 'contact', submitLabel = 'Send message' }) {
+export default function ContactForm({
+  idPrefix = 'contact',
+  submitLabel = 'Send message',
+  messagePlaceholder = 'What’s on your mind?',
+}) {
   const [result, setResult] = useState('')
   const [error, setError] = useState('')
   const [emailError, setEmailError] = useState(false)
@@ -132,7 +136,7 @@ export default function ContactForm({ idPrefix = 'contact', submitLabel = 'Send 
         name="message"
         className="CC__newsletter-input CC__contact-form__input CC__contact-form__textarea"
         rows={4}
-        placeholder="Tell me about your project"
+        placeholder={messagePlaceholder}
         disabled={submitting}
         aria-invalid={messageError}
         aria-describedby={error && messageError ? `${idPrefix}-form-error` : undefined}

@@ -3,6 +3,7 @@ import PageSEO from '../components/PageSEO'
 
 export default function StoreRedirectPage({ url, title, continueLabel = 'Continue' }) {
   useEffect(() => {
+    if (window.__PRERENDER_INJECTED) return
     window.location.replace(url)
   }, [url])
 

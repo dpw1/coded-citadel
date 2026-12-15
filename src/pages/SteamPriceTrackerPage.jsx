@@ -5,6 +5,7 @@ import SiteFooter from '../components/SiteFooter'
 import PageSEO from '../components/PageSEO'
 import AlertForm from '../components/steamPriceTracker/AlertForm'
 import TrackedList from '../components/steamPriceTracker/TrackedList'
+import { ContactSection } from './ContactPage'
 import { SITE_URL } from '../utils/seo'
 import {
   deleteAlert,
@@ -18,14 +19,52 @@ import {
   updateAlert,
 } from '../lib/steamPriceTrackerApi'
 import '../App.css'
+import './PrivacyPolicyPage.css'
 import './SteamPriceTrackerPage.css'
 
 const TITLE = 'Steam Price Tracker - email alerts for Steam deals | Coded Citadel'
 const DESC =
   'Watch one Steam game and get an email when the price drops or a sale hits your target discount. Free, no account.'
 
+const SPT_PLANS = [
+  {
+    id: 'basic',
+    name: 'Basic',
+    games: 1,
+    monthly: 0,
+    yearly: 0,
+    pros: ['Watch 1 game', 'Unlimited alerts', 'Free forever'],
+  },
+  {
+    id: 'plus',
+    name: 'Plus',
+    games: 50,
+    monthly: 2.99,
+    yearly: 19.99,
+    pros: ['Watch 50 games', 'Unlimited alerts', 'Everything in Basic'],
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    games: 1000,
+    monthly: 4.99,
+    yearly: 24.99,
+    pros: ['Watch 1000 games', 'Unlimited alerts', 'Everything in Plus'],
+  },
+]
+
+function yearlyDiscountPercent(monthly, yearly) {
+  if (!monthly || !yearly) return 0
+  return Math.round((1 - yearly / (monthly * 12)) * 100)
+}
+
+function formatUsd(amount) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount)
+}
+
 function ToolMain() {
   const [savedEmail, setSavedEmail] = useState(() => getStoredEmail())
+  const [billing, setBilling] = useState('yearly')
 
   useEffect(() => {
     setSavedEmail(getStoredEmail())
@@ -37,14 +76,134 @@ function ToolMain() {
         <div className="CC__spt-hero-gradient" aria-hidden="true" />
         <div className="CC__container CC__spt-hero-inner">
           <div className="CC__spt-hero-top">
+            <div className="CC__hero__tag CC__spt-hero-tag">
+              <span className="CC__hero__tag-dot" aria-hidden="true" />
+              <span className="CC__hero__tag-text">No login required, privacy-friendly.</span>
+            </div>
             <h1 className="CC__spt-title">Steam price tracker</h1>
             <Link className="CC__spt-manage-link" to="/tools/steam-price-tracker/alerts">
               My alerts
               {savedEmail ? <span className="CC__spt-manage-link-email">{savedEmail}</span> : null}
             </Link>
-            <p className="CC__spt-intro">Receive an email when a steam game hits a specific price!</p>
+            <p className="CC__spt-intro">
+              Receive an email when a steam game hits a specific price or goes on sale.
+            </p>
           </div>
-          <AlertForm />
+          <div id="spt-form">
+            <AlertForm />
+          </div>
+          <header className="CC__spt-block-head">
+            <h2 className="CC__spt-block-title">How does it work?</h2>
+            <p className="CC__spt-block-sub">
+              Pick a game, add your email, then wait for the sale alert.
+            </p>
+          </header>
+          <ul className="CC__spt-how">
+            <li>
+              <article className="CC__card CC__card--lift">
+                <div className="CC__spt-how__media">
+                  <img src="/steam-price-tracker/how-select.jpg?v=2" alt="" />
+                </div>
+                <div className="CC__spt-how__body">
+                  <h3 className="CC__spt-how__title">Select your Steam game</h3>
+                  <p className="CC__spt-how__sub">Search by name or paste a Steam URL to start tracking.</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article className="CC__card CC__card--lift">
+                <div className="CC__spt-how__media">
+                  <img src="/steam-price-tracker/how-email.jpg?v=2" alt="" />
+                </div>
+                <div className="CC__spt-how__body">
+                  <h3 className="CC__spt-how__title">No account or login</h3>
+                  <p className="CC__spt-how__sub">Add your email only. We never ask you to create an account.</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article className="CC__card CC__card--lift">
+                <div className="CC__spt-how__media">
+                  <img src="/steam-price-tracker/how-relax.jpg?v=4" alt="" />
+                </div>
+                <div className="CC__spt-how__body">
+                  <h3 className="CC__spt-how__title">Relax until it drops</h3>
+                  <p className="CC__spt-how__sub">We’ll email you when it hits your price or lower.</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+          <header className="CC__spt-block-head CC__spt-block-head--pricing">
+            <h2 className="CC__spt-block-title">Pricing</h2>
+            <p className="CC__spt-block-sub">For the price of 1 game per year, you can get many more.</p>
+            <div className="CC__spt-billing" role="group" aria-label="Billing period">
+              <button
+                type="button"
+                className={`CC__spt-billing__label${billing === 'monthly' ? ' CC__spt-billing__label--on' : ''}`}
+                aria-pressed={billing === 'monthly'}
+                onClick={() => setBilling('monthly')}
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                className={`CC__spt-billing__switch${billing === 'yearly' ? ' CC__spt-billing__switch--yearly' : ''}`}
+                role="switch"
+                aria-checked={billing === 'yearly'}
+                aria-label="Yearly billing"
+                onClick={() => setBilling((current) => (current === 'yearly' ? 'monthly' : 'yearly'))}
+              >
+                <span className="CC__spt-billing__knob" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className={`CC__spt-billing__label${billing === 'yearly' ? ' CC__spt-billing__label--on' : ''}`}
+                aria-pressed={billing === 'yearly'}
+                onClick={() => setBilling('yearly')}
+              >
+                Yearly
+                <span className="CC__spt-billing__save">Save up to 58%</span>
+              </button>
+            </div>
+          </header>
+          <ul className="CC__spt-plans">
+            {SPT_PLANS.map((plan) => {
+              const yearly = billing === 'yearly'
+              const paid = plan.monthly > 0
+              const save = yearly && paid ? yearlyDiscountPercent(plan.monthly, plan.yearly) : 0
+              const price = !paid ? 'Free' : yearly ? formatUsd(plan.yearly) : formatUsd(plan.monthly)
+              const period = !paid ? 'forever' : yearly ? '/ year' : '/ month'
+              return (
+                <li key={plan.id}>
+                  <article className={`CC__card CC__card--lift CC__spt-plan${plan.id === 'plus' ? ' CC__spt-plan--featured' : ''}`}>
+                    <div className="CC__spt-plan__top">
+                      <h3 className="CC__spt-plan__name">{plan.name}</h3>
+                      {save ? <span className="CC__badge">Save {save}%</span> : null}
+                    </div>
+                    <p className="CC__spt-plan__price">
+                      <span>{price}</span>
+                      <small>{period}</small>
+                    </p>
+                    <ul className="CC__spt-plan__pros">
+                      {plan.pros.map((pro) => (
+                        <li key={pro}>{pro}</li>
+                      ))}
+                    </ul>
+                    <a className="CC__btn CC__btn--primary" href="#spt-form">
+                      Get started
+                    </a>
+                  </article>
+                </li>
+              )
+            })}
+          </ul>
+          <div className="CC__spt-contact">
+            <ContactSection
+              idPrefix="spt-contact"
+              intro="Questions about Steam Price Tracker? Send a message and I’ll get back to you."
+              messagePlaceholder="Ask about alerts, billing, or Steam Price Tracker."
+            />
+          </div>
         </div>
       </section>
     </main>

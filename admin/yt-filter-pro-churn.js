@@ -2,10 +2,10 @@ window.CC_ADMIN_YT_FILTER_CHURN = {
   "source": "src/data/portfolio-analytics.json",
   "slug": "youtube-filter-pro",
   "name": "YT Filter Pro: filter by views, duration, date, and more",
-  "updatedAt": "2026-11-05",
-  "extractedAt": "2026-11-05T13:02:03.578Z",
-  "totalInstalls": 5544,
-  "uninstallsTotal": 921,
+  "updatedAt": "2026-12-15",
+  "extractedAt": "2026-12-15T18:10:29.410Z",
+  "totalInstalls": 7487,
+  "uninstallsTotal": 639,
   "installs": [
     {
       "date": "2026-05-18",
@@ -686,6 +686,126 @@ window.CC_ADMIN_YT_FILTER_CHURN = {
     {
       "date": "2026-11-03",
       "total": 79
+    },
+    {
+      "date": "2026-11-15",
+      "total": 68
+    },
+    {
+      "date": "2026-11-16",
+      "total": 74
+    },
+    {
+      "date": "2026-11-17",
+      "total": 72
+    },
+    {
+      "date": "2026-11-18",
+      "total": 73
+    },
+    {
+      "date": "2026-11-19",
+      "total": 69
+    },
+    {
+      "date": "2026-11-20",
+      "total": 58
+    },
+    {
+      "date": "2026-11-21",
+      "total": 65
+    },
+    {
+      "date": "2026-11-22",
+      "total": 65
+    },
+    {
+      "date": "2026-11-23",
+      "total": 70
+    },
+    {
+      "date": "2026-11-24",
+      "total": 67
+    },
+    {
+      "date": "2026-11-25",
+      "total": 61
+    },
+    {
+      "date": "2026-11-26",
+      "total": 66
+    },
+    {
+      "date": "2026-11-27",
+      "total": 71
+    },
+    {
+      "date": "2026-11-28",
+      "total": 63
+    },
+    {
+      "date": "2026-11-29",
+      "total": 65
+    },
+    {
+      "date": "2026-11-30",
+      "total": 60
+    },
+    {
+      "date": "2026-12-01",
+      "total": 69
+    },
+    {
+      "date": "2026-12-02",
+      "total": 68
+    },
+    {
+      "date": "2026-12-03",
+      "total": 73
+    },
+    {
+      "date": "2026-12-04",
+      "total": 50
+    },
+    {
+      "date": "2026-12-05",
+      "total": 59
+    },
+    {
+      "date": "2026-12-06",
+      "total": 55
+    },
+    {
+      "date": "2026-12-07",
+      "total": 59
+    },
+    {
+      "date": "2026-12-08",
+      "total": 54
+    },
+    {
+      "date": "2026-12-09",
+      "total": 64
+    },
+    {
+      "date": "2026-12-10",
+      "total": 50
+    },
+    {
+      "date": "2026-12-11",
+      "total": 64
+    },
+    {
+      "date": "2026-12-12",
+      "total": 71
+    },
+    {
+      "date": "2026-12-13",
+      "total": 66
+    },
+    {
+      "date": "2026-12-14",
+      "total": 74
     }
   ],
   "uninstalls": [
@@ -1316,6 +1436,126 @@ window.CC_ADMIN_YT_FILTER_CHURN = {
     {
       "date": "2026-11-03",
       "total": 25
+    },
+    {
+      "date": "2026-11-15",
+      "total": 32
+    },
+    {
+      "date": "2026-11-16",
+      "total": 28
+    },
+    {
+      "date": "2026-11-17",
+      "total": 26
+    },
+    {
+      "date": "2026-11-18",
+      "total": 21
+    },
+    {
+      "date": "2026-11-19",
+      "total": 16
+    },
+    {
+      "date": "2026-11-20",
+      "total": 26
+    },
+    {
+      "date": "2026-11-21",
+      "total": 19
+    },
+    {
+      "date": "2026-11-22",
+      "total": 29
+    },
+    {
+      "date": "2026-11-23",
+      "total": 21
+    },
+    {
+      "date": "2026-11-24",
+      "total": 20
+    },
+    {
+      "date": "2026-11-25",
+      "total": 22
+    },
+    {
+      "date": "2026-11-26",
+      "total": 21
+    },
+    {
+      "date": "2026-11-27",
+      "total": 18
+    },
+    {
+      "date": "2026-11-28",
+      "total": 19
+    },
+    {
+      "date": "2026-11-29",
+      "total": 24
+    },
+    {
+      "date": "2026-11-30",
+      "total": 20
+    },
+    {
+      "date": "2026-12-01",
+      "total": 24
+    },
+    {
+      "date": "2026-12-02",
+      "total": 24
+    },
+    {
+      "date": "2026-12-03",
+      "total": 20
+    },
+    {
+      "date": "2026-12-04",
+      "total": 19
+    },
+    {
+      "date": "2026-12-05",
+      "total": 18
+    },
+    {
+      "date": "2026-12-06",
+      "total": 17
+    },
+    {
+      "date": "2026-12-07",
+      "total": 22
+    },
+    {
+      "date": "2026-12-08",
+      "total": 14
+    },
+    {
+      "date": "2026-12-09",
+      "total": 24
+    },
+    {
+      "date": "2026-12-10",
+      "total": 14
+    },
+    {
+      "date": "2026-12-11",
+      "total": 19
+    },
+    {
+      "date": "2026-12-12",
+      "total": 16
+    },
+    {
+      "date": "2026-12-13",
+      "total": 14
+    },
+    {
+      "date": "2026-12-14",
+      "total": 32
     }
   ]
 };

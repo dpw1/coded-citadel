@@ -388,6 +388,38 @@ Website SaaS (no Chrome extension in this repo). Users pick a Steam game, set a 
 - **Money display:** Format and currency symbol follow the **region** (`currencyForCountry(cc)`, `localeForCountry(cc)`), not raw `item.currency` from Steam when the shop returns USD for a non-US region.
 - **`GET /v1/low`:** 2-year Steam historical low via IsThereAnyDeal (`ITAD_API_KEY_STEAM_PRICE_TRACKER`). If the secret is missing, the UI omits the line. Steam shop id in ITAD is **61**.
 
+### Tracker landing (`ToolMain`, `/tools/steam-price-tracker` only)
+
+Marketing blocks sit **below** `AlertForm` in `SteamPriceTrackerPage.jsx`. They use **`ui-kit.css`** primitives (`CC__card`, `CC__chip`, `CC__btn`, `CC__badge`) and page CSS in **`SteamPriceTrackerPage.css`** (`.CC__spt-block-*`, `.CC__spt-how`, `.CC__spt-plans`). Not shown on `/alerts` or `/confirmed`.
+
+| Block | Classes / anchor | Notes |
+|-------|------------------|--------|
+| Form | `#spt-form` wraps `AlertForm` | Pricing **Get started** links scroll here |
+| Hero eyebrow | `.CC__hero__tag` (`.CC__spt-hero-tag`) | “No login required, privacy-friendly.” Same pattern as homepage `HomeHeroSection.jsx` (`App.css`). |
+| Hero intro | `.CC__spt-intro` | “Receive an email when a steam game hits a specific price or goes on sale.” |
+| How it works | `.CC__spt-block-head` + `.CC__spt-how` | Section title **How does it work?**; subtitle “Pick a game, add your email, then wait for the sale alert.” Three `CC__card CC__card--lift` columns (stack on narrow viewports). |
+| Pricing | `.CC__spt-block-head--pricing` + `.CC__spt-plans` | Title **Pricing**; tagline “For the price of 1 game per year, you can get many more.” Centered billing switch: `.CC__spt-billing` (`role="switch"`, defaults to **yearly**). Plan perks are line items in `.CC__spt-plan__pros`. Contact form below plans: `ContactSection` (same as `/contact`). |
+
+**How-it-works cards** (image on top, then title, then subtitle). Art: **`public/steam-price-tracker/how-select.jpg`**, **`how-email.jpg`**, **`how-relax.jpg`** - flat vector, dark navy / orange Coded Citadel palette; decorative images (`alt=""`). Bump `?v=` on `img` src when replacing assets.
+
+| Card title | Subtitle |
+|------------|----------|
+| Select your Steam game | Search by name or paste a Steam URL to start tracking. |
+| No account or login | Add your email only. We never ask you to create an account. |
+| Relax until it drops | We’ll email you when it hits your price or lower. |
+
+**Pricing tiers** - data in **`SPT_PLANS`** constant in `SteamPriceTrackerPage.jsx` (edit there for copy or amounts). `yearlyDiscountPercent()` rounds save % vs 12× monthly for paid tiers.
+
+| Tier | Games | Monthly | Yearly | Save % (yearly) |
+|------|-------|---------|--------|-----------------|
+| Basic | 1 | Free | Free | - |
+| Plus | 50 | $2.99 | $19.99 | 44% |
+| Pro | 1000 | $4.99 | $24.99 | 58% |
+
+**Checkout:** Pricing is **display only** today. There is no Stripe or plan upgrade in this repo yet. **Get started** does not change entitlements.
+
+**Enforcement vs landing:** The landing page describes planned caps (1 / 50 / 1000 games). The Worker still enforces **Product rules** above (e.g. up to **3** live alerts per free email, **`tracker_whitelist`** for elevated access). When subscriptions ship, align `SPT_PLANS`, Worker limits, and admin **Pro Users** together.
+
 ### Wishlist import (public UI)
 
 Implemented in **`AlertForm.jsx`** with **`WishlistStepper.jsx`**, **`WishlistImport.jsx`**, and **`GamePriceFields.jsx`** (`compact` layout on step 3).
@@ -472,6 +504,7 @@ Panel shows Worker + Supabase URLs from **`spt-admin-config.js`** (Worker also f
 | Home card | `src/data/home-tools.json` |
 | Header nav | `SiteHeader.jsx` → Tools dropdown |
 | Wishlist import UI | `WishlistImport.jsx`, `WishlistStepper.jsx`, `GamePriceFields.jsx`; styles in `SteamPriceTrackerPage.css` (`.CC__spt-steps`, `.CC__spt-wish-*`) |
+| Tracker landing (how / pricing) | `SteamPriceTrackerPage.jsx` (`ToolMain`, `SPT_PLANS`); `SteamPriceTrackerPage.css` (`.CC__spt-how`, `.CC__spt-plans`); art `public/steam-price-tracker/how-*.jpg` |
 | Wishlist API + dev proxy | `workers/.../wishlist.ts`, `urls.ts`; `spt-wishlist-proxy.mjs`; `fetchWishlist` in `steamPriceTrackerApi.js` |
 
 ---
@@ -571,6 +604,6 @@ Site is static output from Vite (`dist/`). `publish-to-github.bat` runs `npm run
 - [ ] Extension card or landing tagline/title → **`appTagline()`** / **`appFilterLabel()`**; fix English in `apps.json` or `apps-custom-data.json` after scrape if needed.
 - [ ] Extension page copy (long body) → often `apps.json` or store scrape + `sync-apps-custom-data`.
 - [ ] SEO / blog writing task → open **`back-end/seo-documentation.md`** and **`back-end/writing-style.md`**.
-- [ ] Steam Price Tracker UI → `src/components/steamPriceTracker/`, `SteamPriceTrackerPage.jsx`; shared top pad **`.CC__spt-shell`**; API → `steamPriceTrackerApi.js`; never expose Supabase anon to the browser for this tool.
+- [ ] Steam Price Tracker UI → `src/components/steamPriceTracker/`, `SteamPriceTrackerPage.jsx`; shared top pad **`.CC__spt-shell`**; tracker landing **how-it-works** + **pricing** (`SPT_PLANS`, `#spt-form`); API → `steamPriceTrackerApi.js`; never expose Supabase anon to the browser for this tool.
 - [ ] Steam Price Tracker Worker / secrets / schema → **`workers/steam-price-tracker-api/`**, **`supabase/README-steam-price-tracker.md`**; existing DB multi-alert → **`supabase/steam-price-tracker-migrate-multi.sql`**. Local magic links need a request from localhost after deploy.
 - [ ] Steam Price Tracker admin → `admin/steam-price-tracker-admin.js`; Worker + Supabase URLs in `spt-admin-config.js`; put `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` in gitignored `admin/spt-admin-secrets.local.js` (copy from `spt-admin-secrets.local.example.js`) so it never expires.

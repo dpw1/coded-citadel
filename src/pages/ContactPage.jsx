@@ -5,19 +5,21 @@ import PageSEO from '../components/PageSEO'
 import '../App.css'
 import './PrivacyPolicyPage.css'
 
-export function ContactSection({ idPrefix = 'contact' }) {
+export function ContactSection({
+  idPrefix = 'contact',
+  intro = 'Questions, feedback, or anything else - send a message and I’ll get back to you.',
+  messagePlaceholder = 'What’s on your mind?',
+}) {
   return (
     <>
       <header>
         <p className="CC__section-eyebrow">Contact</p>
         <h1 className="CC__privacy-page__title">Get in touch</h1>
-        <p className="CC__privacy-page__meta">
-          Have a project in mind? Let's talk. 
-        </p>
+        <p className="CC__privacy-page__meta">{intro}</p>
       </header>
 
       <div className="CC__privacy__body">
-        <ContactForm idPrefix={idPrefix} />
+        <ContactForm idPrefix={idPrefix} messagePlaceholder={messagePlaceholder} />
       </div>
     </>
   )
