@@ -9,12 +9,14 @@ export function ContactSection({
   idPrefix = 'contact',
   intro = 'Questions, feedback, or anything else - send a message and I’ll get back to you.',
   messagePlaceholder = 'What’s on your mind?',
+  headingLevel = 1,
 }) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h1'
   return (
     <>
       <header>
         <p className="CC__section-eyebrow">Contact</p>
-        <h1 className="CC__privacy-page__title">Get in touch</h1>
+        <Heading className="CC__privacy-page__title">Get in touch</Heading>
         <p className="CC__privacy-page__meta">{intro}</p>
       </header>
 

@@ -10,3 +10,5 @@ npx wrangler dev
 ```
 
 Health: `GET /` → `{ ok: true }`.
+
+Stripe (no login): `POST /stripe/checkout-create`, `/checkout-fulfill`, `/license-sync`, `/portal`, `/webhook`. SQL: `supabase/steam-price-tracker-migrate-stripe.sql`.

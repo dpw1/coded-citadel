@@ -46,6 +46,16 @@ export function getStoredEmail() {
 export function setStoredEmail(email) {
   try {
     if (email) localStorage.setItem(EMAIL_KEY, email)
+    window.dispatchEvent(new CustomEvent('spt-email-changed', { detail: email || '' }))
+  } catch {
+    /* ignore */
+  }
+}
+
+export function clearStoredEmail() {
+  try {
+    localStorage.removeItem(EMAIL_KEY)
+    window.dispatchEvent(new CustomEvent('spt-email-changed', { detail: '' }))
   } catch {
     /* ignore */
   }
@@ -272,7 +282,7 @@ export const COUNTRY_OPTIONS = [
   { cc: 'GB', currency: 'GBP', locale: 'en-GB', label: 'United Kingdom', flag: 'gb' },
   { cc: 'CA', currency: 'CAD', locale: 'en-CA', label: 'Canada', flag: 'ca' },
   { cc: 'AU', currency: 'AUD', locale: 'en-AU', label: 'Australia', flag: 'au' },
-  { cc: 'DE', currency: 'EUR', locale: 'de-DE', label: 'Germany', flag: 'de' },
+  { cc: 'DE', currency: 'EUR', locale: 'de-DE', label: 'European Union', flag: 'eu' },
   { cc: 'FR', currency: 'EUR', locale: 'fr-FR', label: 'France', flag: 'fr' },
   { cc: 'JP', currency: 'JPY', locale: 'ja-JP', label: 'Japan', flag: 'jp' },
 ]
@@ -332,25 +342,6 @@ export function formatAmountInput(cents, locale) {
   return `${whole}${sep}${frac}`
 }
 
-export function formatWholeUnits(cents) {
-  if (cents === '' || cents == null || !Number.isFinite(Number(cents))) return ''
-  return String(Math.round(Number(cents) / 100))
-}
-
-export function sanitizeWholeUnits(raw) {
-  const digits = String(raw).replace(/\D/g, '')
-  if (!digits) return ''
-  return String(Number.parseInt(digits, 10))
-}
-
-export function wholeUnitsToCents(raw) {
-  const s = String(raw).trim()
-  if (!s) return ''
-  const n = Number.parseInt(s, 10)
-  if (!Number.isFinite(n) || n < 0) return ''
-  return String(n * 100)
-}
-
 export function sanitizeAmountInput(raw, locale) {
   const sep = decimalSeparator(locale)
   const other = sep === ',' ? '.' : ','
@@ -385,6 +376,29 @@ export function percentOffFromTargetPrice(game, targetCents) {
   if (target >= base) return 0
   const pct = Math.round((1 - target / base) * 100)
   return Math.max(0, Math.min(100, pct))
+}
+
+export function sanitizePercentOff(raw) {
+  const digits = String(raw ?? '').replace(/\D/g, '')
+  if (!digits) return ''
+  return String(Math.min(100, Number.parseInt(digits, 10)))
+}
+
+export function centsFromPercentOff(game, percentRaw) {
+  const pct = Number.parseInt(String(percentRaw ?? '').replace(/\D/g, ''), 10)
+  if (!Number.isFinite(pct)) return ''
+  const clamped = Math.max(0, Math.min(100, pct))
+  const base = game?.initial_cents ?? game?.final_cents
+  if (base == null || base <= 0) return ''
+  const cents = Math.round(base * (1 - clamped / 100))
+  return String(Math.max(0, cents))
+}
+
+export function isFreeGame(game) {
+  if (!game) return false
+  if (game.is_free) return true
+  if (game.final_cents == null) return false
+  return Number(game.final_cents) === 0
 }
 
 export function currencySymbol(currency = 'USD', locale) {

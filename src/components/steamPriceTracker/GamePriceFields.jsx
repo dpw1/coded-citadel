@@ -2,9 +2,12 @@ import {
   currencyForCountry,
   currencySymbol,
   localeForCountry,
+  centsFromPercentOff,
+  formatAmountInput,
   percentOffFromTargetPrice,
-  sanitizeWholeUnits,
-  wholeUnitsToCents,
+  parseAmountToCents,
+  sanitizeAmountInput,
+  sanitizePercentOff,
 } from '../../lib/steamPriceTrackerApi'
 
 export default function GamePriceFields({
@@ -19,7 +22,17 @@ export default function GamePriceFields({
   const symbol = currencySymbol(currency, moneyLocale)
   const priceText = value?.text || ''
   const cents = value?.cents
-  const percentOff = percentOffFromTargetPrice(game, cents)
+  const derivedPct = percentOffFromTargetPrice(game, cents)
+  const percentText =
+    value?.percentOff != null && value.percentOff !== ''
+      ? String(value.percentOff)
+      : derivedPct != null
+        ? String(derivedPct)
+        : ''
+
+  function emit(next) {
+    onChange({ kind: 'price', ...value, ...next })
+  }
 
   return (
     <div
@@ -39,31 +52,46 @@ export default function GamePriceFields({
           </span>
           <input
             className="CC__input CC__spt-inline"
-            inputMode="numeric"
-            pattern="[0-9]*"
+            inputMode="decimal"
             aria-label={`Target price in ${currency}`}
             value={priceText}
             required
             onChange={(e) => {
-              const next = sanitizeWholeUnits(e.target.value)
-              onChange({
-                ...value,
-                kind: 'price',
+              const next = sanitizeAmountInput(e.target.value, moneyLocale)
+              const nextCents = parseAmountToCents(next, moneyLocale)
+              const pct = percentOffFromTargetPrice(game, nextCents)
+              emit({
                 text: next,
-                cents: wholeUnitsToCents(next),
+                cents: nextCents,
+                percentOff: pct == null ? '' : String(pct),
               })
+            }}
+            onBlur={() => {
+              if (cents === '' || cents == null) return
+              emit({ text: formatAmountInput(cents, moneyLocale) })
             }}
           />
         </div>
-        {cents !== '' && cents != null && Number(cents) === 0 ? (
-          <span className="CC__spt-choice-pct" aria-live="polite">
-            (free)
-          </span>
-        ) : percentOff != null ? (
-          <span className="CC__spt-choice-pct" aria-live="polite">
-            ({percentOff}% off)
-          </span>
-        ) : null}
+        <span className="CC__spt-choices-or">or</span>
+        <div className="CC__spt-pct">
+          <input
+            className="CC__input CC__spt-inline CC__spt-inline--pct"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            aria-label="Percent off"
+            value={percentText}
+            onChange={(e) => {
+              const pct = sanitizePercentOff(e.target.value)
+              const nextCents = centsFromPercentOff(game, pct)
+              emit({
+                percentOff: pct,
+                cents: nextCents,
+                text: nextCents === '' ? priceText : formatAmountInput(nextCents, moneyLocale),
+              })
+            }}
+          />
+          <span className="CC__spt-pct-suffix">% off</span>
+        </div>
       </div>
     </div>
   )

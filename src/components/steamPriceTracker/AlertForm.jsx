@@ -4,9 +4,11 @@ import {
   createAlert,
   currencyForCountry,
   fetchPrice,
-  formatWholeUnits,
+  centsFromPercentOff,
+  formatAmountInput,
   formatMoney,
   getGameTarget,
+  isFreeGame,
   getGameTargetsCache,
   getStoredCountry,
   getStoredEmail,
@@ -15,7 +17,11 @@ import {
   getWishlistCache,
   listAlerts,
   localeForCountry,
-  sanitizeWholeUnits,
+  sanitizeAmountInput,
+  sanitizePercentOff,
+  parseAmountToCents,
+  percentOffFromTargetPrice,
+  currencySymbol,
   searchGames,
   setGameTarget,
   setGameTargetsCache,
@@ -41,8 +47,7 @@ function alertPriceLabel(alert, currency, locale) {
 
 function defaultPriceThreshold(game) {
   if (game?.final_cents == null) return ''
-  const halfUnits = Math.round(game.final_cents * 0.5 / 100)
-  return String(Math.max(0, halfUnits) * 100)
+  return String(Math.max(0, Math.round(game.final_cents * 0.5)))
 }
 
 function defaultDiscountThreshold(game) {
@@ -55,9 +60,19 @@ function defaultAlertTarget(game, locale) {
   return {
     kind: 'price',
     cents,
-    text: cents === '' ? '' : formatWholeUnits(cents),
+    text: cents === '' ? '' : formatAmountInput(cents, locale),
     percentOff: defaultDiscountThreshold(game),
   }
+}
+
+function splitPaidAndFree(games) {
+  const paid = []
+  const free = []
+  for (const g of games || []) {
+    if (isFreeGame(g)) free.push(g)
+    else paid.push(g)
+  }
+  return { paid, free }
 }
 
 function loadTurnstileScript() {
@@ -88,12 +103,7 @@ export default function AlertForm() {
   const [draft] = useState(() => getWishlistCache() || {})
   const [cc, setCc] = useState('US')
   const [mode, setMode] = useState(draft.mode === 'wishlist' ? 'wishlist' : 'search')
-  const [game, setGame] = useState(() => {
-    if (draft.step >= 3 && Array.isArray(draft.items) && Array.isArray(draft.selectedIds)) {
-      return draft.items.find((item) => draft.selectedIds.includes(item.appid)) || null
-    }
-    return null
-  })
+  const [searchGame, setSearchGame] = useState(null)
   const [pickedGames, setPickedGames] = useState(() => {
     if (draft.step >= 3 && Array.isArray(draft.items) && Array.isArray(draft.selectedIds)) {
       return draft.items.filter((item) => draft.selectedIds.includes(item.appid))
@@ -110,6 +120,10 @@ export default function AlertForm() {
   const [priceCents, setPriceCents] = useState('')
   const [priceText, setPriceText] = useState('')
   const [percentOff, setPercentOff] = useState('50')
+  const [bulkPrice, setBulkPrice] = useState('')
+  const [bulkPct, setBulkPct] = useState('50')
+  const [skippedFree, setSkippedFree] = useState([])
+  const [freeModalOpen, setFreeModalOpen] = useState(false)
   const [targets, setTargets] = useState(() => getGameTargetsCache())
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState(null)
@@ -161,7 +175,7 @@ export default function AlertForm() {
   }, [wishUrl, wishItems, wishSelected, wishStep, mode])
 
   useEffect(() => {
-    if (!siteKey || (!game && !(mode === 'wishlist' && wishStep === 4))) return undefined
+    if (!siteKey || (mode === 'search' ? !searchGame : wishStep !== 4)) return undefined
     let cancelled = false
     void loadTurnstileScript().then(() => {
       if (cancelled || !turnstileBox.current || !window.turnstile) return
@@ -195,10 +209,10 @@ export default function AlertForm() {
       }
       turnstileId.current = ''
     }
-  }, [siteKey, game?.appid, pickedGames.length, mode, wishStep])
+  }, [siteKey, searchGame?.appid, pickedGames.length, mode, wishStep])
 
   useEffect(() => {
-    const games = pickedGames.length ? pickedGames : game ? [game] : []
+    const games = mode === 'wishlist' ? pickedGames : searchGame ? [searchGame] : []
     if (!games.length) return undefined
     let cancelled = false
     const locale = localeForCountry(cc)
@@ -219,23 +233,34 @@ export default function AlertForm() {
     void Promise.all(games.map((g) => refreshOne(g.appid))).then((quotes) => {
       if (cancelled) return
       const byId = new Map(quotes.filter(Boolean).map((p) => [p.appid, p]))
-      setPickedGames((list) =>
-        list.map((g) => (byId.get(g.appid) ? { ...g, ...byId.get(g.appid) } : g)),
-      )
-      setGame((g) => (g && byId.get(g.appid) ? { ...g, ...byId.get(g.appid) } : g))
-      if (games.length === 1) {
+      if (mode === 'wishlist') {
+        setPickedGames((list) => {
+          const next = list.map((g) => (byId.get(g.appid) ? { ...g, ...byId.get(g.appid) } : g))
+          const { paid, free } = splitPaidAndFree(next)
+          if (free.length) {
+            setSkippedFree((prev) => {
+              const seen = new Set(prev.map((g) => g.appid))
+              return [...prev, ...free.filter((g) => !seen.has(g.appid))]
+            })
+          }
+          return paid
+        })
+      } else {
+        setSearchGame((g) => (g && byId.get(g.appid) ? { ...g, ...byId.get(g.appid) } : g))
+      }
+      if (mode === 'search' && games.length === 1) {
         const cached = getGameTarget(games[0].appid)
         if (cached) {
           setKind(cached.kind || 'price')
           setPriceCents(cached.cents ?? '')
-          setPriceText(formatWholeUnits(cached.cents) || sanitizeWholeUnits(cached.text) || '')
+          setPriceText(formatAmountInput(cached.cents, locale) || cached.text || '')
           if (cached.percentOff != null) setPercentOff(cached.percentOff)
         } else {
           const p = byId.get(games[0].appid)
           if (p?.final_cents != null) {
             const cents = defaultPriceThreshold(p)
             setPriceCents(cents)
-            setPriceText(formatWholeUnits(cents))
+            setPriceText(formatAmountInput(cents, locale))
           }
         }
       } else {
@@ -256,13 +281,13 @@ export default function AlertForm() {
     return () => {
       cancelled = true
     }
-  }, [game?.appid, pickedGames.map((g) => g.appid).join(','), cc])
+  }, [searchGame?.appid, pickedGames.map((g) => g.appid).join(','), cc, mode])
 
   function changeCountry(next) {
     setCc(next)
     setStoredCountry(next)
     const currency = currencyForCountry(next)
-    setGame((g) => (g ? { ...g, currency, country_code: next } : g))
+    setSearchGame((g) => (g ? { ...g, currency, country_code: next } : g))
     setPickedGames((list) => list.map((g) => ({ ...g, currency, country_code: next })))
     const loc = localeForCountry(next)
     setTargets((prev) => {
@@ -270,16 +295,16 @@ export default function AlertForm() {
       for (const [id, t] of Object.entries(prev)) {
         mapped[id] = {
           ...t,
-          text: t.cents === '' || t.cents == null ? t.text : formatWholeUnits(t.cents),
+          text: t.cents === '' || t.cents == null ? t.text : formatAmountInput(t.cents, loc),
         }
       }
       return mapped
     })
-    setPriceText(formatWholeUnits(priceCents))
+    setPriceText(formatAmountInput(priceCents, loc))
   }
 
   async function submit(extra = {}) {
-    let games = pickedGames.length ? pickedGames : game ? [game] : []
+    let games = mode === 'wishlist' ? pickedGames : searchGame ? [searchGame] : []
     if (!games.length) return
     setBusy(true)
     setStatus(null)
@@ -349,6 +374,12 @@ export default function AlertForm() {
           source: 'website',
           ...extra,
         }
+        try {
+          const licenseKey = localStorage.getItem('sptBillingLicenseKey')
+          if (licenseKey) body.license_key = licenseKey
+        } catch {
+          /* payment keys exist only after a tracker checkout */
+        }
         if (i === 0 && turnstileToken) body.turnstileToken = turnstileToken
         last = await createAlert(body)
         if (last?.ok && !last.occupied && !last.alreadyAtTarget) created += 1
@@ -385,9 +416,9 @@ export default function AlertForm() {
     }
   }
 
-  const currency = currencyForCountry(cc) || game?.currency || 'USD'
+  const currency = currencyForCountry(cc) || searchGame?.currency || pickedGames[0]?.currency || 'USD'
   const moneyLocale = localeForCountry(cc)
-  const wishPricing = mode === 'wishlist' && wishStep === 3 && pickedGames.length > 0
+  const wishPricing = mode === 'wishlist' && wishStep === 3 && (pickedGames.length > 0 || skippedFree.length > 0)
   const wishEmail = mode === 'wishlist' && wishStep === 4 && pickedGames.length > 0
   const watchingMany = wishPricing
   const resultLine = watchingMany || wishEmail
@@ -395,7 +426,7 @@ export default function AlertForm() {
     : Number(priceCents) > 0
       ? `We’ll email you when the game hits ${formatMoney(Number(priceCents), currency, moneyLocale)} - or goes lower.`
       : 'We’ll email you when the game hits your price - or goes lower.'
-  const ready = Boolean(game) || pickedGames.length > 0
+  const ready = mode === 'search' ? Boolean(searchGame) : pickedGames.length > 0
 
   return (
     <form
@@ -413,7 +444,6 @@ export default function AlertForm() {
           aria-selected={mode === 'search'}
           onClick={() => {
             setMode('search')
-            setPickedGames(game ? [game] : [])
             setStatus(null)
           }}
         >
@@ -426,8 +456,6 @@ export default function AlertForm() {
           onClick={() => {
             setMode('wishlist')
             if (wishStep < 1) setWishStep(1)
-            setGame(null)
-            setPickedGames([])
             setStatus(null)
           }}
         >
@@ -448,13 +476,15 @@ export default function AlertForm() {
                   : 1
           }
           onGoTo={(n) => {
-            if (n >= 3) {
+              if (n >= 3) {
               const games = pickedGames.length
                 ? pickedGames
                 : wishItems.filter((item) => wishSelected.has(item.appid))
               if (!games.length) return
-              setPickedGames(games)
-              setGame(games[0] || null)
+              const { paid, free } = splitPaidAndFree(games)
+              setPickedGames(paid)
+              setSkippedFree(free)
+              if (!paid.length && !free.length) return
             }
             setWishStep(n)
             setStatus(null)
@@ -480,13 +510,14 @@ export default function AlertForm() {
           }}
           onContinue={(games) => {
             const locale = localeForCountry(cc)
-            setPickedGames(games)
-            setGame(games[0] || null)
+            const { paid, free } = splitPaidAndFree(games)
+            setPickedGames(paid)
+            setSkippedFree(free)
             setStatus(null)
             setKind('price')
             setPercentOff('50')
             const map = {}
-            for (const g of games) map[g.appid] = getGameTarget(g.appid) || defaultAlertTarget(g, locale)
+            for (const g of paid) map[g.appid] = getGameTarget(g.appid) || defaultAlertTarget(g, locale)
             setTargets(map)
             setGameTargetsCache(map)
             setWishStep(3)
@@ -498,16 +529,15 @@ export default function AlertForm() {
         <GameSearchInput
           cc={cc}
           onCountryChange={changeCountry}
-          selected={game}
+          selected={searchGame}
           onSelect={(item) => {
-            setGame(item)
-            setPickedGames(item ? [item] : [])
+            setSearchGame(item)
             setStatus(null)
             const cached = item ? getGameTarget(item.appid) : null
             if (cached) {
               setKind(cached.kind || 'price')
               setPriceCents(cached.cents ?? '')
-              setPriceText(formatWholeUnits(cached.cents) || sanitizeWholeUnits(cached.text) || '')
+              setPriceText(formatAmountInput(cached.cents, localeForCountry(cc)) || cached.text || '')
               setPercentOff(cached.percentOff || defaultDiscountThreshold(item))
             } else {
               setKind('price')
@@ -515,14 +545,12 @@ export default function AlertForm() {
               if (item?.final_cents != null) {
                 const cents = defaultPriceThreshold(item)
                 setPriceCents(cents)
-                setPriceText(formatWholeUnits(cents))
+                setPriceText(formatAmountInput(cents, localeForCountry(cc)))
               }
             }
           }}
           onClear={() => {
-            setGame(null)
-            setPickedGames([])
-            setTargets({})
+            setSearchGame(null)
             setPriceCents('')
             setPriceText('')
             setPercentOff('50')
@@ -536,14 +564,130 @@ export default function AlertForm() {
           <div className="CC__spt-picked CC__spt-picked--many">
             <div className="CC__spt-picked-copy">
               <strong>
-                Set prices for {pickedGames.length} {pickedGames.length === 1 ? 'game' : 'games'}
+                Adding prices to {pickedGames.length} {pickedGames.length === 1 ? 'game' : 'games'}
               </strong>
-              <span>
-                We’ll email you when a game hits the price you choose - or goes lower.
-              </span>
+              {skippedFree.length ? (
+                <button
+                  type="button"
+                  className="CC__spt-picked-skip"
+                  onClick={() => setFreeModalOpen(true)}
+                >
+                  {skippedFree.length === 1
+                    ? '1 game was removed because it is free'
+                    : `${skippedFree.length} games were removed because they are free`}
+                </button>
+              ) : (
+                <span>We’ll email you when a game hits the price you choose - or goes lower.</span>
+              )}
             </div>
             <RegionSelect value={cc} onChange={changeCountry} />
           </div>
+          {pickedGames.length ? (
+            <div className="CC__spt-bulk">
+              <div className="CC__spt-bulk__intro">
+                <p className="CC__spt-bulk__title">Same target for every game</p>
+                <p className="CC__spt-bulk__sub">
+                  Apply the same price threshold to all games at once. You can still edit each game
+                  afterward.
+                </p>
+              </div>
+              <div className="CC__spt-bulk__fields">
+                <div className="CC__spt-bulk__row">
+                  <div className="CC__spt-money">
+                    <span className="CC__spt-money-ccy" aria-hidden="true">
+                      {currencySymbol(currency, moneyLocale)}
+                    </span>
+                    <input
+                      className="CC__input CC__spt-inline"
+                      inputMode="decimal"
+                      aria-label="Price to apply to all games"
+                      value={bulkPrice}
+                      onChange={(e) => {
+                        const next = sanitizeAmountInput(e.target.value, moneyLocale)
+                        setBulkPrice(next)
+                        const cents = parseAmountToCents(next, moneyLocale)
+                        const sample = pickedGames.find((g) => (g.initial_cents ?? g.final_cents) > 0)
+                        const pct = percentOffFromTargetPrice(sample, cents)
+                        if (pct != null) setBulkPct(String(pct))
+                      }}
+                      onBlur={() => {
+                        const cents = parseAmountToCents(bulkPrice, moneyLocale)
+                        if (cents !== '') setBulkPrice(formatAmountInput(cents, moneyLocale))
+                      }}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    className="CC__btn CC__btn--outline CC__spt-bulk__btn"
+                    onClick={() => {
+                      const cents = parseAmountToCents(bulkPrice, moneyLocale)
+                      if (cents === '') return
+                      const map = { ...targets }
+                      for (const g of pickedGames) {
+                        const pct = percentOffFromTargetPrice(g, cents)
+                        const next = {
+                          kind: 'price',
+                          cents,
+                          text: formatAmountInput(cents, moneyLocale),
+                          percentOff: pct == null ? '' : String(pct),
+                        }
+                        map[g.appid] = next
+                        setGameTarget(g.appid, next)
+                      }
+                      setTargets(map)
+                      setGameTargetsCache(map)
+                    }}
+                  >
+                    Apply this price
+                  </button>
+                </div>
+                <p className="CC__spt-choices-or CC__spt-bulk__or">or</p>
+                <div className="CC__spt-bulk__row">
+                  <div className="CC__spt-pct">
+                    <input
+                      className="CC__input CC__spt-inline CC__spt-inline--pct"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      aria-label="Percent off to apply to all games"
+                      value={bulkPct}
+                      onChange={(e) => {
+                        const pct = sanitizePercentOff(e.target.value)
+                        setBulkPct(pct)
+                        const sample = pickedGames.find((g) => (g.initial_cents ?? g.final_cents) > 0)
+                        const cents = centsFromPercentOff(sample, pct)
+                        if (cents !== '') setBulkPrice(formatAmountInput(cents, moneyLocale))
+                      }}
+                    />
+                    <span className="CC__spt-pct-suffix">% off</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="CC__btn CC__btn--outline CC__spt-bulk__btn"
+                    onClick={() => {
+                      const pct = sanitizePercentOff(bulkPct)
+                      if (pct === '') return
+                      const map = { ...targets }
+                      for (const g of pickedGames) {
+                        const cents = centsFromPercentOff(g, pct)
+                        const next = {
+                          kind: 'price',
+                          cents,
+                          text: cents === '' ? '' : formatAmountInput(cents, moneyLocale),
+                          percentOff: pct,
+                        }
+                        map[g.appid] = next
+                        setGameTarget(g.appid, next)
+                      }
+                      setTargets(map)
+                      setGameTargetsCache(map)
+                    }}
+                  >
+                    Apply this % off
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : null}
           <ul className="CC__spt-wish-price-list">
             {pickedGames.map((g) => (
               <li key={g.appid} className="CC__spt-wish-price-row">
@@ -552,7 +696,7 @@ export default function AlertForm() {
                   <div className="CC__spt-wish-target-copy">
                     <strong>{g.name}</strong>
                     <small>
-                      Now {g.is_free ? 'Free' : formatMoney(g.final_cents, currency, moneyLocale)}
+                      Now {formatMoney(g.final_cents, currency, moneyLocale)}
                       {g.discount_percent ? ` · ${g.discount_percent}% off` : ''}
                     </small>
                   </div>
@@ -577,6 +721,7 @@ export default function AlertForm() {
           <button
             type="button"
             className="CC__btn CC__btn--primary"
+            disabled={!pickedGames.length}
             onClick={() => {
               setWishStep(4)
               setStatus(null)
@@ -584,6 +729,32 @@ export default function AlertForm() {
           >
             Add email
           </button>
+          {freeModalOpen ? (
+            <div className="CC__spt-free-modal" role="dialog" aria-modal="true" aria-labelledby="spt-free-title">
+              <button
+                type="button"
+                className="CC__spt-free-modal__backdrop"
+                aria-label="Close"
+                onClick={() => setFreeModalOpen(false)}
+              />
+              <div className="CC__spt-free-modal__panel CC__card">
+                <h3 id="spt-free-title">Free games skipped</h3>
+                <p>
+                  {skippedFree.length === 1
+                    ? 'This title is already free, so it was not added to the price list.'
+                    : 'These titles are already free, so they were not added to the price list.'}
+                </p>
+                <ul className="CC__spt-free-modal__list">
+                  {skippedFree.map((g) => (
+                    <li key={g.appid}>{g.name}</li>
+                  ))}
+                </ul>
+                <button type="button" className="CC__btn CC__btn--primary" onClick={() => setFreeModalOpen(false)}>
+                  Close
+                </button>
+              </div>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -619,10 +790,10 @@ export default function AlertForm() {
         </div>
       ) : null}
 
-      {mode === 'search' && game ? (
+      {mode === 'search' && searchGame ? (
         <div className="CC__spt-setup">
           <GamePriceFields
-            game={game}
+            game={searchGame}
             cc={cc}
             name="spt-kind"
             value={{
@@ -635,7 +806,8 @@ export default function AlertForm() {
               setKind('price')
               setPriceText(next.text ?? priceText)
               setPriceCents(next.cents ?? priceCents)
-              if (game?.appid) setGameTarget(game.appid, next)
+              setPercentOff(next.percentOff ?? percentOff)
+              if (searchGame?.appid) setGameTarget(searchGame.appid, next)
             }}
           />
           <p className="CC__spt-result" aria-live="polite">

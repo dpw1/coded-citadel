@@ -4,6 +4,8 @@ import { jsonResponse } from './cors'
 import { sb } from './supabase'
 import { getPrice } from './steam/client'
 import { describeCondition, sendConfirmEmail, sendManageLinkEmail } from './email'
+import { effectivePlan, gameCapFor, wouldExceedGameCap } from './entitlements'
+import { bindLicenseKey } from './stripe'
 
 const DISPOSABLE = new Set([
   'mailinator.com',
@@ -84,6 +86,8 @@ type SubRow = {
   verified_at: string | null
   manage_token: string
   unsubscribed_at: string | null
+  plan?: string | null
+  plan_until?: string | null
 }
 
 async function getOrCreateSubscriber(env: Env, email: string, source: string): Promise<SubRow> {
@@ -99,8 +103,6 @@ async function getOrCreateSubscriber(env: Env, email: string, source: string): P
   })) as SubRow[]
   return created[0]
 }
-
-const FREE_ALERT_CAP = 3
 
 async function isWhitelisted(env: Env, email: string) {
   try {
@@ -171,6 +173,7 @@ export async function handleCreateAlert(request: Request, env: Env, origin: stri
     turnstileToken?: string
     replace?: boolean
     source?: string
+    license_key?: string
   }
   const email = String(body.email || '').trim().toLowerCase()
   if (invalidEmail(email)) {
@@ -209,19 +212,29 @@ export async function handleCreateAlert(request: Request, env: Env, origin: stri
     )
   }
   await upsertApp(env, quote)
+  const licenseKey = String(body.license_key || '').trim()
+  if (licenseKey) {
+    await bindLicenseKey(env, { licenseKey, email })
+  }
   const sub = await getOrCreateSubscriber(env, email, body.source || 'website')
   if (sub.unsubscribed_at) {
     return jsonResponse({ ok: true, message: NEUTRAL_CREATE }, 200, origin)
   }
   const live = await liveAlertsFor(env, sub.id)
   const unlimited = await isWhitelisted(env, email)
-  if (!unlimited && live.length >= FREE_ALERT_CAP) {
+  const plan = effectivePlan(sub)
+  const cap = gameCapFor(plan, unlimited)
+  if (wouldExceedGameCap(live, appid, cap)) {
     return jsonResponse(
       {
         occupied: true,
-        cap: FREE_ALERT_CAP,
+        cap,
+        plan,
         current: live[0],
-        message: `You’re watching ${FREE_ALERT_CAP} games already. Delete one from My alerts to add another.`,
+        message:
+          plan === 'basic'
+            ? `Basic watches ${cap} game. Delete one from My alerts or upgrade to watch more.`
+            : `You’re watching ${cap} games already. Delete one from My alerts or upgrade.`,
       },
       200,
       origin,
@@ -388,11 +401,17 @@ export async function handleRearm(id: string, url: URL, env: Env, origin: string
   if (!sub) return jsonResponse({ error: 'Invalid link' }, 404, origin)
   const live = await liveAlertsFor(env, sub.id)
   const unlimited = await isWhitelisted(env, sub.email)
-  if (!unlimited && live.length >= FREE_ALERT_CAP && !live.some((a) => a.id === id)) {
+  const plan = effectivePlan(sub)
+  const cap = gameCapFor(plan, unlimited)
+  const existing = live.find((a) => a.id === id)
+  const appid = existing?.appid ?? 0
+  if (wouldExceedGameCap(live.filter((a) => a.id !== id), appid, cap)) {
     return jsonResponse(
       {
         occupied: true,
-        message: `You’re watching ${FREE_ALERT_CAP} games already. Delete one first.`,
+        cap,
+        plan,
+        message: `You’re watching ${cap} games already. Delete one first or upgrade.`,
       },
       200,
       origin,

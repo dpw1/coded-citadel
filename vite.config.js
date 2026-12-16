@@ -77,6 +77,8 @@ function getPrerenderRoutes() {
     '/image-search',
     '/tools',
     '/tools/steam-price-tracker',
+    '/tools/steam-price-tracker/thanks',
+    '/tools/steam-price-tracker/license',
     '/privacy-policy/steam-price-tracker',
     '/scripts',
     ...(apps || []).map((app) => `/apps/${app.slug}`),

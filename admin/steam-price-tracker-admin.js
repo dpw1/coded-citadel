@@ -144,8 +144,15 @@
       body.innerHTML = `<ul class="admin__spt-games-list">${rows
         .map((row) => {
           const name = row.apps?.name || `App ${row.appid}`
+          const appid = row.appid
+          const steamUrl = appid
+            ? `https://store.steampowered.com/app/${encodeURIComponent(String(appid))}/`
+            : ''
+          const title = steamUrl
+            ? `<a class="admin__spt-games-list__name" href="${escapeHtml(steamUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>`
+            : `<strong>${escapeHtml(name)}</strong>`
           return `<li>
-            <strong>${escapeHtml(name)}</strong>
+            ${title}
             <span>${escapeHtml(condition(row))} · ${escapeHtml(row.status)}</span>
             <span>${escapeHtml(row.currency || '—')} · ${escapeHtml(formatPrice(row.last_checked_cents, row.currency))}</span>
             <span>${escapeHtml(timeAgo(row.last_checked_at))}</span>

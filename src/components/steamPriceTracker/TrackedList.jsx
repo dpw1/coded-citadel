@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import {
   currencyForCountry,
-  formatWholeUnits,
+  formatAmountInput,
   formatMoney,
   localeForCountry,
-  sanitizeWholeUnits,
-  wholeUnitsToCents,
+  parseAmountToCents,
+  sanitizeAmountInput,
 } from '../../lib/steamPriceTrackerApi'
 
 function statusLabel(status) {
@@ -25,7 +25,11 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
     if (!alert) return
     setEditing(alert.id)
     const isPrice = alert.kind !== 'discount'
-    setDraft(isPrice ? formatWholeUnits(alert.threshold_cents) : String(alert.threshold_percent ?? ''))
+    setDraft(
+      isPrice
+        ? formatAmountInput(alert.threshold_cents, localeForCountry(alert.country_code))
+        : String(alert.threshold_percent ?? ''),
+    )
   }, [initialEdit, alerts])
 
   if (loading) {
@@ -65,7 +69,7 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
         const isEdit = editing === alert.id
         const isPrice = alert.kind !== 'discount'
         const currentVal = isPrice
-          ? formatWholeUnits(alert.threshold_cents)
+          ? formatAmountInput(alert.threshold_cents, locale)
           : String(alert.threshold_percent ?? '')
         return (
           <li key={alert.id} className="CC__spt-row">
@@ -85,7 +89,9 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
                   className="CC__spt-edit"
                   onSubmit={(e) => {
                     e.preventDefault()
-                    const cents = isPrice ? Number(wholeUnitsToCents(draft)) : Number.parseFloat(draft)
+                    const cents = isPrice
+                      ? Number(parseAmountToCents(draft, locale))
+                      : Number.parseFloat(draft)
                     if (!Number.isFinite(cents) || cents < 0) return
                     void onUpdate(alert.id, {
                       kind: isPrice ? 'price' : 'discount',
@@ -97,10 +103,10 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
                     {isPrice ? `Target (${currency})` : 'Percent off'}
                     <input
                       className="CC__input"
-                      inputMode={isPrice ? 'numeric' : 'decimal'}
+                      inputMode="decimal"
                       value={draft}
                       onChange={(e) =>
-                        setDraft(isPrice ? sanitizeWholeUnits(e.target.value) : e.target.value)
+                        setDraft(isPrice ? sanitizeAmountInput(e.target.value, locale) : e.target.value)
                       }
                       autoFocus
                     />

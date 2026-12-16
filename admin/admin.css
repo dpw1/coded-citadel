@@ -3428,3 +3428,24 @@ code {
   border-bottom: 0;
   padding-bottom: 0;
 }
+
+.admin__spt-games-list__name {
+  font-weight: 600;
+  color: var(--CC__color-accent);
+  text-decoration: none;
+}
+
+.admin__spt-games-list__name:hover {
+  text-decoration: underline;
+}
+
+#spt-games-modal .admin__modal-dialog {
+  height: min(72vh, 640px);
+  max-height: min(72vh, 640px);
+}
+
+#spt-games-modal .admin__modal-body {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+}

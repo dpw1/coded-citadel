@@ -94,6 +94,14 @@ function AppRoutes() {
         <Route path="/tools" element={<ToolsIndexPage />} />
         <Route path="/tools/steam-price-tracker" element={<SteamPriceTrackerPage view="tool" />} />
         <Route
+          path="/tools/steam-price-tracker/thanks"
+          element={<SteamPriceTrackerPage view="thanks" />}
+        />
+        <Route
+          path="/tools/steam-price-tracker/license"
+          element={<SteamPriceTrackerPage view="license" />}
+        />
+        <Route
           path="/tools/steam-price-tracker/alerts"
           element={<SteamPriceTrackerPage view="alerts" />}
         />

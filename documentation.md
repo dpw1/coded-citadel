@@ -43,6 +43,8 @@ Defined in `src/App.jsx`:
 | `/tools` | Web tools index | `ToolsIndexPage.jsx` |
 | `/tools/steam-price-tracker` | Steam price alerts | SaaS UI → Cloudflare Worker API (see **Steam Price Tracker** below) |
 | `/tools/steam-price-tracker/alerts` | Manage alerts | Email magic link + `localStorage` manage token / email |
+| `/tools/steam-price-tracker/license` | My license | Stored `SPT-…` key, redeem, buy Plus/Pro when none on this browser |
+| `/tools/steam-price-tracker/thanks` | Post-checkout | Shows license key after Stripe; links back to tracker |
 | `/tools/steam-price-tracker/confirmed` | Post–confirm email | Redirect target from Worker `/v1/confirm` |
 | `/my-alerts` | Redirect | → `/tools/steam-price-tracker/alerts` |
 | `/contact`, `/affiliate`, `/links`, `/guides`, `/image-search` | Marketing | See **Link-in-bio** and **Image search** below |
@@ -371,14 +373,16 @@ Website SaaS (no Chrome extension in this repo). Users pick a Steam game, set a 
 
 ### Product rules (current)
 
-- **Multiple alerts per email:** Same game can have **more than one** live alert (different targets). Free accounts: up to **3** live alerts (`pending` + `active`). **`tracker_whitelist`** emails are **Pro Users** (unlimited live alerts; seed: `possesswithin@gmail.com`).
-- **Default price target:** 50% of the current Steam price, rounded to **whole currency units** (cents always `00`). Display uses the region decimal mark (BRL `44,00`, USD `44.00`).
+- **Multiple alerts per email:** Same game can have **more than one** live alert (different targets). Caps are **unique live games** (`pending` + `active` appids): **Basic 1**, **Plus 50**, **Pro 1000**. Extra alerts on a game you already watch do not consume another slot. **`tracker_whitelist`** emails are **Pro Users** (unlimited live games; seed: `possesswithin@gmail.com`). Paid plan is stored on `subscribers.plan` / `plan_until` (Stripe webhook).
+- **Default price target:** 50% of the current Steam price, rounded to the nearest **cent**. Users can type any money amount (e.g. `83.44`). Display uses the region decimal mark (BRL `83,44`, USD `83.44`). API thresholds stay in **cents**.
 - **Free = 0:** A **price** alert fires when `final_cents <= threshold`. If Steam reports the game as free / `$0`, that is **0 cents**, so a “notify at $5” alert **does** email. If Steam omits a price (`final_cents` is `null`), we **do not** notify. Creating an alert when the game is already at/below target is rejected (`alreadyAtTarget`).
 - **Edit:** My alerts → **Edit** → `PATCH /v1/alerts/:id?token=` with `{ kind, threshold }` (price threshold in **cents** in API).
 - **One email per subscriber** can still only have one **active** slot in the old schema; existing DBs must run **`supabase/steam-price-tracker-migrate-multi.sql`** (drops one-alert-per-subscriber index + unique on game/kind).
 - **Confirm / manage emails:** Worker uses the **request Origin** when it is `localhost` / `127.0.0.1` (any port) so local testing links land on Vite. Production stays `SITE_ORIGIN_STEAM_PRICE_TRACKER` (`https://codedcitadel.com`). Confirm URLs include `&site=`; `handleConfirm` validates that origin (open-redirect safe). Cron / triggered emails always use production.
 - **Manage:** `GET /v1/alerts?token=` lists alerts and attaches matching **`app_prices`** (currency, current price). UI formats money from `app_prices.currency` or `currencyForCountry(country_code)` - never assume USD. Game titles on `/alerts` link to SteamDB (`https://steamdb.info/app/{id}/`).
-- **Session-ish email:** Create-alert and list-alerts store the address in `localStorage` (`steamPriceTrackerEmail`). Tracker **My alerts** shows it; `/alerts` title is **Steam Price Tracker** with subtitle “View alerts you added to the email ‘…’”.
+- **Session-ish email:** Create-alert and list-alerts store the address in `localStorage` (`steamPriceTrackerEmail`). Tracker hero **Profile** menu (`SptAccountMenu.jsx`) shows **Profile (Free / Plus / Pro)** plus **My alerts**, **My license**, **Billing** when paid via Stripe (`canManageBilling`), **Add email** when no email is saved (scrolls to `#spt-form`), and **Logout** when an email is saved (clears alert email + manage token + `sptEntitlement` cache, not Stripe license keys on this browser).
+- **Plan badge (no password login):** When an alert email is stored, the UI calls Worker **`POST /v1/entitlement`** (whitelist **Pro Users**, `subscribers.plan`, or Stripe grants by email). Result is cached in **`localStorage`** key **`sptEntitlement`** for **24 hours**. Cache is cleared on successful license redeem, checkout fulfill, or license sync that updates the grant; then entitlement is refreshed immediately. Profile label merges this with the local Stripe grant (`sptBillingGrant`).
+- **Search vs wishlist:** Picked game state is separate (`searchGame` vs wishlist flow) so switching tabs does not leak the other mode’s selection.
 
 ### Public UI notes (agents)
 
@@ -404,21 +408,37 @@ Marketing blocks sit **below** `AlertForm` in `SteamPriceTrackerPage.jsx`. They 
 
 | Card title | Subtitle |
 |------------|----------|
-| Select your Steam game | Search by name or paste a Steam URL to start tracking. |
+| Select your Steam game | Search by name or paste your Steam's wishlist to start tracking. |
 | No account or login | Add your email only. We never ask you to create an account. |
 | Relax until it drops | We’ll email you when it hits your price or lower. |
 
-**Pricing tiers** - data in **`SPT_PLANS`** constant in `SteamPriceTrackerPage.jsx` (edit there for copy or amounts). `yearlyDiscountPercent()` rounds save % vs 12× monthly for paid tiers.
+**Pricing tiers** - data in **`src/components/steamPriceTracker/sptPlans.js`** (`SPT_PLANS`, `formatUsd`, `planCheckoutAmount`, `yearlyDiscountPercent`, `maxYearlySavePercent`). Import from there in `SteamPriceTrackerPage.jsx` and billing UI.
 
 | Tier | Games | Monthly | Yearly | Save % (yearly) |
 |------|-------|---------|--------|-----------------|
 | Basic | 1 | Free | Free | - |
 | Plus | 50 | $2.99 | $19.99 | 44% |
-| Pro | 1000 | $4.99 | $24.99 | 58% |
+| Pro | 1000 | $3.99 | $24.99 | 48% |
 
-**Checkout:** Pricing is **display only** today. There is no Stripe or plan upgrade in this repo yet. **Get started** does not change entitlements.
+**Checkout UI (shared modal shell):**
 
-**Enforcement vs landing:** The landing page describes planned caps (1 / 50 / 1000 games). The Worker still enforces **Product rules** above (e.g. up to **3** live alerts per free email, **`tracker_whitelist`** for elevated access). When subscriptions ship, align `SPT_PLANS`, Worker limits, and admin **Pro Users** together.
+| Piece | File | Role |
+|-------|------|------|
+| Modal shell | `SptModal.jsx` | Backdrop, panel, close **×** (always enabled on checkout) |
+| Checkout flow | `SptCheckoutModal.jsx` | Steps, CTA, license redeem |
+| Plan picker | `SptPlansPickerModal.jsx` | **Choose a plan** on `/license` |
+| State + Stripe calls | `useSptCheckout.js` | `openPlan`, `handleStartCheckout`, polling |
+| Styles | `SteamPriceTrackerPage.css` | **`.CC__spt-checkout*`** (`z-index: 5000`) |
+
+**Subscribe flow:** **Subscribe** only opens the modal (no new tab yet). User sees two steps: (1) Proceed to the checkout, (2) Once it's completed, paste the license key below. Primary CTA **`Checkout $X.XX USD / year`** (or `/ month` from landing billing toggle). Subline: **No login | Safe checkout via Stripe**. If no alert email is stored, collect **receipt email** first (can differ from alert email). **Checkout** calls `POST /stripe/checkout-create`, tries to open Stripe in a new tab, then shows a **disabled CTA with inline spinner** while **`checkout-fulfill`** / **`license-sync`** polling runs until Plus/Pro unlocks. **SPT-** redeem in the same modal is always available. Close **×** is never disabled.
+
+**Stripe backend:** No-login Checkout (`device_id` + `SPT-<uuid>` license key in session metadata). Paid access is the **license key**, not Stripe receipt email matching alert email. `POST /stripe/license-sync` attaches Plus/Pro to the alert email when provided. Post-pay redirect: **`/tools/steam-price-tracker/thanks?session_id=`** (copy key). Other devices / cleared storage: **`/tools/steam-price-tracker/license`**.
+
+**My license (`LicenseMain`):** Shows stored key when present. **Buy a license** opens **`SptPlansPickerModal`**; choosing a plan opens the same **`SptCheckoutModal`** via **`useSptCheckout`** (`renderSptCheckoutModal` in `SteamPriceTrackerPage.jsx`).
+
+**Billing client (tracker routes only):** `src/lib/steamPriceTrackerBilling.js` is dynamically imported from `SteamPriceTrackerPage.jsx` (landing, thanks, license) so `localStorage` billing keys stay off other site routes. Keys: `sptBillingDeviceId`, `sptBillingGrant`, `sptBillingLicenseKey`, **`sptEntitlement`** (24h email plan cache). **`src/lib/sptAccountView.js`** merges Stripe grant + entitlement for pricing CTAs: current paid plan shows **Manage billing** or **Current plan** (whitelist Pro without Stripe); lower tiers show **Included**; upgrades show **Subscribe** / **Upgrade**. Stripe portal: `POST /stripe/portal` (see Cloudflare billing boilerplate for Customer portal setup).
+
+**Enforcement:** Worker caps match **SPT_PLANS** (1 / 50 / 1000 unique games). **`tracker_whitelist`** still bypasses the cap. Apply **`supabase/steam-price-tracker-migrate-stripe.sql`** before taking payments.
 
 ### Wishlist import (public UI)
 
@@ -430,7 +450,7 @@ Implemented in **`AlertForm.jsx`** with **`WishlistStepper.jsx`**, **`WishlistIm
 |------|--------|-----|
 | 1 | Load wishlist | Paste URL + region + **Load**. How-to: link opens modal; image **`public/steam-price-tracker/wishlist-share-guide.jpg`**. Step 1 content wrapped in **`.CC__spt-process`**. **Back to search** returns to Search tab. |
 | 2 | Select games | Grid: **4 columns** (desktop), **20 per page**, search-in-list filter. Toolbar: **Select all (N)** / **Unselect all (N)** for the current page (`N = visible count`). Primary: **Define the price for 1 game** / **Define prices for N games**. **Return** goes to step 1 (keeps loaded list). |
-| 3 | Set prices | Header **`.CC__spt-picked-copy`**: title + subtitle (“We'll email you when a game hits the price you choose - or goes lower.”). One row per game: art + name + current price, then target price + **(N% off)**. Region picker in header. **Add email** advances to step 4 (no submit yet). |
+| 3 | Set prices | Header **`.CC__spt-picked-copy`**: title + subtitle (“We'll email you when a game hits the price you choose - or goes lower.”). **Free games** (`isFreeGame` in `steamPriceTrackerApi.js`) are dropped from the paid list; UI shows “adding price to N games” and an optional modal listing skipped free titles. **Bulk** block (`.CC__spt-bulk`): one price or % off applied to all paid games. One row per paid game: art + name + current price, then target price + **(N% off)** synced via **`GamePriceFields.jsx`** (`formatAmountInput` / locale decimals). Region picker in header; EUR uses **European Union** flag (`eu`), not Germany. **Add email** advances to step 4 (no submit yet). |
 | 4 | Add email | Email field, privacy note, Turnstile, submit **Watch 1 game** / **Watch N games**. Form submit only runs on this step for wishlist mode. |
 
 **Alerts created from wishlist** use `kind: 'price'` only; per-game thresholds come from step 3 (`targets` keyed by `appid`).
@@ -456,6 +476,9 @@ Deploy Worker after wishlist route changes: `cd workers/steam-price-tracker-api 
 |--------|------|------|
 | GET | `/v1/search`, `/v1/price`, `/v1/resolve`, `/v1/wishlist`, `/v1/low`, `/v1/health` | Public (+ CORS) |
 | POST | `/v1/alerts` | Turnstile when secret set |
+| POST | `/v1/entitlement` | Public (CORS); body `{ email }` - plan for Profile / pricing (no Supabase in browser) |
+| POST | `/stripe/checkout-create`, `/stripe/checkout-fulfill`, `/stripe/license-sync`, `/stripe/portal` | Public (CORS); no login |
+| POST | `/stripe/webhook` | Stripe signature |
 | PATCH | `/v1/alerts/:id?token=` | Manage token |
 | DELETE | `/v1/alerts/:id?token=` | Manage token |
 | POST | `/v1/alerts/:id/rearm?token=` | Manage token |
@@ -474,12 +497,17 @@ Deploy Worker: `cd workers/steam-price-tracker-api && npx wrangler deploy`. Secr
 
 - `VITE_STEAM_PRICE_TRACKER_API_URL` - Worker URL (required for search/alerts in dev and build)
 - `VITE_TURNSTILE_SITE_KEY_STEAM_PRICE_TRACKER` - public Turnstile sitekey
+- `VITE_STRIPE_TEST_MODE_STEAM_PRICE_TRACKER` - `true` in local `.env` for Stripe test Checkout; omit or `false` on the production Pages build
 
-**GitHub Actions** (`.github/workflows/deploy.yml`): same two as repository secrets for Pages build. Worker secrets stay on Wrangler only - never commit service role, Resend, or Turnstile **secret**.
+**GitHub Actions** (`.github/workflows/deploy.yml`): repository secrets for Pages build: `VITE_STEAM_PRICE_TRACKER_API_URL`, `VITE_TURNSTILE_SITE_KEY_STEAM_PRICE_TRACKER`, `VITE_STRIPE_TEST_MODE_STEAM_PRICE_TRACKER` (optional; omit or `false` for production). **Do not** put Stripe secret keys or price IDs in repo `.env` - those are Worker-only (see below).
+
+**Worker secrets (production):** `wrangler secret put` from `workers/steam-price-tracker-api/` (Stripe keys, price IDs, Supabase service role, Resend, Turnstile secret, etc.). **Never** commit **`workers/steam-price-tracker-api/.dev.vars`** (gitignored). Copy from **`.dev.vars.example`**. Local Worker: `npm run dev` in that folder loads `.dev.vars` automatically.
 
 ### Local dev
 
 - `npm run dev` - Vite (5173/5174/…). Worker CORS allows any `localhost` / `127.0.0.1` port.
+- For real checkout against your machine: run **`wrangler dev`** in `workers/steam-price-tracker-api` and set `VITE_STEAM_PRICE_TRACKER_API_URL=http://127.0.0.1:8787` (or deployed Worker URL).
+- Run **`supabase/steam-price-tracker-migrate-stripe.sql`** on the SPT Supabase project before checkout create (needs `spt_stripe_license_pending` and related tables).
 - Request a **new** manage/confirm email **from localhost** so the link uses that origin. Old emails still point at production (`localStorage` is per-origin).
 - Without `VITE_STEAM_PRICE_TRACKER_API_URL`, game search falls back to Vite middleware **`/__spt/search`** (`vite.config.js` → Steam storesearch).
 - Turnstile uses **explicit** render in `AlertForm.jsx` after a game is selected (search) or on wishlist **step 4** (email).
@@ -489,7 +517,7 @@ Deploy Worker: `cd workers/steam-price-tracker-api && npx wrangler deploy`. Secr
 
 Open `admin/index.html#/steam-price-tracker/alerts`. Subtabs: **Alerts**, **Pro Users** (`#/steam-price-tracker/pro-users`; old `#/.../whitelist` still works). No Health/Funnel tabs.
 
-**Alerts table:** email, **Pro user?** (yes/no from `tracker_whitelist`), games (**View all** modal if more than one), ccy, last checked (`app_prices.checked_at` as “X hours ago”), last checked price. **Pro Users** tab is whitelist CRUD (API still `/v1/admin/whitelist`).
+**Alerts table:** email, **Pro user?** (yes/no from `tracker_whitelist`), games (**View all** modal if more than one; game names link to `store.steampowered.com/app/{appid}/`), ccy, last checked (`app_prices.checked_at` as “X hours ago”), last checked price. Games modal: fixed height with scroll. **Pro Users** tab is whitelist CRUD (API still `/v1/admin/whitelist`).
 
 Panel shows Worker + Supabase URLs from **`spt-admin-config.js`** (Worker also from `/v1/health` `supabaseHost`). Defaults: `https://steam-price-tracker-api.codedcitadel-51b.workers.dev` and `https://wpvxyhunvssfgnqxquyb.supabase.co`.
 
@@ -504,7 +532,11 @@ Panel shows Worker + Supabase URLs from **`spt-admin-config.js`** (Worker also f
 | Home card | `src/data/home-tools.json` |
 | Header nav | `SiteHeader.jsx` → Tools dropdown |
 | Wishlist import UI | `WishlistImport.jsx`, `WishlistStepper.jsx`, `GamePriceFields.jsx`; styles in `SteamPriceTrackerPage.css` (`.CC__spt-steps`, `.CC__spt-wish-*`) |
-| Tracker landing (how / pricing) | `SteamPriceTrackerPage.jsx` (`ToolMain`, `SPT_PLANS`); `SteamPriceTrackerPage.css` (`.CC__spt-how`, `.CC__spt-plans`); art `public/steam-price-tracker/how-*.jpg` |
+| Plan prices + display helpers | `src/components/steamPriceTracker/sptPlans.js` |
+| Modal shell + checkout | `SptModal.jsx`, `SptCheckoutModal.jsx`, `SptPlansPickerModal.jsx`, `useSptCheckout.js` |
+| Tracker landing (how / pricing) | `SteamPriceTrackerPage.jsx` (`ToolMain`, `BillingSwitch`, `PaidPlanCards`); `SteamPriceTrackerPage.css` (`.CC__spt-how`, `.CC__spt-plans`, `.CC__spt-checkout`); art `public/steam-price-tracker/how-*.jpg` |
+| My license + buy flow | `SteamPriceTrackerPage.jsx` (`LicenseMain`, `renderSptCheckoutModal`); Profile → `SptAccountMenu.jsx` |
+| Stripe billing client | `steamPriceTrackerBilling.js`; Worker `workers/steam-price-tracker-api/src/stripe.ts`; migration `supabase/steam-price-tracker-migrate-stripe.sql` |
 | Wishlist API + dev proxy | `workers/.../wishlist.ts`, `urls.ts`; `spt-wishlist-proxy.mjs`; `fetchWishlist` in `steamPriceTrackerApi.js` |
 
 ---
@@ -604,6 +636,6 @@ Site is static output from Vite (`dist/`). `publish-to-github.bat` runs `npm run
 - [ ] Extension card or landing tagline/title → **`appTagline()`** / **`appFilterLabel()`**; fix English in `apps.json` or `apps-custom-data.json` after scrape if needed.
 - [ ] Extension page copy (long body) → often `apps.json` or store scrape + `sync-apps-custom-data`.
 - [ ] SEO / blog writing task → open **`back-end/seo-documentation.md`** and **`back-end/writing-style.md`**.
-- [ ] Steam Price Tracker UI → `src/components/steamPriceTracker/`, `SteamPriceTrackerPage.jsx`; shared top pad **`.CC__spt-shell`**; tracker landing **how-it-works** + **pricing** (`SPT_PLANS`, `#spt-form`); API → `steamPriceTrackerApi.js`; never expose Supabase anon to the browser for this tool.
-- [ ] Steam Price Tracker Worker / secrets / schema → **`workers/steam-price-tracker-api/`**, **`supabase/README-steam-price-tracker.md`**; existing DB multi-alert → **`supabase/steam-price-tracker-migrate-multi.sql`**. Local magic links need a request from localhost after deploy.
+- [ ] Steam Price Tracker UI → `src/components/steamPriceTracker/` (including **`sptPlans.js`**, **`SptModal`**, **`SptCheckoutModal`**, **`useSptCheckout`**), `SteamPriceTrackerPage.jsx`; shared top pad **`.CC__spt-shell`**; landing **how-it-works** + **pricing** (`#spt-form`); checkout modal CTA **`Checkout … USD / …`**; API → `steamPriceTrackerApi.js`; never expose Supabase anon to the browser for this tool.
+- [ ] Steam Price Tracker Worker / secrets / schema → **`workers/steam-price-tracker-api/`**, **`.dev.vars`** (local) or **`wrangler secret put`** (prod), **`supabase/README-steam-price-tracker.md`**; Stripe tables → **`supabase/steam-price-tracker-migrate-stripe.sql`**; multi-alert → **`steam-price-tracker-migrate-multi.sql`**. Local magic links need a request from localhost after deploy.
 - [ ] Steam Price Tracker admin → `admin/steam-price-tracker-admin.js`; Worker + Supabase URLs in `spt-admin-config.js`; put `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` in gitignored `admin/spt-admin-secrets.local.js` (copy from `spt-admin-secrets.local.example.js`) so it never expires.

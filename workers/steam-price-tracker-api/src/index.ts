@@ -15,6 +15,14 @@ import { handleAdmin } from './admin'
 import { runCron } from './cron'
 import { cachedJson, getPrice, getSteamTwoYearLow, resolveQuery, searchStore } from './steam/client'
 import { fetchWishlist } from './steam/wishlist'
+import { handleEntitlement } from './entitlement-route'
+import {
+  handleStripeCheckoutCreate,
+  handleStripeCheckoutFulfill,
+  handleStripeLicenseSync,
+  handleStripePortal,
+  handleStripeWebhook,
+} from './stripe'
 
 function ccFrom(request: Request, url: URL) {
   const q = url.searchParams.get('cc')
@@ -119,6 +127,9 @@ export default {
       if (path === '/v1/manage-link' && request.method === 'POST') {
         return handleManageLink(request, env, origin)
       }
+      if (path === '/v1/entitlement' && request.method === 'POST') {
+        return handleEntitlement(request, env, origin)
+      }
       if (path === '/v1/alerts/resend' && request.method === 'POST') {
         return handleResend(request, env, origin)
       }
@@ -138,6 +149,39 @@ export default {
       }
       if (path === '/v1/unsubscribe' && request.method === 'GET') {
         return handleUnsubscribe(url, env)
+      }
+      if (path === '/stripe/checkout-create' && request.method === 'POST') {
+        try {
+          return await handleStripeCheckoutCreate(request, env, origin)
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : String(err)
+          console.log('[spt] stripe checkout-create', detail)
+          return jsonResponse({ ok: false, error: detail }, 500, origin)
+        }
+      }
+      if (path === '/stripe/checkout-fulfill' && request.method === 'POST') {
+        try {
+          return await handleStripeCheckoutFulfill(request, env, origin)
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : String(err)
+          console.log('[spt] stripe fulfill', detail)
+          return jsonResponse({ ok: false, error: detail }, 500, origin)
+        }
+      }
+      if (path === '/stripe/license-sync' && request.method === 'POST') {
+        return handleStripeLicenseSync(request, env, origin)
+      }
+      if (path === '/stripe/portal' && request.method === 'POST') {
+        try {
+          return await handleStripePortal(request, env, origin)
+        } catch (err) {
+          const detail = err instanceof Error ? err.message : String(err)
+          console.log('[spt] stripe portal', detail)
+          return jsonResponse({ ok: false, error: detail }, 500, origin)
+        }
+      }
+      if (path === '/stripe/webhook' && request.method === 'POST') {
+        return handleStripeWebhook(request, env, origin)
       }
       if (path.startsWith('/v1/admin')) {
         return handleAdmin(request, env, origin, path)

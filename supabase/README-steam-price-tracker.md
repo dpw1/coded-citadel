@@ -33,7 +33,26 @@ ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER=
 # Static secret (not a JWT). Put the same value in gitignored admin/spt-admin-secrets.local.js
 # so the file:// admin panel does not depend on sessionStorage.
 ITAD_API_KEY_STEAM_PRICE_TRACKER=
+STRIPE_TEST_MODE=true
+STRIPE_SECRET_KEY_TEST=
+STRIPE_SECRET_KEY_LIVE=
+STRIPE_WEBHOOK_SECRET_TEST=
+STRIPE_WEBHOOK_SECRET_LIVE=
+STRIPE_PRICE_ID_PLUS_MONTHLY_TEST=
+STRIPE_PRICE_ID_PLUS_YEARLY_TEST=
+STRIPE_PRICE_ID_PRO_MONTHLY_TEST=
+STRIPE_PRICE_ID_PRO_YEARLY_TEST=
+STRIPE_PRICE_ID_PLUS_MONTHLY=
+STRIPE_PRICE_ID_PLUS_YEARLY=
+STRIPE_PRICE_ID_PRO_MONTHLY=
+STRIPE_PRICE_ID_PRO_YEARLY=
 ```
+
+Subscriptions: run [`steam-price-tracker-migrate-stripe.sql`](./steam-price-tracker-migrate-stripe.sql), then `wrangler secret put` the Stripe keys. Webhook URL:
+
+`https://steam-price-tracker-api.codedcitadel-51b.workers.dev/stripe/webhook`
+
+Success returns to `/tools/steam-price-tracker?session_id=…` (not `/success`) so billing localStorage stays on that route.
 
 `FROM_EMAIL` and origins are in `wrangler.toml` vars.
 

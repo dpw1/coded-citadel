@@ -28,7 +28,10 @@ export default function SteamPriceTrackerPrivacyContent() {
         <p>
           Email address, Steam app id, country/currency for the price check, alert thresholds,
           confirmation tokens, and operational logs (for example whether a price check succeeded).
-          Cloudflare may see your IP for abuse control and Turnstile bot checks on the website form.
+          If you subscribe, Stripe also receives the email and payment details you enter on Checkout.
+          This site stores a billing device id and license grant in the browser only on the Steam
+          Price Tracker pages. Cloudflare may see your IP for abuse control and Turnstile bot checks
+          on the website form.
         </p>
       </section>
       <section>
@@ -51,8 +54,8 @@ export default function SteamPriceTrackerPrivacyContent() {
         <h2>5. Processors</h2>
         <p>
           Hosting and the API run on Cloudflare. Data is stored in a dedicated Supabase Postgres
-          project. Email is sent through Resend. Steam price data is fetched from public Steam
-          (and optionally IsThereAnyDeal) endpoints.
+          project. Email is sent through Resend. Paid plans are processed by Stripe. Steam price
+          data is fetched from public Steam (and optionally IsThereAnyDeal) endpoints.
         </p>
       </section>
       <section>
