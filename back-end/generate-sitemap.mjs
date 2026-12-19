@@ -8,6 +8,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadDavinciPlugins } from './lib/davinci-plugins.mjs'
 import { loadUserscriptCatalog, SCRIPTS_BASE_PATH } from './lib/userscripts.mjs'
+import { loadPromptCatalog, PROMPTS_BASE_PATH } from './lib/prompts.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -193,6 +194,20 @@ function main() {
       .filter((script) => (script.status || 'live') === 'live')
       .map((script) =>
         urlEntry(`${SITE_URL}${SCRIPTS_BASE_PATH}/${script.slug}`, {
+          changefreq: 'monthly',
+          priority: '0.85',
+          lastmod: defaultLastmod,
+        }),
+      ),
+    urlEntry(`${SITE_URL}${PROMPTS_BASE_PATH}`, {
+      changefreq: 'weekly',
+      priority: '0.8',
+      lastmod: defaultLastmod,
+    }),
+    ...loadPromptCatalog()
+      .filter((prompt) => (prompt.status || 'live') === 'live')
+      .map((prompt) =>
+        urlEntry(`${SITE_URL}${PROMPTS_BASE_PATH}/${prompt.slug}`, {
           changefreq: 'monthly',
           priority: '0.85',
           lastmod: defaultLastmod,

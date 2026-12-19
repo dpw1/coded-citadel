@@ -513,15 +513,25 @@ function AlertsMain() {
 
   useEffect(() => {
     if (!token) return
+    setData(null)
+    setMessage('')
     listAlerts(token)
       .then((next) => {
         setData(next)
         if (next?.email) setStoredEmail(next.email)
       })
-      .catch(() => {
-        setStoredManageToken('')
-        setToken('')
-        setMessage('That link is invalid. Request a new one.')
+      .catch((err) => {
+        const msg = err instanceof Error ? err.message : ''
+        const invalid = /invalid link|missing token/i.test(msg)
+        if (invalid) {
+          setStoredManageToken('')
+          setToken('')
+          setData(null)
+          setMessage('That link is invalid. Request a new one.')
+          return
+        }
+        setData({ alerts: [], email: getStoredEmail() || '' })
+        setMessage(msg || 'Could not load your alerts. Try again in a moment.')
       })
   }, [token])
 

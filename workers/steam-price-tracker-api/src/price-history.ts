@@ -193,7 +193,7 @@ export async function fetchPriceHistoryForAppids(env: Env, appids: number[]): Pr
 
 export function attachPriceHistory<T extends { appid: number; country_code: string }>(
   alerts: T[],
-  historyRows: HistoryPoint[],
+  historyRows: HistoryPoint[] | null | undefined,
 ): Array<
   T & {
     price_history: Array<{
@@ -203,15 +203,18 @@ export function attachPriceHistory<T extends { appid: number; country_code: stri
     }>
   }
 > {
+  const rows = Array.isArray(historyRows) ? historyRows : []
   const byKey = new Map<string, HistoryPoint[]>()
-  for (const row of historyRows) {
-    const key = `${row.appid}:${row.country_code}`
+  for (const row of rows) {
+    const cc = String(row.country_code || '').toUpperCase()
+    const key = `${row.appid}:${cc}`
     const list = byKey.get(key) || []
     list.push(row)
     byKey.set(key, list)
   }
   return alerts.map((alert) => {
-    const points = byKey.get(`${alert.appid}:${alert.country_code}`) || []
+    const cc = String(alert.country_code || '').toUpperCase()
+    const points = byKey.get(`${alert.appid}:${cc}`) || []
     return {
       ...alert,
       price_history: points.map((p) => ({

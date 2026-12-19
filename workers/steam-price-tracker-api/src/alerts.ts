@@ -323,9 +323,22 @@ export async function handleManageLink(request: Request, env: Env, origin: strin
   return jsonResponse({ ok: true, message: NEUTRAL_MANAGE }, 200, origin)
 }
 
+const MANAGE_TOKEN_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+
 export async function handleListAlerts(url: URL, env: Env, origin: string | null) {
+  try {
+    return await listAlertsInner(url, env, origin)
+  } catch (err) {
+    console.log('[spt] list-alerts', err)
+    return jsonResponse({ error: 'Could not load alerts.' }, 500, origin)
+  }
+}
+
+async function listAlertsInner(url: URL, env: Env, origin: string | null) {
   const token = url.searchParams.get('token') || ''
   if (!token) return jsonResponse({ error: 'Missing token' }, 400, origin)
+  if (!MANAGE_TOKEN_RE.test(token)) return jsonResponse({ error: 'Invalid link' }, 404, origin)
   const subs = (await sb(
     env,
     `subscribers?manage_token=eq.${encodeURIComponent(token)}&select=*`,
@@ -358,9 +371,12 @@ export async function handleListAlerts(url: URL, env: Env, origin: string | null
       initial_cents: number | null
       discount_percent: number
     }>
-    const byKey = new Map(prices.map((p) => [`${p.appid}:${p.country_code}`, p]))
+    const byKey = new Map(
+      prices.map((p) => [`${p.appid}:${String(p.country_code || '').toUpperCase()}`, p]),
+    )
     for (const alert of alerts) {
-      alert.app_prices = byKey.get(`${alert.appid}:${alert.country_code}`) || null
+      const cc = String(alert.country_code || '').toUpperCase()
+      alert.app_prices = byKey.get(`${alert.appid}:${cc}`) || null
     }
     try {
       const historyRows = await fetchPriceHistoryForAppids(env, appids)

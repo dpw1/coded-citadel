@@ -26,6 +26,8 @@ import ToolsIndexPage from './pages/ToolsIndexPage'
 import SteamPriceTrackerPage from './pages/SteamPriceTrackerPage'
 import ScriptsIndexPage from './pages/ScriptsIndexPage'
 import ScriptLandingPage from './pages/ScriptLandingPage'
+import PromptsIndexPage from './pages/PromptsIndexPage'
+import PromptLandingPage from './pages/PromptLandingPage'
 import NotFoundPage from './pages/NotFoundPage'
 import StoreRedirectPage from './pages/StoreRedirectPage'
 import { pluginPath, pluginsIndexPath } from './utils/plugins'
@@ -120,6 +122,8 @@ function AppRoutes() {
         <Route path="/image-search" element={<ImageSearchPage />} />
         <Route path="/scripts" element={<ScriptsIndexPage />} />
         <Route path="/scripts/:slug" element={<ScriptLandingPage />} />
+        <Route path="/prompts" element={<PromptsIndexPage />} />
+        <Route path="/prompts/:slug" element={<PromptLandingPage />} />
         <Route path="/reverse-image-search" element={<Navigate to="/image-search" replace />} />
         {siteRedirects.map(({ path, url, title, continueLabel }) => (
           <Route

@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { appFilterLabel, getAppsForPlatform } from '../utils/apps'
 import { isPluginsPath, pluginsIndexPath } from '../utils/plugins'
 import { isScriptsPath } from '../utils/userscripts'
+import { isPromptsPath } from '../utils/prompts'
 import { scrollToSection } from '../utils/scroll'
 // import AnnouncementBar from './AnnouncementBar'
 
@@ -18,6 +19,7 @@ const TOOLS_DROPDOWN_LINKS = [
   { to: '/tools/steam-price-tracker', label: 'Steam price tracker' },
   { to: '/image-search', label: 'Image search' },
   { to: '/scripts', label: 'Userscripts' },
+  { to: '/prompts', label: 'Prompts' },
 ]
 
 const PLATFORM_MENU_GROUPS = [
@@ -75,7 +77,8 @@ export default function SiteHeader() {
     pathname === '/my-alerts' ||
     pathname === '/image-search' ||
     pathname === '/reverse-image-search' ||
-    isScriptsPath(pathname)
+    isScriptsPath(pathname) ||
+    isPromptsPath(pathname)
   const workNavActive = pathname === '/work' || pathname.startsWith('/work/')
   const contactNavActive = pathname === '/contact'
 

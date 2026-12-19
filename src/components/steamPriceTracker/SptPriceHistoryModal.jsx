@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import {
   Chart,
   LineController,
@@ -9,7 +10,7 @@ import {
   Filler,
   Tooltip,
 } from 'chart.js'
-import { bindChartResize } from '../../utils/chartUtils'
+import { bindChartResize, safeChartResize } from '../../utils/chartUtils'
 import {
   formatMoney,
   formatPriceHistoryDate,
@@ -111,15 +112,16 @@ export default function SptPriceHistoryModal({ alert, currency, locale, onClose 
     })
 
     const unbindResize = bindChartResize(chart)
+    requestAnimationFrame(() => safeChartResize(chart))
     return () => {
       unbindResize()
       chart.destroy()
     }
   }, [alert?.price_history, alert?.created_at, currency, locale])
 
-  if (!alert) return null
+  if (!alert || typeof document === 'undefined') return null
 
-  return (
+  return createPortal(
     <SptModal
       onClose={onClose}
       title="Price history"
@@ -146,6 +148,7 @@ export default function SptPriceHistoryModal({ alert, currency, locale, onClose 
         {lastMove ? ` Last change was ${moveCopy(lastMove)}.` : ''}
         {vsStart ? ` ${vsStartCopy(vsStart)}` : ''}
       </p>
-    </SptModal>
+    </SptModal>,
+    document.body,
   )
 }

@@ -15,7 +15,7 @@ export default function ToolsIndexPage() {
     <>
       <PageSEO
         title="Web tools — Coded Citadel"
-        description="Browser tools from Coded Citadel: reverse image search, Steam price alerts, and userscripts."
+        description="Browser tools from Coded Citadel: reverse image search, Steam price alerts, userscripts, and prompts."
         canonicalPath="/tools"
         jsonLd={{
           '@context': 'https://schema.org',

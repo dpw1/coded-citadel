@@ -7,8 +7,10 @@ import prerender from '@prerenderer/rollup-plugin'
 import portfolioAnalyticsDevPlugin from './back-end/vite-plugin-portfolio-analytics-dev.mjs'
 import liveStatsApiPlugin from './back-end/vite-plugin-live-stats-api.mjs'
 import userscriptsDevPlugin from './back-end/vite-plugin-userscripts-dev.mjs'
+import promptsDevPlugin from './back-end/vite-plugin-prompts-dev.mjs'
 import { getLiveDavinciPluginSlugs } from './back-end/lib/davinci-plugins.mjs'
 import { getLiveUserscriptSlugs } from './back-end/lib/userscripts.mjs'
+import { getLivePromptSlugs } from './back-end/lib/prompts.mjs'
 import { fetchWishlistItems } from './back-end/lib/spt-wishlist-proxy.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -49,6 +51,7 @@ function getPrerenderRoutes() {
 
   const pluginSlugs = getLiveDavinciPluginSlugs()
   const scriptSlugs = getLiveUserscriptSlugs()
+  const promptSlugs = getLivePromptSlugs()
 
   let guideSlugs = []
   try {
@@ -81,9 +84,11 @@ function getPrerenderRoutes() {
     '/tools/steam-price-tracker/license',
     '/privacy-policy/steam-price-tracker',
     '/scripts',
+    '/prompts',
     ...(apps || []).map((app) => `/apps/${app.slug}`),
     ...pluginSlugs.map((slug) => `/davinci-resolve-plugins/${slug}`),
     ...scriptSlugs.map((slug) => `/scripts/${slug}`),
+    ...promptSlugs.map((slug) => `/prompts/${slug}`),
     ...PRIVACY_POLICY_SLUGS.map((slug) => `/privacy-policy/${slug}`),
     ...TERMS_OF_SERVICE_SLUGS.map((slug) => `/terms-of-service/${slug}`),
     ...guideSlugs.map((slug) => `/guides/${slug}`),
@@ -148,7 +153,7 @@ function scriptsHtmlFallbackPlugin() {
   const rewrite = (req, _res, next) => {
     const raw = req.url || ''
     const pathOnly = raw.split('?')[0] || ''
-    if (/^\/scripts\/[A-Za-z0-9_-]+\/?$/.test(pathOnly)) {
+    if (/^\/(?:scripts|prompts)\/[A-Za-z0-9_-]+\/?$/.test(pathOnly)) {
       req.url = `/index.html${raw.includes('?') ? raw.slice(raw.indexOf('?')) : ''}`
     }
     next()
@@ -211,6 +216,7 @@ export default defineConfig(({ mode }) => {
     portfolioAnalyticsDevPlugin(),
     liveStatsApiPlugin(),
     userscriptsDevPlugin(),
+    promptsDevPlugin(),
     prerender({
       routes: getPrerenderRoutes(),
       renderer: '@prerenderer/renderer-puppeteer',

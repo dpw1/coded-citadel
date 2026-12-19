@@ -53,6 +53,7 @@ Defined in `src/App.jsx`:
 | `/privacy-policy/:slug`, `/terms-of-service/:slug` | Legal | Per-app content in `src/content/` |
 | `/davinci-resolve-plugins`, `/davinci-resolve-plugins/:slug` | DaVinci plugins | Separate product line |
 | `/scripts`, `/scripts/:slug` | Userscripts | Catalog + detail; raw files at `/scripts/{slug}.user.js` |
+| `/prompts`, `/prompts/:slug` | AI prompts | Catalog + detail; raw files at `/prompts/{slug}.txt` |
 | `/YFP`, `/yfp`, etc. | Short links | External URLs in `redirects.json` |
 
 ---
@@ -73,6 +74,7 @@ Defined in `src/App.jsx`:
 | **Reel guides hub** | `src/data/guides.json` | `/guides` + `/guides/:slug` - see **Link-in-bio pages** below |
 | **Homepage web tools** | `src/data/home-tools.json` | Tools block on `/` (`#tools`) - `path` is an in-app route (e.g. `/image-search`) |
 | **Userscripts** | GitHub [dpw1/violent-monkey-scripts](https://github.com/dpw1/violent-monkey-scripts) `main` (private; clone into `.cache/`; local sibling for `npm run dev`) - see **`../violent-monkey-scripts/documentation.md`** | `src/data/userscripts.json` + `public/scripts/*.user.js` via **`npm run generate-userscripts`** (runs on full `build`) |
+| **Prompts** | `prompts/{slug}.txt` (title/subtitle frontmatter, `|||`, then body) | `src/data/prompts.json` + `public/prompts/*.txt` via **`npm run generate-prompts`** (runs on full `build`) |
 | **Home “Most popular”** | `src/constants/featuredExtensionSlugs.js` | First **`HOME_MOST_POPULAR_LIMIT`** (3) curated slugs for `#ext`; full slug list kept for `/links` alignment |
 | **Home extension filters** | `shared/home-extension-catalog.mjs` | Category pills, counts, `homeCategory`; mirrored in `homeExtensionFilters.js` |
 
@@ -89,7 +91,8 @@ Order matters. From `package.json`:
 3. **`fetch-youtube`**
 4. **`fetch-live-stats`** → **`fetch-extension-changelogs` only** (GitHub commit history per extension). Does **not** call `fetch-website-analytics`.
 5. **`check-userscripts-git`** → fail if local `../violent-monkey-scripts` has uncommitted or unpushed work · **`generate-userscripts`** → GitHub `dpw1/violent-monkey-scripts` (`main`) into `.cache/`, then copy to `public/scripts/`
-6. **`generate-sitemap`**, **`generate-all-extensions`**, **`vite build`**
+6. **`generate-prompts`** → `prompts/*.txt` into `public/prompts/` + `src/data/prompts.json`
+7. **`generate-sitemap`**, **`generate-all-extensions`**, **`vite build`**
 
 Manual / optional: `fetch-website-analytics`, `fetch-website-analytics:force`, `fetch-extension-changelogs:force`, blog manifest, `sync-home-instagram-reels`.
 
@@ -353,6 +356,67 @@ Shared filter chips on index: `HomeFilterChips.jsx` + `HomeExtensionCategoryIcon
 
 ---
 
+## Prompts (`/prompts`)
+
+Copy-paste AI prompts hosted on the landing page. **Source of truth:** `prompts/{slug}.txt` in this repo (not a sibling GitHub project).
+
+Live URLs after publish:
+
+| What | Where |
+|------|--------|
+| Catalog and detail pages | `https://codedcitadel.com/prompts`, `/prompts/:slug` |
+| Download / raw file | `https://codedcitadel.com/prompts/{slug}.txt` - SPA slug pages omit `.txt` |
+
+### Authoring
+
+Put a `.txt` file in **`prompts/`**. Filename (without `.txt`) is the URL slug (`ai-mimic-writing-style.txt` → `/prompts/ai-mimic-writing-style`).
+
+Header lines, then a line that is only `|||`, then the prompt body (what Copy and the public `.txt` contain):
+
+```
+title:"AI mimic writing style"
+subtitle:"Paste your writing. Get a style guide another AI can follow."
+youtube:"https://www.youtube.com/..."
+|||
+
+<prompt body>
+```
+
+Quotes around values are optional. **`youtube`** (or **`tutorial`**) is optional; when set, the detail page shows **Watch tutorial**.
+
+Then run **`npm run generate-prompts`** (or full **`build`**). Dev watch: **`vite-plugin-prompts-dev.mjs`** regenerates when files under `prompts/` change.
+
+**Generator:** `back-end/generate-prompts.mjs` + `back-end/lib/prompts.mjs`.
+
+| URL | Role |
+|-----|------|
+| `/prompts` | Index: hero (“Copy and paste.”), **How to use** modal, catalog grid |
+| `/prompts/:slug` | Detail: title, subtitle, **Copy**, optional YouTube, scrollable prompt preview, **All extensions** at the bottom |
+| `/prompts/{slug}.txt` | **Static file** under `public/prompts/` (body only). **Not** a React route. |
+
+### Vite dev: `/prompts/:slug` vs static files
+
+Same as scripts: `public/prompts/*.txt` can shadow SPA routes. **`scriptsHtmlFallbackPlugin`** in `vite.config.js` also rewrites extensionless `/prompts/{slug}` to `index.html`. **Prerender:** `/prompts` and each live slug from `prompts.json`.
+
+### UI components
+
+| Piece | Path |
+|-------|------|
+| Pages | `src/pages/PromptsIndexPage.jsx`, `PromptLandingPage.jsx`, `PromptsPage.css` (plus `ScriptsPage.css` layout) |
+| Cards / actions | `src/components/prompts/PromptCard.jsx`, `PromptActions.jsx`, `PromptHowToModal.jsx`, `PromptHowToSection.jsx` |
+| Data | `src/utils/prompts.js` + `src/data/prompts.json` |
+| Nav | `SiteHeader` Tools → `/prompts`; home card in `src/data/home-tools.json` |
+
+Copy fetches `/prompts/{slug}.txt` (body only) and uses `copyTextToClipboard`. Commit **`src/data/prompts.json`** and **`public/prompts/*.txt`** with the source `.txt` files.
+
+### Adding a new prompt
+
+1. Add `prompts/{slug}.txt` with `title` / `subtitle` / optional `youtube`, then `|||`, then the body.
+2. Run **`npm run generate-prompts`**.
+3. Commit `prompts/`, `src/data/prompts.json`, and `public/prompts/`.
+
+---
+
 ## Steam Price Tracker (`/tools/steam-price-tracker`)
 
 Website SaaS (no Chrome extension in this repo). Users pick a Steam game, set a price or %‑off target, confirm email (double opt‑in), then get one alert email when the target hits (hourly cron).
@@ -580,6 +644,7 @@ Important scripts:
 - `generate-sitemap.mjs`
 - `generate-all-extensions.mjs` - public catalog in `src/data/all-extensions.json` (app source of truth for marketing UI) and `public/all-extensions.json` (URL feed)
 - `generate-userscripts.mjs` - fetch GitHub `violent-monkey-scripts` (or local override) → `public/scripts/` + `src/data/userscripts.json` (+ how-to images, video transcodes)
+- `generate-prompts.mjs` - `prompts/*.txt` → `public/prompts/` + `src/data/prompts.json`
 - `lib/fetch-userscripts-from-github.mjs` - shallow clone/refresh into `.cache/violent-monkey-scripts/`
 - `lib/check-userscripts-git.mjs` - **`npm run check-userscripts-git`**: fail if sibling scripts repo is dirty or not pushed
 - `lib/userscripts.mjs` - header parse, `parseHowToSteps`, `parseHowToMarkdown`, `linkifyHowToText`
@@ -630,6 +695,7 @@ Site is static output from Vite (`dist/`). `publish-to-github.bat` runs `npm run
 - [ ] Homepage tools row → edit `src/data/home-tools.json`.
 - [ ] Userscripts → edit `../violent-monkey-scripts/*.user.js` → **commit + push to GitHub immediately** ( **`npm run build` fails** if you skip this) → generate/build pulls `main` from GitHub → commit `userscripts.json`, `public/scripts/`, `public/scripts-media/` → publish.
 - [ ] Userscripts UI → `src/components/scripts/*`, `ScriptsPage.css`; do not expose raw source on detail page unless product changes.
+- [ ] Prompts → edit `prompts/{slug}.txt` → **`npm run generate-prompts`** (or full `build`) → commit `prompts.json` and `public/prompts/`.
 - [ ] Website GA JSON → **`npm run fetch-website-analytics`** (optional); build does **not** refresh `website-analytics.json`.
 - [ ] Live-stats page changelogs → `fetch-live-stats` on build; portfolio JSON via **`prebuild`** / `generate-portfolio-analytics`.
 - [ ] Homepage Instagram reels → edit `src/data/home-instagram-reels.json` or run **`npm run sync-home-instagram-reels`**.

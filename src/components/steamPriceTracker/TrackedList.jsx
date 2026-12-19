@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   currencyForCountry,
   formatAmountInput,
@@ -8,7 +8,7 @@ import {
   sanitizeAmountInput,
   summarizePriceHistory,
 } from '../../lib/steamPriceTrackerApi'
-import SptPriceHistoryModal from './SptPriceHistoryModal'
+const SptPriceHistoryModal = lazy(() => import('./SptPriceHistoryModal'))
 
 function statusLabel(status) {
   if (status === 'triggered') return 'Hit target'
@@ -222,12 +222,14 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
       })}
     </ul>
     {historyAlert ? (
-      <SptPriceHistoryModal
-        alert={historyAlert}
-        currency={historyCurrency}
-        locale={localeForCountry(historyAlert.country_code)}
-        onClose={() => setHistoryAlert(null)}
-      />
+      <Suspense fallback={null}>
+        <SptPriceHistoryModal
+          alert={historyAlert}
+          currency={historyCurrency}
+          locale={localeForCountry(historyAlert.country_code)}
+          onClose={() => setHistoryAlert(null)}
+        />
+      </Suspense>
     ) : null}
     </>
   )
