@@ -379,7 +379,8 @@ Website SaaS (no Chrome extension in this repo). Users pick a Steam game, set a 
 - **Edit:** My alerts → **Edit** → `PATCH /v1/alerts/:id?token=` with `{ kind, threshold }` (price threshold in **cents** in API).
 - **One email per subscriber** can still only have one **active** slot in the old schema; existing DBs must run **`supabase/steam-price-tracker-migrate-multi.sql`** (drops one-alert-per-subscriber index + unique on game/kind).
 - **Confirm / manage emails:** Worker uses the **request Origin** when it is `localhost` / `127.0.0.1` (any port) so local testing links land on Vite. Production stays `SITE_ORIGIN_STEAM_PRICE_TRACKER` (`https://codedcitadel.com`). Confirm URLs include `&site=`; `handleConfirm` validates that origin (open-redirect safe). Cron / triggered emails always use production.
-- **Manage:** `GET /v1/alerts?token=` lists alerts and attaches matching **`app_prices`** (currency, current price). UI formats money from `app_prices.currency` or `currencyForCountry(country_code)` - never assume USD. Game titles on `/alerts` link to SteamDB (`https://steamdb.info/app/{id}/`).
+- **Manage:** `GET /v1/alerts?token=` lists alerts and attaches matching **`app_prices`** (currency, current price) plus **`price_history`** (first observed price, then each later change). UI formats money from `app_prices.currency` or `currencyForCountry(country_code)` - never assume USD. Game titles on `/alerts` link to SteamDB (`https://steamdb.info/app/{id}/`).
+- **Price history:** Shared per `appid` + region in Supabase **`price_history`**. Creating an alert seeds the starting price; hourly cron writes a row only when Steam's price or discount changes. My alerts shows **Changes (N)** when the game moved after the user started watching (green = last change was cheaper, red = more expensive). Click opens **`SptPriceHistoryModal`**: existing **`SptModal`** shell and the same Chart.js orange line graph as live extension analytics. Apply **`supabase/steam-price-tracker-migrate-price-history.sql`** if the live DB predates the table/index.
 - **Session-ish email:** Create-alert and list-alerts store the address in `localStorage` (`steamPriceTrackerEmail`). Tracker hero **Profile** menu (`SptAccountMenu.jsx`) shows **Profile (Free / Plus / Pro)** plus **My alerts**, **My license**, **Billing** when paid via Stripe (`canManageBilling`), **Add email** when no email is saved (scrolls to `#spt-form`), and **Logout** when an email is saved (clears alert email + manage token + `sptEntitlement` cache, not Stripe license keys on this browser).
 - **Plan badge (no password login):** When an alert email is stored, the UI calls Worker **`POST /v1/entitlement`** (whitelist **Pro Users**, `subscribers.plan`, or Stripe grants by email). Result is cached in **`localStorage`** key **`sptEntitlement`** for **24 hours**. Cache is cleared on successful license redeem, checkout fulfill, or license sync that updates the grant; then entitlement is refreshed immediately. Profile label merges this with the local Stripe grant (`sptBillingGrant`).
 - **Search vs wishlist:** Picked game state is separate (`searchGame` vs wishlist flow) so switching tabs does not leak the other mode’s selection.
@@ -475,6 +476,7 @@ Deploy Worker after wishlist route changes: `cd workers/steam-price-tracker-api 
 | Method | Path | Auth |
 |--------|------|------|
 | GET | `/v1/search`, `/v1/price`, `/v1/resolve`, `/v1/wishlist`, `/v1/low`, `/v1/health` | Public (+ CORS) |
+| GET | `/v1/alerts?token=` | Manage token; includes `app_prices` + `price_history` |
 | POST | `/v1/alerts` | Turnstile when secret set |
 | POST | `/v1/entitlement` | Public (CORS); body `{ email }` - plan for Profile / pricing (no Supabase in browser) |
 | POST | `/stripe/checkout-create`, `/stripe/checkout-fulfill`, `/stripe/license-sync`, `/stripe/portal` | Public (CORS); no login |
@@ -525,7 +527,7 @@ Panel shows Worker + Supabase URLs from **`spt-admin-config.js`** (Worker also f
 
 | Task | Where |
 |------|--------|
-| Schema + grants + whitelist table | `supabase/steam-price-tracker.sql`; migrations on live DB → `steam-price-tracker-migrate-multi.sql` |
+| Schema + grants + whitelist table | `supabase/steam-price-tracker.sql`; live DB migrations → `steam-price-tracker-migrate-multi.sql`, `steam-price-tracker-migrate-stripe.sql`, `steam-price-tracker-migrate-price-history.sql` |
 | Env cheat sheet | `supabase/README-steam-price-tracker.md` |
 | Worker tests | `workers/steam-price-tracker-api` → `npm test` |
 | Privacy route | `src/content/privacy/steam-price-tracker.jsx`; prerender in `vite.config.js` |
@@ -534,6 +536,7 @@ Panel shows Worker + Supabase URLs from **`spt-admin-config.js`** (Worker also f
 | Wishlist import UI | `WishlistImport.jsx`, `WishlistStepper.jsx`, `GamePriceFields.jsx`; styles in `SteamPriceTrackerPage.css` (`.CC__spt-steps`, `.CC__spt-wish-*`) |
 | Plan prices + display helpers | `src/components/steamPriceTracker/sptPlans.js` |
 | Modal shell + checkout | `SptModal.jsx`, `SptCheckoutModal.jsx`, `SptPlansPickerModal.jsx`, `useSptCheckout.js` |
+| Price change graph on My alerts | `TrackedList.jsx` **Changes (N)**; `SptPriceHistoryModal.jsx`; Worker `price-history.ts` + cron |
 | Tracker landing (how / pricing) | `SteamPriceTrackerPage.jsx` (`ToolMain`, `BillingSwitch`, `PaidPlanCards`); `SteamPriceTrackerPage.css` (`.CC__spt-how`, `.CC__spt-plans`, `.CC__spt-checkout`); art `public/steam-price-tracker/how-*.jpg` |
 | My license + buy flow | `SteamPriceTrackerPage.jsx` (`LicenseMain`, `renderSptCheckoutModal`); Profile → `SptAccountMenu.jsx` |
 | Stripe billing client | `steamPriceTrackerBilling.js`; Worker `workers/steam-price-tracker-api/src/stripe.ts`; migration `supabase/steam-price-tracker-migrate-stripe.sql` |
@@ -637,5 +640,5 @@ Site is static output from Vite (`dist/`). `publish-to-github.bat` runs `npm run
 - [ ] Extension page copy (long body) → often `apps.json` or store scrape + `sync-apps-custom-data`.
 - [ ] SEO / blog writing task → open **`back-end/seo-documentation.md`** and **`back-end/writing-style.md`**.
 - [ ] Steam Price Tracker UI → `src/components/steamPriceTracker/` (including **`sptPlans.js`**, **`SptModal`**, **`SptCheckoutModal`**, **`useSptCheckout`**), `SteamPriceTrackerPage.jsx`; shared top pad **`.CC__spt-shell`**; landing **how-it-works** + **pricing** (`#spt-form`); checkout modal CTA **`Checkout … USD / …`**; API → `steamPriceTrackerApi.js`; never expose Supabase anon to the browser for this tool.
-- [ ] Steam Price Tracker Worker / secrets / schema → **`workers/steam-price-tracker-api/`**, **`.dev.vars`** (local) or **`wrangler secret put`** (prod), **`supabase/README-steam-price-tracker.md`**; Stripe tables → **`supabase/steam-price-tracker-migrate-stripe.sql`**; multi-alert → **`steam-price-tracker-migrate-multi.sql`**. Local magic links need a request from localhost after deploy.
+- [ ] Steam Price Tracker Worker / secrets / schema → **`workers/steam-price-tracker-api/`**, **`.dev.vars`** (local) or **`wrangler secret put`** (prod), **`supabase/README-steam-price-tracker.md`**; Stripe tables → **`supabase/steam-price-tracker-migrate-stripe.sql`**; multi-alert → **`steam-price-tracker-migrate-multi.sql`**; price history → **`steam-price-tracker-migrate-price-history.sql`**. Local magic links need a request from localhost after deploy.
 - [ ] Steam Price Tracker admin → `admin/steam-price-tracker-admin.js`; Worker + Supabase URLs in `spt-admin-config.js`; put `ADMIN_BEARER_TOKEN_STEAM_PRICE_TRACKER` in gitignored `admin/spt-admin-secrets.local.js` (copy from `spt-admin-secrets.local.example.js`) so it never expires.

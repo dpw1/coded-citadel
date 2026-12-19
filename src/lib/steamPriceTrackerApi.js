@@ -412,6 +412,59 @@ export function currencySymbol(currency = 'USD', locale) {
   }
 }
 
+export function priceHistoryForAlert(history, createdAt) {
+  const points = Array.isArray(history)
+    ? history.filter((row) => row && row.final_cents != null && Number.isFinite(Number(row.final_cents)))
+    : []
+  const startMs = Date.parse(createdAt)
+  if (!Number.isFinite(startMs) || !points.length) return points
+  const before = []
+  const after = []
+  for (const row of points) {
+    const at = Date.parse(row.observed_at)
+    if (Number.isFinite(at) && at > startMs) after.push(row)
+    else before.push(row)
+  }
+  const start = before[before.length - 1]
+  return start ? [start, ...after] : after
+}
+
+export function summarizePriceHistory(history, createdAt) {
+  const points = priceHistoryForAlert(history, createdAt)
+  const changeCount = Math.max(0, points.length - 1)
+  let lastMove = null
+  if (points.length >= 2) {
+    const previous = Number(points[points.length - 2].final_cents)
+    const latest = Number(points[points.length - 1].final_cents)
+    lastMove = latest < previous ? 'better' : latest > previous ? 'worse' : 'same'
+  }
+  let vsStart = null
+  if (points.length >= 2) {
+    const start = Number(points[0].final_cents)
+    const latest = Number(points[points.length - 1].final_cents)
+    vsStart = latest < start ? 'better' : latest > start ? 'worse' : 'same'
+  }
+  return {
+    points,
+    changeCount,
+    lastMove,
+    vsStart,
+    first: points[0] || null,
+    last: points[points.length - 1] || null,
+  }
+}
+
+export function formatPriceHistoryDate(iso, locale) {
+  if (!iso) return ''
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return ''
+  try {
+    return date.toLocaleDateString(locale || 'en-US', { month: 'short', day: 'numeric' })
+  } catch {
+    return date.toISOString().slice(0, 10)
+  }
+}
+
 export function formatMoney(cents, currency = 'USD', locale) {
   if (cents == null) return '-'
   const loc =

@@ -1,5 +1,6 @@
 import type { Env } from './env'
 import { siteOrigin } from './env'
+import { persistPriceHistory, upsertAppPrice } from './price-history'
 import { sb } from './supabase'
 import { getPricesBatch, pingHealthApp } from './steam/client'
 import { describeCondition, formatMoney, sendTriggeredEmail } from './email'
@@ -53,33 +54,19 @@ export async function runCron(env: Env) {
       appsPolled += quotes.size
       for (const [appid, quote] of quotes) {
         const prev = prices.find((p) => p.appid === appid && p.country_code === cc)
-        await sb(env, 'app_prices', {
-          method: 'POST',
-          prefer: 'resolution=merge-duplicates',
-          body: JSON.stringify({
-            appid,
-            country_code: cc,
-            currency: quote.currency,
-            initial_cents: quote.initial_cents,
-            final_cents: quote.final_cents,
-            discount_percent: quote.discount_percent,
-            checked_at: new Date().toISOString(),
-          }),
-        })
-        if (
-          prev &&
-          (prev.final_cents !== quote.final_cents || prev.discount_percent !== quote.discount_percent)
-        ) {
-          await sb(env, 'price_history', {
-            method: 'POST',
-            body: JSON.stringify({
-              appid,
-              country_code: cc,
-              final_cents: quote.final_cents,
-              discount_percent: quote.discount_percent,
-            }),
-          })
-        }
+        await upsertAppPrice(env, quote, cc)
+        await persistPriceHistory(
+          env,
+          prev
+            ? {
+                final_cents: prev.final_cents ?? null,
+                discount_percent: prev.discount_percent ?? 0,
+                checked_at: prev.checked_at,
+              }
+            : null,
+          quote,
+          cc,
+        )
       }
     } catch (err) {
       failures += 1

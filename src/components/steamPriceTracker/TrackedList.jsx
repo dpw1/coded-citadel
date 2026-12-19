@@ -6,7 +6,9 @@ import {
   localeForCountry,
   parseAmountToCents,
   sanitizeAmountInput,
+  summarizePriceHistory,
 } from '../../lib/steamPriceTrackerApi'
+import SptPriceHistoryModal from './SptPriceHistoryModal'
 
 function statusLabel(status) {
   if (status === 'triggered') return 'Hit target'
@@ -18,6 +20,7 @@ function statusLabel(status) {
 export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyId, loading, initialEdit }) {
   const [editing, setEditing] = useState('')
   const [draft, setDraft] = useState('')
+  const [historyAlert, setHistoryAlert] = useState(null)
 
   useEffect(() => {
     if (!initialEdit || !alerts?.length) return
@@ -58,7 +61,14 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
     )
   }
 
+  const historyCurrency =
+    historyAlert &&
+    ((Array.isArray(historyAlert.app_prices) ? historyAlert.app_prices[0] : historyAlert.app_prices)
+      ?.currency ||
+      currencyForCountry(historyAlert.country_code))
+
   return (
+    <>
     <ul className="CC__spt-list">
       {alerts.map((alert) => {
         const name = alert.apps?.name || `App ${alert.appid}`
@@ -71,6 +81,7 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
         const currentVal = isPrice
           ? formatAmountInput(alert.threshold_cents, locale)
           : String(alert.threshold_percent ?? '')
+        const history = summarizePriceHistory(alert.price_history, alert.created_at)
         return (
           <li key={alert.id} className="CC__spt-row">
             {img ? <img src={img} alt="" /> : <div className="CC__spt-row-ph" aria-hidden="true" />}
@@ -143,6 +154,34 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
                           ? formatMoney(price.final_cents, currency, locale)
                           : '-'}
                     </span>
+                    {history.changeCount > 0 ? (
+                      <button
+                        type="button"
+                        className={`CC__spt-changes${
+                          history.lastMove === 'better'
+                            ? ' CC__spt-changes--better'
+                            : history.lastMove === 'worse'
+                              ? ' CC__spt-changes--worse'
+                              : ''
+                        }`}
+                        aria-haspopup="dialog"
+                        aria-label={`${history.changeCount} price change${history.changeCount === 1 ? '' : 's'}${
+                          history.lastMove === 'better'
+                            ? ', last change was better'
+                            : history.lastMove === 'worse'
+                              ? ', last change was worse'
+                              : ''
+                        }`}
+                        onClick={() => setHistoryAlert(alert)}
+                      >
+                        Changes ({history.changeCount})
+                        {history.lastMove === 'better'
+                          ? ' · better'
+                          : history.lastMove === 'worse'
+                            ? ' · worse'
+                            : ''}
+                      </button>
+                    ) : null}
                   </p>
                   <div className="CC__spt-row-actions">
                     <button
@@ -182,5 +221,14 @@ export default function TrackedList({ alerts, onDelete, onRearm, onUpdate, busyI
         )
       })}
     </ul>
+    {historyAlert ? (
+      <SptPriceHistoryModal
+        alert={historyAlert}
+        currency={historyCurrency}
+        locale={localeForCountry(historyAlert.country_code)}
+        onClose={() => setHistoryAlert(null)}
+      />
+    ) : null}
+    </>
   )
 }

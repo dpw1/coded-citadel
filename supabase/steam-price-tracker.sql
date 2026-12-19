@@ -44,6 +44,9 @@ create table if not exists price_history (
   observed_at   timestamptz not null default now()
 );
 
+create index if not exists price_history_app_cc_observed
+  on price_history (appid, country_code, observed_at);
+
 create table if not exists alerts (
   id                uuid primary key default gen_random_uuid(),
   subscriber_id     uuid not null references subscribers(id) on delete cascade,

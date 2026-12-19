@@ -8,6 +8,8 @@ Run [`steam-price-tracker.sql`](./steam-price-tracker.sql) in that project’s S
 
 If the project already ran an older schema (one alert per email, unique per game/kind), run [`steam-price-tracker-migrate-multi.sql`](./steam-price-tracker-migrate-multi.sql) as well.
 
+Price change history (starting price + later ups/downs on My alerts): run [`steam-price-tracker-migrate-price-history.sql`](./steam-price-tracker-migrate-price-history.sql) if `price_history` is missing. The Worker cron writes rows when Steam's price or discount changes.
+
 RLS is on. There are **no anon policies**. The Worker uses the service role. After create, ensure grants (included at end of `steam-price-tracker.sql`):
 
 ```sql

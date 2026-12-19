@@ -6,6 +6,13 @@ import { getPrice } from './steam/client'
 import { describeCondition, sendConfirmEmail, sendManageLinkEmail } from './email'
 import { effectivePlan, gameCapFor, wouldExceedGameCap } from './entitlements'
 import { bindLicenseKey } from './stripe'
+import {
+  attachPriceHistory,
+  fetchPriceHistoryForAppids,
+  persistPriceHistory,
+  seedPriceHistoryIfEmpty,
+  upsertAppPrice,
+} from './price-history'
 
 const DISPOSABLE = new Set([
   'mailinator.com',
@@ -212,6 +219,17 @@ export async function handleCreateAlert(request: Request, env: Env, origin: stri
     )
   }
   await upsertApp(env, quote)
+  try {
+    const existingPrice = (await sb(
+      env,
+      `app_prices?appid=eq.${appid}&country_code=eq.${encodeURIComponent(cc)}&select=final_cents,discount_percent,checked_at`,
+    )) as Array<{ final_cents: number | null; discount_percent: number; checked_at?: string }>
+    await upsertAppPrice(env, quote, cc)
+    await persistPriceHistory(env, existingPrice[0] || null, quote, cc)
+    await seedPriceHistoryIfEmpty(env, quote, cc)
+  } catch (err) {
+    console.log('[spt] app_prices seed', err)
+  }
   const licenseKey = String(body.license_key || '').trim()
   if (licenseKey) {
     await bindLicenseKey(env, { licenseKey, email })
@@ -343,6 +361,13 @@ export async function handleListAlerts(url: URL, env: Env, origin: string | null
     const byKey = new Map(prices.map((p) => [`${p.appid}:${p.country_code}`, p]))
     for (const alert of alerts) {
       alert.app_prices = byKey.get(`${alert.appid}:${alert.country_code}`) || null
+    }
+    try {
+      const historyRows = await fetchPriceHistoryForAppids(env, appids)
+      const withHistory = attachPriceHistory(alerts, historyRows)
+      return jsonResponse({ email: sub.email, alerts: withHistory }, 200, origin)
+    } catch (err) {
+      console.log('[spt] price_history list', err)
     }
   }
   return jsonResponse({ email: sub.email, alerts }, 200, origin)
