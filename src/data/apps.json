@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-22",
   "apps": [
     {
       "slug": "hide-reposts-for-bluesky",
@@ -13,7 +13,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/amcnbfpogccggckogifbdjekbammlahl",
       "version": "1.0.2",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Social Media",
       "platform": "Google Chrome",
       "description": {
@@ -471,34 +471,6 @@
         ],
         "weeklyUsers": [
           {
-            "date": "15-11-2026",
-            "total": 10
-          },
-          {
-            "date": "16-11-2026",
-            "total": 11
-          },
-          {
-            "date": "17-11-2026",
-            "total": 10
-          },
-          {
-            "date": "18-11-2026",
-            "total": 10
-          },
-          {
-            "date": "19-11-2026",
-            "total": 11
-          },
-          {
-            "date": "20-11-2026",
-            "total": 10
-          },
-          {
-            "date": "21-11-2026",
-            "total": 10
-          },
-          {
             "date": "22-11-2026",
             "total": 11
           },
@@ -589,6 +561,30 @@
           {
             "date": "14-12-2026",
             "total": 8
+          },
+          {
+            "date": "15-12-2026",
+            "total": 8
+          },
+          {
+            "date": "16-12-2026",
+            "total": 9
+          },
+          {
+            "date": "17-12-2026",
+            "total": 8
+          },
+          {
+            "date": "18-12-2026",
+            "total": 8
+          },
+          {
+            "date": "19-12-2026",
+            "total": 9
+          },
+          {
+            "date": "20-12-2026",
+            "total": 8
           }
         ],
         "weeklyUsersByRegion": {},
@@ -596,11 +592,11 @@
         "uninstalls": 2,
         "uninstallsOverTime": [
           {
-            "date": "21-11-2026",
+            "date": "05-12-2026",
             "total": 1
           },
           {
-            "date": "05-12-2026",
+            "date": "19-12-2026",
             "total": 1
           }
         ],
@@ -616,66 +612,10 @@
           "enabledPct": 100,
           "disabledPct": 0,
           "total": 5,
-          "date": "14-12-2026",
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 6,
-            "disabled": 1,
-            "enabledPct": 85.7,
-            "disabledPct": 14.3,
-            "total": 7
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 7,
-            "disabled": 1,
-            "enabledPct": 87.5,
-            "disabledPct": 12.5,
-            "total": 8
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 6,
-            "disabled": 1,
-            "enabledPct": 85.7,
-            "disabledPct": 14.3,
-            "total": 7
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 6,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 6
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 5,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 5
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 6,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 6
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 5,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 5
-          },
           {
             "date": "22-11-2026",
             "enabled": 5,
@@ -859,6 +799,54 @@
             "enabledPct": 100,
             "disabledPct": 0,
             "total": 5
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 4,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 4
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 6,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 6
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 5,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 5
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 5,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 5
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 4,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 4
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 5,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 5
           }
         ]
       },
@@ -891,7 +879,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/bhagkmlelgbjbklgafgdjeebkdhlibjf",
       "version": "1.0.911",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Productivity",
       "platform": "Google Chrome",
       "description": {
@@ -925,7 +913,7 @@
         "https://lh3.googleusercontent.com/J19bJsePXM1ZQA9CnmtlRlrbDq3orUPKAEQX6XAQ0xr8VvOMzSGD9915WGGkr2lSZseShApoZOfmO7PJCo89gbvcsw"
       ],
       "analytics": {
-        "totalInstalls": 1451,
+        "totalInstalls": 1610,
         "installations": [
           {
             "date": "14-06-2026",
@@ -1614,37 +1602,33 @@
           {
             "date": "14-12-2026",
             "total": 31
+          },
+          {
+            "date": "15-12-2026",
+            "total": 30
+          },
+          {
+            "date": "16-12-2026",
+            "total": 25
+          },
+          {
+            "date": "17-12-2026",
+            "total": 25
+          },
+          {
+            "date": "18-12-2026",
+            "total": 27
+          },
+          {
+            "date": "19-12-2026",
+            "total": 25
+          },
+          {
+            "date": "20-12-2026",
+            "total": 27
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 176
-          },
-          {
-            "date": "16-11-2026",
-            "total": 169
-          },
-          {
-            "date": "17-11-2026",
-            "total": 166
-          },
-          {
-            "date": "18-11-2026",
-            "total": 174
-          },
-          {
-            "date": "19-11-2026",
-            "total": 180
-          },
-          {
-            "date": "20-11-2026",
-            "total": 179
-          },
-          {
-            "date": "21-11-2026",
-            "total": 186
-          },
           {
             "date": "22-11-2026",
             "total": 178
@@ -1736,43 +1720,43 @@
           {
             "date": "14-12-2026",
             "total": 216
+          },
+          {
+            "date": "15-12-2026",
+            "total": 218
+          },
+          {
+            "date": "16-12-2026",
+            "total": 225
+          },
+          {
+            "date": "17-12-2026",
+            "total": 224
+          },
+          {
+            "date": "18-12-2026",
+            "total": 223
+          },
+          {
+            "date": "19-12-2026",
+            "total": 222
+          },
+          {
+            "date": "20-12-2026",
+            "total": 224
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 49,
-          "AU": 10,
-          "IN": 9,
+          "US": 45,
+          "IN": 8,
+          "AU": 5,
           "BR": 2,
-          "GB": 1,
+          "CA": 1,
           "other": 2
         },
-        "uninstalls": 39,
+        "uninstalls": 33,
         "uninstallsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 3
-          },
-          {
-            "date": "16-11-2026",
-            "total": 5
-          },
-          {
-            "date": "17-11-2026",
-            "total": 1
-          },
-          {
-            "date": "18-11-2026",
-            "total": 1
-          },
-          {
-            "date": "19-11-2026",
-            "total": 2
-          },
-          {
-            "date": "20-11-2026",
-            "total": 1
-          },
           {
             "date": "22-11-2026",
             "total": 1
@@ -1828,39 +1812,27 @@
           {
             "date": "14-12-2026",
             "total": 2
+          },
+          {
+            "date": "15-12-2026",
+            "total": 3
+          },
+          {
+            "date": "16-12-2026",
+            "total": 2
+          },
+          {
+            "date": "19-12-2026",
+            "total": 1
+          },
+          {
+            "date": "20-12-2026",
+            "total": 1
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 177,
+        "pageViews": 146,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 7
-          },
-          {
-            "date": "16-11-2026",
-            "total": 12
-          },
-          {
-            "date": "17-11-2026",
-            "total": 5
-          },
-          {
-            "date": "18-11-2026",
-            "total": 7
-          },
-          {
-            "date": "19-11-2026",
-            "total": 10
-          },
-          {
-            "date": "20-11-2026",
-            "total": 13
-          },
-          {
-            "date": "21-11-2026",
-            "total": 3
-          },
           {
             "date": "22-11-2026",
             "total": 4
@@ -1948,44 +1920,39 @@
           {
             "date": "14-12-2026",
             "total": 2
+          },
+          {
+            "date": "15-12-2026",
+            "total": 8
+          },
+          {
+            "date": "16-12-2026",
+            "total": 2
+          },
+          {
+            "date": "17-12-2026",
+            "total": 1
+          },
+          {
+            "date": "18-12-2026",
+            "total": 6
+          },
+          {
+            "date": "19-12-2026",
+            "total": 5
+          },
+          {
+            "date": "20-12-2026",
+            "total": 4
           }
         ],
         "pageViewsBySource": {
-          "ext_sidebar": 12,
-          "chatgpt_com": 23,
-          "chrome-remove-extension-dialog": 1,
-          "ext_app_menu": 3
+          "ext_app_menu": 3,
+          "ext_sidebar": 7,
+          "chatgpt_com": 13
         },
-        "impressions": 1463,
+        "impressions": 1274,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 53
-          },
-          {
-            "date": "16-11-2026",
-            "total": 68
-          },
-          {
-            "date": "17-11-2026",
-            "total": 78
-          },
-          {
-            "date": "18-11-2026",
-            "total": 54
-          },
-          {
-            "date": "19-11-2026",
-            "total": 86
-          },
-          {
-            "date": "20-11-2026",
-            "total": 53
-          },
-          {
-            "date": "21-11-2026",
-            "total": 29
-          },
           {
             "date": "22-11-2026",
             "total": 28
@@ -2077,74 +2044,42 @@
           {
             "date": "14-12-2026",
             "total": 32
+          },
+          {
+            "date": "15-12-2026",
+            "total": 41
+          },
+          {
+            "date": "16-12-2026",
+            "total": 37
+          },
+          {
+            "date": "17-12-2026",
+            "total": 43
+          },
+          {
+            "date": "18-12-2026",
+            "total": 47
+          },
+          {
+            "date": "19-12-2026",
+            "total": 31
+          },
+          {
+            "date": "20-12-2026",
+            "total": 33
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 143,
-          "disabled": 31,
-          "enabledPct": 82.2,
-          "disabledPct": 17.8,
-          "total": 174,
-          "date": "14-12-2026",
+          "enabled": 122,
+          "disabled": 28,
+          "enabledPct": 81.3,
+          "disabledPct": 18.7,
+          "total": 150,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 89,
-            "disabled": 23,
-            "enabledPct": 79.5,
-            "disabledPct": 20.5,
-            "total": 112
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 106,
-            "disabled": 24,
-            "enabledPct": 81.5,
-            "disabledPct": 18.5,
-            "total": 130
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 110,
-            "disabled": 24,
-            "enabledPct": 82.1,
-            "disabledPct": 17.9,
-            "total": 134
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 110,
-            "disabled": 25,
-            "enabledPct": 81.5,
-            "disabledPct": 18.5,
-            "total": 135
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 123,
-            "disabled": 27,
-            "enabledPct": 82,
-            "disabledPct": 18,
-            "total": 150
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 106,
-            "disabled": 23,
-            "enabledPct": 82.2,
-            "disabledPct": 17.8,
-            "total": 129
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 88,
-            "disabled": 23,
-            "enabledPct": 79.3,
-            "disabledPct": 20.7,
-            "total": 111
-          },
           {
             "date": "22-11-2026",
             "enabled": 95,
@@ -2328,6 +2263,54 @@
             "enabledPct": 82.2,
             "disabledPct": 17.8,
             "total": 174
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 141,
+            "disabled": 29,
+            "enabledPct": 82.9,
+            "disabledPct": 17.1,
+            "total": 170
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 145,
+            "disabled": 28,
+            "enabledPct": 83.8,
+            "disabledPct": 16.2,
+            "total": 173
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 137,
+            "disabled": 29,
+            "enabledPct": 82.5,
+            "disabledPct": 17.5,
+            "total": 166
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 125,
+            "disabled": 26,
+            "enabledPct": 82.8,
+            "disabledPct": 17.2,
+            "total": 151
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 101,
+            "disabled": 27,
+            "enabledPct": 78.9,
+            "disabledPct": 21.1,
+            "total": 128
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 122,
+            "disabled": 28,
+            "enabledPct": 81.3,
+            "disabledPct": 18.7,
+            "total": 150
           }
         ]
       },
@@ -2361,7 +2344,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/cdagimhkcpohhjipcnpaaebppnmgegjo",
       "version": "1.0.06",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Social Media",
       "platform": "Google Chrome",
       "description": {
@@ -2395,7 +2378,7 @@
         "https://lh3.googleusercontent.com/T3taDYk0NMkaj13dj-P7MSX8BSjVXV4YvYapqbDyivbDQ3dBUkCduP1wJJ6nmdr3JPRFmeB1k6cMXIf4pwqhY-68p-A"
       ],
       "analytics": {
-        "totalInstalls": 1335,
+        "totalInstalls": 1503,
         "installations": [
           {
             "date": "02-07-2026",
@@ -3016,37 +2999,33 @@
           {
             "date": "14-12-2026",
             "total": 32
+          },
+          {
+            "date": "15-12-2026",
+            "total": 30
+          },
+          {
+            "date": "16-12-2026",
+            "total": 27
+          },
+          {
+            "date": "17-12-2026",
+            "total": 27
+          },
+          {
+            "date": "18-12-2026",
+            "total": 28
+          },
+          {
+            "date": "19-12-2026",
+            "total": 30
+          },
+          {
+            "date": "20-12-2026",
+            "total": 26
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 145
-          },
-          {
-            "date": "16-11-2026",
-            "total": 144
-          },
-          {
-            "date": "17-11-2026",
-            "total": 150
-          },
-          {
-            "date": "18-11-2026",
-            "total": 154
-          },
-          {
-            "date": "19-11-2026",
-            "total": 155
-          },
-          {
-            "date": "20-11-2026",
-            "total": 161
-          },
-          {
-            "date": "21-11-2026",
-            "total": 163
-          },
           {
             "date": "22-11-2026",
             "total": 165
@@ -3138,35 +3117,43 @@
           {
             "date": "14-12-2026",
             "total": 193
+          },
+          {
+            "date": "15-12-2026",
+            "total": 185
+          },
+          {
+            "date": "16-12-2026",
+            "total": 187
+          },
+          {
+            "date": "17-12-2026",
+            "total": 181
+          },
+          {
+            "date": "18-12-2026",
+            "total": 175
+          },
+          {
+            "date": "19-12-2026",
+            "total": 181
+          },
+          {
+            "date": "20-12-2026",
+            "total": 182
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 86,
-          "AU": 6,
-          "DE": 3,
-          "GB": 2,
-          "CA": 1,
+          "US": 79,
+          "AU": 5,
+          "DE": 2,
+          "IN": 2,
+          "BR": 1,
           "other": 2
         },
         "uninstalls": 19,
         "uninstallsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 1
-          },
-          {
-            "date": "16-11-2026",
-            "total": 1
-          },
-          {
-            "date": "17-11-2026",
-            "total": 2
-          },
-          {
-            "date": "18-11-2026",
-            "total": 1
-          },
           {
             "date": "23-11-2026",
             "total": 2
@@ -3210,39 +3197,27 @@
           {
             "date": "14-12-2026",
             "total": 1
+          },
+          {
+            "date": "16-12-2026",
+            "total": 1
+          },
+          {
+            "date": "18-12-2026",
+            "total": 1
+          },
+          {
+            "date": "19-12-2026",
+            "total": 2
+          },
+          {
+            "date": "20-12-2026",
+            "total": 1
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 137,
+        "pageViews": 119,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 5
-          },
-          {
-            "date": "16-11-2026",
-            "total": 3
-          },
-          {
-            "date": "17-11-2026",
-            "total": 8
-          },
-          {
-            "date": "18-11-2026",
-            "total": 5
-          },
-          {
-            "date": "19-11-2026",
-            "total": 4
-          },
-          {
-            "date": "20-11-2026",
-            "total": 4
-          },
-          {
-            "date": "21-11-2026",
-            "total": 3
-          },
           {
             "date": "22-11-2026",
             "total": 8
@@ -3326,44 +3301,37 @@
           {
             "date": "14-12-2026",
             "total": 6
+          },
+          {
+            "date": "15-12-2026",
+            "total": 2
+          },
+          {
+            "date": "16-12-2026",
+            "total": 2
+          },
+          {
+            "date": "18-12-2026",
+            "total": 1
+          },
+          {
+            "date": "19-12-2026",
+            "total": 5
+          },
+          {
+            "date": "20-12-2026",
+            "total": 4
           }
         ],
         "pageViewsBySource": {
-          "chatgpt_com": 47,
-          "ext_sidebar": 9,
-          "ext_app_menu": 1,
-          "perplexity": 2
+          "chatgpt_com": 34,
+          "ext_sidebar": 6,
+          "perplexity": 2,
+          "app-launcher": 1,
+          "item-share-cb": 1
         },
-        "impressions": 574,
+        "impressions": 563,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 25
-          },
-          {
-            "date": "16-11-2026",
-            "total": 8
-          },
-          {
-            "date": "17-11-2026",
-            "total": 24
-          },
-          {
-            "date": "18-11-2026",
-            "total": 23
-          },
-          {
-            "date": "19-11-2026",
-            "total": 15
-          },
-          {
-            "date": "20-11-2026",
-            "total": 16
-          },
-          {
-            "date": "21-11-2026",
-            "total": 19
-          },
           {
             "date": "22-11-2026",
             "total": 20
@@ -3455,74 +3423,42 @@
           {
             "date": "14-12-2026",
             "total": 22
+          },
+          {
+            "date": "15-12-2026",
+            "total": 35
+          },
+          {
+            "date": "16-12-2026",
+            "total": 15
+          },
+          {
+            "date": "17-12-2026",
+            "total": 10
+          },
+          {
+            "date": "18-12-2026",
+            "total": 19
+          },
+          {
+            "date": "19-12-2026",
+            "total": 15
+          },
+          {
+            "date": "20-12-2026",
+            "total": 25
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 112,
-          "disabled": 23,
-          "enabledPct": 83,
-          "disabledPct": 17,
-          "total": 135,
-          "date": "14-12-2026",
+          "enabled": 113,
+          "disabled": 18,
+          "enabledPct": 86.3,
+          "disabledPct": 13.7,
+          "total": 131,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 95,
-            "disabled": 14,
-            "enabledPct": 87.2,
-            "disabledPct": 12.8,
-            "total": 109
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 94,
-            "disabled": 14,
-            "enabledPct": 87,
-            "disabledPct": 13,
-            "total": 108
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 104,
-            "disabled": 14,
-            "enabledPct": 88.1,
-            "disabledPct": 11.9,
-            "total": 118
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 100,
-            "disabled": 13,
-            "enabledPct": 88.5,
-            "disabledPct": 11.5,
-            "total": 113
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 106,
-            "disabled": 15,
-            "enabledPct": 87.6,
-            "disabledPct": 12.4,
-            "total": 121
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 100,
-            "disabled": 13,
-            "enabledPct": 88.5,
-            "disabledPct": 11.5,
-            "total": 113
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 91,
-            "disabled": 14,
-            "enabledPct": 86.7,
-            "disabledPct": 13.3,
-            "total": 105
-          },
           {
             "date": "22-11-2026",
             "enabled": 104,
@@ -3706,6 +3642,54 @@
             "enabledPct": 83,
             "disabledPct": 17,
             "total": 135
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 116,
+            "disabled": 22,
+            "enabledPct": 84.1,
+            "disabledPct": 15.9,
+            "total": 138
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 120,
+            "disabled": 17,
+            "enabledPct": 87.6,
+            "disabledPct": 12.4,
+            "total": 137
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 115,
+            "disabled": 18,
+            "enabledPct": 86.5,
+            "disabledPct": 13.5,
+            "total": 133
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 117,
+            "disabled": 17,
+            "enabledPct": 87.3,
+            "disabledPct": 12.7,
+            "total": 134
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 118,
+            "disabled": 20,
+            "enabledPct": 85.5,
+            "disabledPct": 14.5,
+            "total": 138
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 113,
+            "disabled": 18,
+            "enabledPct": 86.3,
+            "disabledPct": 13.7,
+            "total": 131
           }
         ]
       },
@@ -3739,7 +3723,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/dbkkcbfafkckhmefkpgnelikibobcabb",
       "version": "2.0.195",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Social Media",
       "platform": "Google Chrome",
       "description": {
@@ -3772,7 +3756,7 @@
         "https://lh3.googleusercontent.com/_U6Y86Wae1sM2e2HhtpeVwgKyy50ftN25r5jWp7CKjgzw3XzFe2TL3WSuGhxROU317Pf5bhAAZGoAznpOYVarSBn"
       ],
       "analytics": {
-        "totalInstalls": 7487,
+        "totalInstalls": 7832,
         "installations": [
           {
             "date": "18-05-2026",
@@ -4573,37 +4557,33 @@
           {
             "date": "14-12-2026",
             "total": 74
+          },
+          {
+            "date": "15-12-2026",
+            "total": 48
+          },
+          {
+            "date": "16-12-2026",
+            "total": 52
+          },
+          {
+            "date": "17-12-2026",
+            "total": 58
+          },
+          {
+            "date": "18-12-2026",
+            "total": 54
+          },
+          {
+            "date": "19-12-2026",
+            "total": 62
+          },
+          {
+            "date": "20-12-2026",
+            "total": 71
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 2872
-          },
-          {
-            "date": "16-11-2026",
-            "total": 2885
-          },
-          {
-            "date": "17-11-2026",
-            "total": 2911
-          },
-          {
-            "date": "18-11-2026",
-            "total": 2925
-          },
-          {
-            "date": "19-11-2026",
-            "total": 2954
-          },
-          {
-            "date": "20-11-2026",
-            "total": 2975
-          },
-          {
-            "date": "21-11-2026",
-            "total": 2998
-          },
           {
             "date": "22-11-2026",
             "total": 3005
@@ -4695,47 +4675,43 @@
           {
             "date": "14-12-2026",
             "total": 3354
+          },
+          {
+            "date": "15-12-2026",
+            "total": 3357
+          },
+          {
+            "date": "16-12-2026",
+            "total": 3373
+          },
+          {
+            "date": "17-12-2026",
+            "total": 3384
+          },
+          {
+            "date": "18-12-2026",
+            "total": 3390
+          },
+          {
+            "date": "19-12-2026",
+            "total": 3410
+          },
+          {
+            "date": "20-12-2026",
+            "total": 3447
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 244,
-          "IN": 123,
-          "BR": 85,
-          "DE": 47,
-          "GB": 20,
-          "other": 29
+          "US": 230,
+          "IN": 108,
+          "BR": 81,
+          "DE": 42,
+          "GB": 22,
+          "other": 22
         },
-        "uninstalls": 639,
+        "uninstalls": 579,
         "uninstallsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 32
-          },
-          {
-            "date": "16-11-2026",
-            "total": 28
-          },
-          {
-            "date": "17-11-2026",
-            "total": 26
-          },
-          {
-            "date": "18-11-2026",
-            "total": 21
-          },
-          {
-            "date": "19-11-2026",
-            "total": 16
-          },
-          {
-            "date": "20-11-2026",
-            "total": 26
-          },
-          {
-            "date": "21-11-2026",
-            "total": 19
-          },
           {
             "date": "22-11-2026",
             "total": 29
@@ -4827,39 +4803,35 @@
           {
             "date": "14-12-2026",
             "total": 32
+          },
+          {
+            "date": "15-12-2026",
+            "total": 10
+          },
+          {
+            "date": "16-12-2026",
+            "total": 21
+          },
+          {
+            "date": "17-12-2026",
+            "total": 17
+          },
+          {
+            "date": "18-12-2026",
+            "total": 18
+          },
+          {
+            "date": "19-12-2026",
+            "total": 24
+          },
+          {
+            "date": "20-12-2026",
+            "total": 18
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 3044,
+        "pageViews": 2707,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 100
-          },
-          {
-            "date": "16-11-2026",
-            "total": 109
-          },
-          {
-            "date": "17-11-2026",
-            "total": 120
-          },
-          {
-            "date": "18-11-2026",
-            "total": 124
-          },
-          {
-            "date": "19-11-2026",
-            "total": 113
-          },
-          {
-            "date": "20-11-2026",
-            "total": 111
-          },
-          {
-            "date": "21-11-2026",
-            "total": 121
-          },
           {
             "date": "22-11-2026",
             "total": 94
@@ -4951,52 +4923,50 @@
           {
             "date": "14-12-2026",
             "total": 114
+          },
+          {
+            "date": "15-12-2026",
+            "total": 55
+          },
+          {
+            "date": "16-12-2026",
+            "total": 75
+          },
+          {
+            "date": "17-12-2026",
+            "total": 72
+          },
+          {
+            "date": "18-12-2026",
+            "total": 91
+          },
+          {
+            "date": "19-12-2026",
+            "total": 89
+          },
+          {
+            "date": "20-12-2026",
+            "total": 79
           }
         ],
         "pageViewsBySource": {
-          "chatgpt_com": 140,
-          "ext_sidebar": 131,
-          "ext_app_menu": 57,
-          "app-launcher": 4,
-          "google": 2,
-          "ext_ntp_promo_1p": 2,
-          "ext_extensions_menu": 10,
+          "chatgpt_com": 128,
+          "ext_sidebar": 103,
+          "app-launcher": 8,
+          "ext_app_menu": 54,
+          "ext_extensions_menu": 9,
+          "bgads": 1,
           "producthunt": 1,
           "chrome-app-launcher": 1,
           "item-share-cb": 2,
           "item-share-whatsapp": 1,
-          "bgads": 1
+          "perplexity": 1,
+          "google": 2,
+          "ext_ntp_promo_1p": 2,
+          "bgads1": 1
         },
-        "impressions": 27954,
+        "impressions": 22961,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 1336
-          },
-          {
-            "date": "16-11-2026",
-            "total": 1362
-          },
-          {
-            "date": "17-11-2026",
-            "total": 1375
-          },
-          {
-            "date": "18-11-2026",
-            "total": 1553
-          },
-          {
-            "date": "19-11-2026",
-            "total": 1461
-          },
-          {
-            "date": "20-11-2026",
-            "total": 1220
-          },
-          {
-            "date": "21-11-2026",
-            "total": 1056
-          },
           {
             "date": "22-11-2026",
             "total": 1152
@@ -5088,74 +5058,42 @@
           {
             "date": "14-12-2026",
             "total": 704
+          },
+          {
+            "date": "15-12-2026",
+            "total": 700
+          },
+          {
+            "date": "16-12-2026",
+            "total": 719
+          },
+          {
+            "date": "17-12-2026",
+            "total": 724
+          },
+          {
+            "date": "18-12-2026",
+            "total": 628
+          },
+          {
+            "date": "19-12-2026",
+            "total": 811
+          },
+          {
+            "date": "20-12-2026",
+            "total": 788
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 2159,
-          "disabled": 476,
-          "enabledPct": 81.9,
-          "disabledPct": 18.1,
-          "total": 2635,
-          "date": "14-12-2026",
+          "enabled": 2090,
+          "disabled": 453,
+          "enabledPct": 82.2,
+          "disabledPct": 17.8,
+          "total": 2543,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 1763,
-            "disabled": 417,
-            "enabledPct": 80.9,
-            "disabledPct": 19.1,
-            "total": 2180
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 1810,
-            "disabled": 423,
-            "enabledPct": 81.1,
-            "disabledPct": 18.9,
-            "total": 2233
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 1854,
-            "disabled": 441,
-            "enabledPct": 80.8,
-            "disabledPct": 19.2,
-            "total": 2295
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 1842,
-            "disabled": 453,
-            "enabledPct": 80.3,
-            "disabledPct": 19.7,
-            "total": 2295
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 1848,
-            "disabled": 446,
-            "enabledPct": 80.6,
-            "disabledPct": 19.4,
-            "total": 2294
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 1854,
-            "disabled": 419,
-            "enabledPct": 81.6,
-            "disabledPct": 18.4,
-            "total": 2273
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 1794,
-            "disabled": 407,
-            "enabledPct": 81.5,
-            "disabledPct": 18.5,
-            "total": 2201
-          },
           {
             "date": "22-11-2026",
             "enabled": 1842,
@@ -5339,6 +5277,54 @@
             "enabledPct": 81.9,
             "disabledPct": 18.1,
             "total": 2635
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 2160,
+            "disabled": 475,
+            "enabledPct": 82,
+            "disabledPct": 18,
+            "total": 2635
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 2140,
+            "disabled": 477,
+            "enabledPct": 81.8,
+            "disabledPct": 18.2,
+            "total": 2617
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 2115,
+            "disabled": 473,
+            "enabledPct": 81.7,
+            "disabledPct": 18.3,
+            "total": 2588
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 2078,
+            "disabled": 470,
+            "enabledPct": 81.6,
+            "disabledPct": 18.4,
+            "total": 2548
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 1989,
+            "disabled": 448,
+            "enabledPct": 81.6,
+            "disabledPct": 18.4,
+            "total": 2437
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 2090,
+            "disabled": 453,
+            "enabledPct": 82.2,
+            "disabledPct": 17.8,
+            "total": 2543
           }
         ]
       },
@@ -5372,7 +5358,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/dfkkbbcdbjaecgnaocgfonoodmfmkmmm",
       "version": "1.0.13",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "AI Assistant",
       "platform": "Google Chrome",
       "description": {
@@ -5403,7 +5389,7 @@
         "https://lh3.googleusercontent.com/cpNwIBaKNxEhvOJC8Tnk7In0kGzDLyUarbXCbqdKaH090L-O-e1x0MheXVw7ssP9PVq0u57dHT6rUlw3j8M3koBKDS8"
       ],
       "analytics": {
-        "totalInstalls": 1372,
+        "totalInstalls": 1535,
         "installations": [
           {
             "date": "22-05-2026",
@@ -6172,37 +6158,33 @@
           {
             "date": "14-12-2026",
             "total": 30
+          },
+          {
+            "date": "15-12-2026",
+            "total": 28
+          },
+          {
+            "date": "16-12-2026",
+            "total": 28
+          },
+          {
+            "date": "17-12-2026",
+            "total": 27
+          },
+          {
+            "date": "18-12-2026",
+            "total": 27
+          },
+          {
+            "date": "19-12-2026",
+            "total": 26
+          },
+          {
+            "date": "20-12-2026",
+            "total": 27
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 81
-          },
-          {
-            "date": "16-11-2026",
-            "total": 82
-          },
-          {
-            "date": "17-11-2026",
-            "total": 83
-          },
-          {
-            "date": "18-11-2026",
-            "total": 83
-          },
-          {
-            "date": "19-11-2026",
-            "total": 84
-          },
-          {
-            "date": "20-11-2026",
-            "total": 83
-          },
-          {
-            "date": "21-11-2026",
-            "total": 85
-          },
           {
             "date": "22-11-2026",
             "total": 78
@@ -6294,11 +6276,35 @@
           {
             "date": "14-12-2026",
             "total": 79
+          },
+          {
+            "date": "15-12-2026",
+            "total": 77
+          },
+          {
+            "date": "16-12-2026",
+            "total": 76
+          },
+          {
+            "date": "17-12-2026",
+            "total": 73
+          },
+          {
+            "date": "18-12-2026",
+            "total": 72
+          },
+          {
+            "date": "19-12-2026",
+            "total": 71
+          },
+          {
+            "date": "20-12-2026",
+            "total": 70
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 68,
+          "US": 67,
           "AU": 1
         },
         "uninstalls": 2,
@@ -6311,30 +6317,6 @@
         "uninstallsByRegion": {},
         "pageViews": 26,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 1
-          },
-          {
-            "date": "16-11-2026",
-            "total": 2
-          },
-          {
-            "date": "17-11-2026",
-            "total": 1
-          },
-          {
-            "date": "18-11-2026",
-            "total": 1
-          },
-          {
-            "date": "19-11-2026",
-            "total": 2
-          },
-          {
-            "date": "21-11-2026",
-            "total": 1
-          },
           {
             "date": "22-11-2026",
             "total": 2
@@ -6374,39 +6356,35 @@
           {
             "date": "13-12-2026",
             "total": 1
+          },
+          {
+            "date": "15-12-2026",
+            "total": 1
+          },
+          {
+            "date": "16-12-2026",
+            "total": 1
+          },
+          {
+            "date": "17-12-2026",
+            "total": 2
+          },
+          {
+            "date": "18-12-2026",
+            "total": 1
+          },
+          {
+            "date": "19-12-2026",
+            "total": 2
+          },
+          {
+            "date": "20-12-2026",
+            "total": 1
           }
         ],
         "pageViewsBySource": {},
-        "impressions": 267,
+        "impressions": 235,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 11
-          },
-          {
-            "date": "16-11-2026",
-            "total": 9
-          },
-          {
-            "date": "17-11-2026",
-            "total": 17
-          },
-          {
-            "date": "18-11-2026",
-            "total": 13
-          },
-          {
-            "date": "19-11-2026",
-            "total": 5
-          },
-          {
-            "date": "20-11-2026",
-            "total": 11
-          },
-          {
-            "date": "21-11-2026",
-            "total": 10
-          },
           {
             "date": "22-11-2026",
             "total": 7
@@ -6498,74 +6476,42 @@
           {
             "date": "14-12-2026",
             "total": 4
+          },
+          {
+            "date": "15-12-2026",
+            "total": 8
+          },
+          {
+            "date": "16-12-2026",
+            "total": 8
+          },
+          {
+            "date": "17-12-2026",
+            "total": 5
+          },
+          {
+            "date": "18-12-2026",
+            "total": 7
+          },
+          {
+            "date": "19-12-2026",
+            "total": 9
+          },
+          {
+            "date": "20-12-2026",
+            "total": 7
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 47,
+          "enabled": 46,
           "disabled": 4,
-          "enabledPct": 92.2,
-          "disabledPct": 7.8,
-          "total": 51,
-          "date": "14-12-2026",
+          "enabledPct": 92,
+          "disabledPct": 8,
+          "total": 50,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 55,
-            "disabled": 4,
-            "enabledPct": 93.2,
-            "disabledPct": 6.8,
-            "total": 59
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 53,
-            "disabled": 2,
-            "enabledPct": 96.4,
-            "disabledPct": 3.6,
-            "total": 55
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 55,
-            "disabled": 3,
-            "enabledPct": 94.8,
-            "disabledPct": 5.2,
-            "total": 58
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 55,
-            "disabled": 3,
-            "enabledPct": 94.8,
-            "disabledPct": 5.2,
-            "total": 58
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 56,
-            "disabled": 3,
-            "enabledPct": 94.9,
-            "disabledPct": 5.1,
-            "total": 59
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 54,
-            "disabled": 3,
-            "enabledPct": 94.7,
-            "disabledPct": 5.3,
-            "total": 57
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 51,
-            "disabled": 3,
-            "enabledPct": 94.4,
-            "disabledPct": 5.6,
-            "total": 54
-          },
           {
             "date": "22-11-2026",
             "enabled": 48,
@@ -6749,6 +6695,54 @@
             "enabledPct": 92.2,
             "disabledPct": 7.8,
             "total": 51
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 48,
+            "disabled": 5,
+            "enabledPct": 90.6,
+            "disabledPct": 9.4,
+            "total": 53
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 52,
+            "disabled": 5,
+            "enabledPct": 91.2,
+            "disabledPct": 8.8,
+            "total": 57
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 52,
+            "disabled": 5,
+            "enabledPct": 91.2,
+            "disabledPct": 8.8,
+            "total": 57
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 49,
+            "disabled": 3,
+            "enabledPct": 94.2,
+            "disabledPct": 5.8,
+            "total": 52
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 47,
+            "disabled": 5,
+            "enabledPct": 90.4,
+            "disabledPct": 9.6,
+            "total": 52
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 46,
+            "disabled": 4,
+            "enabledPct": 92,
+            "disabledPct": 8,
+            "total": 50
           }
         ]
       },
@@ -6782,7 +6776,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/dpfdehgiffggecppcbkdacbifbljeiii",
       "version": "1.0.15",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Social Media",
       "platform": "Google Chrome",
       "description": {
@@ -6814,7 +6808,7 @@
         "https://lh3.googleusercontent.com/cH5ziTnmB2zybyB8KKAhOmq9bwt47KXlLZkNnWo7TtKBlattOFtPe4lGkiVSxPDy8yUJeel83ZMFHNWpMa8Z5d-EhWI"
       ],
       "analytics": {
-        "totalInstalls": 1409,
+        "totalInstalls": 1579,
         "installations": [
           {
             "date": "19-06-2026",
@@ -7483,37 +7477,33 @@
           {
             "date": "14-12-2026",
             "total": 37
+          },
+          {
+            "date": "15-12-2026",
+            "total": 29
+          },
+          {
+            "date": "16-12-2026",
+            "total": 28
+          },
+          {
+            "date": "17-12-2026",
+            "total": 28
+          },
+          {
+            "date": "18-12-2026",
+            "total": 30
+          },
+          {
+            "date": "19-12-2026",
+            "total": 26
+          },
+          {
+            "date": "20-12-2026",
+            "total": 29
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 132
-          },
-          {
-            "date": "16-11-2026",
-            "total": 134
-          },
-          {
-            "date": "17-11-2026",
-            "total": 133
-          },
-          {
-            "date": "18-11-2026",
-            "total": 135
-          },
-          {
-            "date": "19-11-2026",
-            "total": 134
-          },
-          {
-            "date": "20-11-2026",
-            "total": 137
-          },
-          {
-            "date": "21-11-2026",
-            "total": 141
-          },
           {
             "date": "22-11-2026",
             "total": 156
@@ -7605,18 +7595,42 @@
           {
             "date": "14-12-2026",
             "total": 202
+          },
+          {
+            "date": "15-12-2026",
+            "total": 202
+          },
+          {
+            "date": "16-12-2026",
+            "total": 200
+          },
+          {
+            "date": "17-12-2026",
+            "total": 204
+          },
+          {
+            "date": "18-12-2026",
+            "total": 206
+          },
+          {
+            "date": "19-12-2026",
+            "total": 207
+          },
+          {
+            "date": "20-12-2026",
+            "total": 210
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 74,
-          "IN": 14,
+          "US": 71,
+          "IN": 13,
           "BR": 4,
-          "GB": 3,
+          "GB": 4,
           "AU": 2,
           "other": 1
         },
-        "uninstalls": 35,
+        "uninstalls": 39,
         "uninstallsOverTime": [
           {
             "date": "22-11-2026",
@@ -7685,39 +7699,19 @@
           {
             "date": "14-12-2026",
             "total": 1
+          },
+          {
+            "date": "15-12-2026",
+            "total": 1
+          },
+          {
+            "date": "18-12-2026",
+            "total": 3
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 282,
+        "pageViews": 295,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 3
-          },
-          {
-            "date": "16-11-2026",
-            "total": 4
-          },
-          {
-            "date": "17-11-2026",
-            "total": 7
-          },
-          {
-            "date": "18-11-2026",
-            "total": 2
-          },
-          {
-            "date": "19-11-2026",
-            "total": 6
-          },
-          {
-            "date": "20-11-2026",
-            "total": 3
-          },
-          {
-            "date": "21-11-2026",
-            "total": 6
-          },
           {
             "date": "22-11-2026",
             "total": 28
@@ -7809,46 +7803,43 @@
           {
             "date": "14-12-2026",
             "total": 13
-          }
-        ],
-        "pageViewsBySource": {
-          "ext_sidebar": 13,
-          "ext_app_menu": 41,
-          "chatgpt_com": 12,
-          "item-share-cb": 1,
-          "ext_extensions_menu": 1,
-          "app-launcher": 2
-        },
-        "impressions": 542,
-        "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 13
           },
           {
-            "date": "16-11-2026",
-            "total": 23
+            "date": "15-12-2026",
+            "total": 4
           },
           {
-            "date": "17-11-2026",
+            "date": "16-12-2026",
+            "total": 7
+          },
+          {
+            "date": "17-12-2026",
+            "total": 7
+          },
+          {
+            "date": "18-12-2026",
             "total": 9
           },
           {
-            "date": "18-11-2026",
-            "total": 14
+            "date": "19-12-2026",
+            "total": 4
           },
           {
-            "date": "19-11-2026",
-            "total": 12
-          },
-          {
-            "date": "20-11-2026",
-            "total": 11
-          },
-          {
-            "date": "21-11-2026",
-            "total": 17
-          },
+            "date": "20-12-2026",
+            "total": 13
+          }
+        ],
+        "pageViewsBySource": {
+          "chatgpt_com": 11,
+          "ext_app_menu": 41,
+          "ext_sidebar": 17,
+          "ext_extensions_menu": 1,
+          "item-share-cb": 1,
+          "commentgrid": 1,
+          "app-launcher": 2
+        },
+        "impressions": 498,
+        "impressionsAcrossChromeWebStore": [
           {
             "date": "22-11-2026",
             "total": 27
@@ -7940,74 +7931,42 @@
           {
             "date": "14-12-2026",
             "total": 13
+          },
+          {
+            "date": "15-12-2026",
+            "total": 11
+          },
+          {
+            "date": "16-12-2026",
+            "total": 20
+          },
+          {
+            "date": "17-12-2026",
+            "total": 4
+          },
+          {
+            "date": "18-12-2026",
+            "total": 8
+          },
+          {
+            "date": "19-12-2026",
+            "total": 8
+          },
+          {
+            "date": "20-12-2026",
+            "total": 4
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 140,
-          "disabled": 15,
-          "enabledPct": 90.3,
-          "disabledPct": 9.7,
-          "total": 155,
-          "date": "14-12-2026",
+          "enabled": 103,
+          "disabled": 11,
+          "enabledPct": 90.4,
+          "disabledPct": 9.6,
+          "total": 114,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 67,
-            "disabled": 9,
-            "enabledPct": 88.2,
-            "disabledPct": 11.8,
-            "total": 76
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 88,
-            "disabled": 10,
-            "enabledPct": 89.8,
-            "disabledPct": 10.2,
-            "total": 98
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 88,
-            "disabled": 10,
-            "enabledPct": 89.8,
-            "disabledPct": 10.2,
-            "total": 98
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 93,
-            "disabled": 9,
-            "enabledPct": 91.2,
-            "disabledPct": 8.8,
-            "total": 102
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 91,
-            "disabled": 9,
-            "enabledPct": 91,
-            "disabledPct": 9,
-            "total": 100
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 73,
-            "disabled": 8,
-            "enabledPct": 90.1,
-            "disabledPct": 9.9,
-            "total": 81
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 64,
-            "disabled": 8,
-            "enabledPct": 88.9,
-            "disabledPct": 11.1,
-            "total": 72
-          },
           {
             "date": "22-11-2026",
             "enabled": 94,
@@ -8191,6 +8150,54 @@
             "enabledPct": 90.3,
             "disabledPct": 9.7,
             "total": 155
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 133,
+            "disabled": 16,
+            "enabledPct": 89.3,
+            "disabledPct": 10.7,
+            "total": 149
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 130,
+            "disabled": 12,
+            "enabledPct": 91.5,
+            "disabledPct": 8.5,
+            "total": 142
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 132,
+            "disabled": 14,
+            "enabledPct": 90.4,
+            "disabledPct": 9.6,
+            "total": 146
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 123,
+            "disabled": 15,
+            "enabledPct": 89.1,
+            "disabledPct": 10.9,
+            "total": 138
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 91,
+            "disabled": 15,
+            "enabledPct": 85.8,
+            "disabledPct": 14.2,
+            "total": 106
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 103,
+            "disabled": 11,
+            "enabledPct": 90.4,
+            "disabledPct": 9.6,
+            "total": 114
           }
         ]
       },
@@ -8225,7 +8232,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/epokpidfnienjjfncmhnallghfhaijbj",
       "version": "1.0.366",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Social Media",
       "platform": "Google Chrome",
       "description": {
@@ -8262,7 +8269,7 @@
         "https://lh3.googleusercontent.com/APIpCnxLUN0cytNyk8acOmzOlt-5EQ1qumAqEJ-42bEXCQeTDTJiGVPfoTrnjGEQsZnX6hGB3ewKHH4f8hGOIHv4UQ"
       ],
       "analytics": {
-        "totalInstalls": 1191,
+        "totalInstalls": 1348,
         "installations": [
           {
             "date": "14-05-2026",
@@ -9063,37 +9070,33 @@
           {
             "date": "14-12-2026",
             "total": 28
+          },
+          {
+            "date": "15-12-2026",
+            "total": 26
+          },
+          {
+            "date": "16-12-2026",
+            "total": 29
+          },
+          {
+            "date": "17-12-2026",
+            "total": 26
+          },
+          {
+            "date": "18-12-2026",
+            "total": 26
+          },
+          {
+            "date": "19-12-2026",
+            "total": 25
+          },
+          {
+            "date": "20-12-2026",
+            "total": 25
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 36
-          },
-          {
-            "date": "16-11-2026",
-            "total": 35
-          },
-          {
-            "date": "17-11-2026",
-            "total": 33
-          },
-          {
-            "date": "18-11-2026",
-            "total": 34
-          },
-          {
-            "date": "19-11-2026",
-            "total": 32
-          },
-          {
-            "date": "20-11-2026",
-            "total": 33
-          },
-          {
-            "date": "21-11-2026",
-            "total": 34
-          },
           {
             "date": "22-11-2026",
             "total": 33
@@ -9184,45 +9187,42 @@
           },
           {
             "date": "14-12-2026",
+            "total": 33
+          },
+          {
+            "date": "15-12-2026",
+            "total": 33
+          },
+          {
+            "date": "16-12-2026",
+            "total": 35
+          },
+          {
+            "date": "17-12-2026",
+            "total": 34
+          },
+          {
+            "date": "18-12-2026",
+            "total": 33
+          },
+          {
+            "date": "19-12-2026",
+            "total": 34
+          },
+          {
+            "date": "20-12-2026",
             "total": 33
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 37,
-          "AU": 1
+          "US": 36,
+          "AU": 1,
+          "BR": 1
         },
         "uninstalls": 0,
         "uninstallsOverTime": [
           {
-            "date": "15-11-2026",
-            "total": 0
-          },
-          {
-            "date": "16-11-2026",
-            "total": 0
-          },
-          {
-            "date": "17-11-2026",
-            "total": 0
-          },
-          {
-            "date": "18-11-2026",
-            "total": 0
-          },
-          {
-            "date": "19-11-2026",
-            "total": 0
-          },
-          {
-            "date": "20-11-2026",
-            "total": 0
-          },
-          {
-            "date": "21-11-2026",
-            "total": 0
-          },
-          {
             "date": "22-11-2026",
             "total": 0
           },
@@ -9312,28 +9312,36 @@
           },
           {
             "date": "14-12-2026",
+            "total": 0
+          },
+          {
+            "date": "15-12-2026",
+            "total": 0
+          },
+          {
+            "date": "16-12-2026",
+            "total": 0
+          },
+          {
+            "date": "17-12-2026",
+            "total": 0
+          },
+          {
+            "date": "18-12-2026",
+            "total": 0
+          },
+          {
+            "date": "19-12-2026",
+            "total": 0
+          },
+          {
+            "date": "20-12-2026",
             "total": 0
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 30,
+        "pageViews": 27,
         "pageViewsOverTime": [
-          {
-            "date": "16-11-2026",
-            "total": 2
-          },
-          {
-            "date": "17-11-2026",
-            "total": 1
-          },
-          {
-            "date": "18-11-2026",
-            "total": 2
-          },
-          {
-            "date": "20-11-2026",
-            "total": 2
-          },
           {
             "date": "22-11-2026",
             "total": 1
@@ -9397,35 +9405,27 @@
           {
             "date": "13-12-2026",
             "total": 1
+          },
+          {
+            "date": "15-12-2026",
+            "total": 1
+          },
+          {
+            "date": "16-12-2026",
+            "total": 1
+          },
+          {
+            "date": "18-12-2026",
+            "total": 1
+          },
+          {
+            "date": "20-12-2026",
+            "total": 1
           }
         ],
         "pageViewsBySource": {},
-        "impressions": 91,
+        "impressions": 80,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 7
-          },
-          {
-            "date": "16-11-2026",
-            "total": 3
-          },
-          {
-            "date": "17-11-2026",
-            "total": 3
-          },
-          {
-            "date": "18-11-2026",
-            "total": 2
-          },
-          {
-            "date": "19-11-2026",
-            "total": 3
-          },
-          {
-            "date": "20-11-2026",
-            "total": 5
-          },
           {
             "date": "22-11-2026",
             "total": 2
@@ -9508,75 +9508,35 @@
           },
           {
             "date": "14-12-2026",
+            "total": 1
+          },
+          {
+            "date": "15-12-2026",
+            "total": 1
+          },
+          {
+            "date": "16-12-2026",
+            "total": 5
+          },
+          {
+            "date": "18-12-2026",
+            "total": 5
+          },
+          {
+            "date": "19-12-2026",
             "total": 1
           }
         ],
         "enabledVsDisabled": {
           "enabled": 22,
-          "disabled": 5,
-          "enabledPct": 81.5,
-          "disabledPct": 18.5,
-          "total": 27,
-          "date": "14-12-2026",
+          "disabled": 3,
+          "enabledPct": 88,
+          "disabledPct": 12,
+          "total": 25,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 18,
-            "disabled": 2,
-            "enabledPct": 90,
-            "disabledPct": 10,
-            "total": 20
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 25,
-            "disabled": 2,
-            "enabledPct": 92.6,
-            "disabledPct": 7.4,
-            "total": 27
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 24,
-            "disabled": 2,
-            "enabledPct": 92.3,
-            "disabledPct": 7.7,
-            "total": 26
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 22,
-            "disabled": 1,
-            "enabledPct": 95.7,
-            "disabledPct": 4.3,
-            "total": 23
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 21,
-            "disabled": 3,
-            "enabledPct": 87.5,
-            "disabledPct": 12.5,
-            "total": 24
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 19,
-            "disabled": 2,
-            "enabledPct": 90.5,
-            "disabledPct": 9.5,
-            "total": 21
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 15,
-            "disabled": 2,
-            "enabledPct": 88.2,
-            "disabledPct": 11.8,
-            "total": 17
-          },
           {
             "date": "22-11-2026",
             "enabled": 21,
@@ -9760,6 +9720,54 @@
             "enabledPct": 81.5,
             "disabledPct": 18.5,
             "total": 27
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 22,
+            "disabled": 5,
+            "enabledPct": 81.5,
+            "disabledPct": 18.5,
+            "total": 27
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 21,
+            "disabled": 4,
+            "enabledPct": 84,
+            "disabledPct": 16,
+            "total": 25
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 23,
+            "disabled": 5,
+            "enabledPct": 82.1,
+            "disabledPct": 17.9,
+            "total": 28
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 19,
+            "disabled": 4,
+            "enabledPct": 82.6,
+            "disabledPct": 17.4,
+            "total": 23
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 16,
+            "disabled": 3,
+            "enabledPct": 84.2,
+            "disabledPct": 15.8,
+            "total": 19
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 22,
+            "disabled": 3,
+            "enabledPct": 88,
+            "disabledPct": 12,
+            "total": 25
           }
         ]
       },
@@ -9795,12 +9803,12 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/flgffomdohbmbdcofkpoladpilbmohfj",
       "version": "1.0.133",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Productivity",
       "platform": "Google Chrome",
       "description": {
-        "short": "View how any Instagram Reel or page is performing in one click! Real views, likes, shares, comments & more - complex formulas made simple.",
-        "full": "View how any Instagram Reel or page is performing in one click! Real views, likes, shares, comments & more - complex formulas made simple.\n\nInstagram hides or softens view counts in the feed. IG Reels Insight adds a Views button on Reels and also adds a ton of other useful data, such as:\n\n- Real view / play counts for the reel you're watching\n- Engagement metrics: likes, comments, reposts, engagement rate, and key ratios\n- Performance score (0-100): how strongly the reel overperformed its own account baseline and reached beyond existing followers\n- Plain-language verdict: a short summary of what's working (or not)\n- Velocity: views and engagement over time, adjusted for reel age\n- Recent reels: quick comparison with the creator's latest clips\n- Account health: posting consistency, quality pattern, and trend\n\nBuilt for creative evaluation:\nThe score emphasizes overperformance and reach; useful when spotting strong creative, researching competitors, or deciding what deserves ad spend, not just raw vanity metrics.\n\nHow it works:\n1. Open Instagram while logged in\n2. Go to any reel\n3. Click on the \"Eye\" icon\n\nNo separate popup or settings page. Everything runs on Instagram in your browser session.\n\nNote: You must be logged into Instagram in Chrome."
+        "short": "Have you ever wondered what are the most viral videos of an Instagram account? Or the reel with most likes? Or, maybe, the REAL engagement rate of an Instagram account, based on all reels?",
+        "full": "Have you ever wondered what are the most viral videos of an Instagram account? Or the reel with most likes? Or, maybe, the REAL engagement rate of an Instagram account, based on all reels? \n\nNow you can!\n\nSort reels, view engagement rate, total views/likes/comments/shares, growth pattern and much more. \n\nThis is a must have tool to study competitors, find inspiration, and know what to copy (and what to skip). \n\nBuilt for creators, editors, and social media teams. Or just curious casual users!\n\nSome other useful features include:\n\n- Real view / play counts for the reel you're watching\n- Engagement metrics: likes, comments, reposts, engagement rate, and key ratios\n- Performance score (0-100): how strongly the reel overperformed its own account baseline and reached beyond existing followers\n- Plain-language verdict: a short summary of what's working (or not)\n- Velocity: views and engagement over time, adjusted for reel age\n- Recent reels: quick comparison with the creator's latest clips\n- Account health: posting consistency, quality pattern, and trend\n- And more!\n\nBuilt for creative evaluation:\nThe score emphasizes overperformance and reach; useful when spotting strong creative, researching competitors, or deciding what deserves ad spend, not just raw vanity metrics.\n\nPrivacy:\n100% private, no external servers.\n\nHow it works:\n1. Open Instagram while logged in\n2. Go to any reel or account\n3. Click on the \"Eye\" icon\n\nNote: You must be logged into Instagram in Chrome."
       },
       "audience": [],
       "features": [],
@@ -9813,14 +9821,14 @@
       "primaryKeywords": [],
       "geo": [],
       "screenshots": [
+        "https://lh3.googleusercontent.com/ZG1XRYmCIj1uKuuBnt30wCCr8C0H3Xj5KZoT06S0pbiPCCYBrMDQLYSM7dyTEpGAZ3J8bAZn0Ey6eTTfTKhVkLWwoQ",
         "https://lh3.googleusercontent.com/tRPGTAHbeygq85DJak-dxdYAsSBpYMu1TR_-iKNCZt2ZtmAdHhWsr4JaOECUxbofFtb1ATtz2KMWmLrw9n7Mg3NLmw",
         "https://lh3.googleusercontent.com/YycJx4e92oEl1gwJ5l-MtCFKnxei1Pppuct6GlyOJByeNIw3r76RpTeiuBe9mt_vf6Z7-dKmsLAZDYucLdshIccpj2c",
         "https://lh3.googleusercontent.com/KJj9ow0EI7DcWHkEALRJnrVTxqR91aJe9vyTh2IuppSFvs7wUWBQXCYm9JV3mU09OhLIUbCsf-mWMVhIMCJfvx3gRA",
-        "https://lh3.googleusercontent.com/R-XEpnuXtdmzG9pEpc3N4R03wMq1utjCI5CQM3raty-9WCSMFG0EQNs9mjpxXSLlHnezjFEtX2Zfp05Xr6dOCJoYYQ",
-        "https://lh3.googleusercontent.com/3-Rwck8_zGaWhvJIUyeQDqpbhzXeERLAsSxyuSvEUVl3fHugGTOUHaBVF7ZzoMqbxCHVvs9CfBvfogpKhltc2NcDxQ"
+        "https://lh3.googleusercontent.com/IgDcGBW3iJ1TR3laKsKmAweGTlveKCkuY_9TEN96tzaKt1Ov-h6A3pkVxFCY8RsrIQZkhU19DkHO-y0DlRr1tOXF"
       ],
       "analytics": {
-        "totalInstalls": 1418,
+        "totalInstalls": 1611,
         "installations": [
           {
             "date": "14-09-2026",
@@ -10145,37 +10153,33 @@
           {
             "date": "14-12-2026",
             "total": 35
+          },
+          {
+            "date": "15-12-2026",
+            "total": 37
+          },
+          {
+            "date": "16-12-2026",
+            "total": 33
+          },
+          {
+            "date": "17-12-2026",
+            "total": 32
+          },
+          {
+            "date": "18-12-2026",
+            "total": 32
+          },
+          {
+            "date": "19-12-2026",
+            "total": 30
+          },
+          {
+            "date": "20-12-2026",
+            "total": 29
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 121
-          },
-          {
-            "date": "16-11-2026",
-            "total": 123
-          },
-          {
-            "date": "17-11-2026",
-            "total": 128
-          },
-          {
-            "date": "18-11-2026",
-            "total": 129
-          },
-          {
-            "date": "19-11-2026",
-            "total": 132
-          },
-          {
-            "date": "20-11-2026",
-            "total": 131
-          },
-          {
-            "date": "21-11-2026",
-            "total": 132
-          },
           {
             "date": "22-11-2026",
             "total": 130
@@ -10267,47 +10271,43 @@
           {
             "date": "14-12-2026",
             "total": 253
+          },
+          {
+            "date": "15-12-2026",
+            "total": 257
+          },
+          {
+            "date": "16-12-2026",
+            "total": 263
+          },
+          {
+            "date": "17-12-2026",
+            "total": 260
+          },
+          {
+            "date": "18-12-2026",
+            "total": 267
+          },
+          {
+            "date": "19-12-2026",
+            "total": 269
+          },
+          {
+            "date": "20-12-2026",
+            "total": 267
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 89,
-          "BR": 49,
-          "GB": 6,
-          "DE": 5,
+          "US": 86,
+          "BR": 52,
+          "GB": 5,
           "AU": 4,
+          "DE": 4,
           "other": 3
         },
-        "uninstalls": 149,
+        "uninstalls": 162,
         "uninstallsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 2
-          },
-          {
-            "date": "16-11-2026",
-            "total": 1
-          },
-          {
-            "date": "17-11-2026",
-            "total": 4
-          },
-          {
-            "date": "18-11-2026",
-            "total": 7
-          },
-          {
-            "date": "19-11-2026",
-            "total": 2
-          },
-          {
-            "date": "20-11-2026",
-            "total": 1
-          },
-          {
-            "date": "21-11-2026",
-            "total": 2
-          },
           {
             "date": "22-11-2026",
             "total": 5
@@ -10399,39 +10399,35 @@
           {
             "date": "14-12-2026",
             "total": 3
-          }
-        ],
-        "uninstallsByRegion": {},
-        "pageViews": 862,
-        "pageViewsOverTime": [
+          },
           {
-            "date": "15-11-2026",
+            "date": "15-12-2026",
+            "total": 7
+          },
+          {
+            "date": "16-12-2026",
             "total": 8
           },
           {
-            "date": "16-11-2026",
-            "total": 11
+            "date": "17-12-2026",
+            "total": 4
           },
           {
-            "date": "17-11-2026",
-            "total": 11
+            "date": "18-12-2026",
+            "total": 5
           },
           {
-            "date": "18-11-2026",
-            "total": 19
+            "date": "19-12-2026",
+            "total": 4
           },
           {
-            "date": "19-11-2026",
-            "total": 13
-          },
-          {
-            "date": "20-11-2026",
-            "total": 17
-          },
-          {
-            "date": "21-11-2026",
-            "total": 24
-          },
+            "date": "20-12-2026",
+            "total": 4
+          }
+        ],
+        "uninstallsByRegion": {},
+        "pageViews": 876,
+        "pageViewsOverTime": [
           {
             "date": "22-11-2026",
             "total": 31
@@ -10523,44 +10519,40 @@
           {
             "date": "14-12-2026",
             "total": 23
+          },
+          {
+            "date": "15-12-2026",
+            "total": 22
+          },
+          {
+            "date": "16-12-2026",
+            "total": 26
+          },
+          {
+            "date": "17-12-2026",
+            "total": 23
+          },
+          {
+            "date": "18-12-2026",
+            "total": 14
+          },
+          {
+            "date": "19-12-2026",
+            "total": 16
+          },
+          {
+            "date": "20-12-2026",
+            "total": 16
           }
         ],
         "pageViewsBySource": {
-          "ext_sidebar": 25,
-          "chatgpt_com": 55,
-          "ext_extensions_menu": 1,
-          "ext_app_menu": 1
+          "chatgpt_com": 57,
+          "ext_sidebar": 23,
+          "ext_app_menu": 1,
+          "ext_extensions_menu": 1
         },
-        "impressions": 387,
+        "impressions": 444,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 8
-          },
-          {
-            "date": "16-11-2026",
-            "total": 6
-          },
-          {
-            "date": "17-11-2026",
-            "total": 5
-          },
-          {
-            "date": "18-11-2026",
-            "total": 14
-          },
-          {
-            "date": "19-11-2026",
-            "total": 14
-          },
-          {
-            "date": "20-11-2026",
-            "total": 5
-          },
-          {
-            "date": "21-11-2026",
-            "total": 8
-          },
           {
             "date": "22-11-2026",
             "total": 15
@@ -10652,74 +10644,42 @@
           {
             "date": "14-12-2026",
             "total": 16
+          },
+          {
+            "date": "15-12-2026",
+            "total": 10
+          },
+          {
+            "date": "16-12-2026",
+            "total": 13
+          },
+          {
+            "date": "17-12-2026",
+            "total": 9
+          },
+          {
+            "date": "18-12-2026",
+            "total": 18
+          },
+          {
+            "date": "19-12-2026",
+            "total": 19
+          },
+          {
+            "date": "20-12-2026",
+            "total": 48
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 171,
-          "disabled": 28,
-          "enabledPct": 85.9,
-          "disabledPct": 14.1,
-          "total": 199,
-          "date": "14-12-2026",
+          "enabled": 167,
+          "disabled": 21,
+          "enabledPct": 88.8,
+          "disabledPct": 11.2,
+          "total": 188,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 75,
-            "disabled": 8,
-            "enabledPct": 90.4,
-            "disabledPct": 9.6,
-            "total": 83
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 81,
-            "disabled": 12,
-            "enabledPct": 87.1,
-            "disabledPct": 12.9,
-            "total": 93
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 87,
-            "disabled": 13,
-            "enabledPct": 87,
-            "disabledPct": 13,
-            "total": 100
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 89,
-            "disabled": 12,
-            "enabledPct": 88.1,
-            "disabledPct": 11.9,
-            "total": 101
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 83,
-            "disabled": 12,
-            "enabledPct": 87.4,
-            "disabledPct": 12.6,
-            "total": 95
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 74,
-            "disabled": 8,
-            "enabledPct": 90.2,
-            "disabledPct": 9.8,
-            "total": 82
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 72,
-            "disabled": 8,
-            "enabledPct": 90,
-            "disabledPct": 10,
-            "total": 80
-          },
           {
             "date": "22-11-2026",
             "enabled": 79,
@@ -10903,11 +10863,59 @@
             "enabledPct": 85.9,
             "disabledPct": 14.1,
             "total": 199
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 180,
+            "disabled": 28,
+            "enabledPct": 86.5,
+            "disabledPct": 13.5,
+            "total": 208
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 180,
+            "disabled": 26,
+            "enabledPct": 87.4,
+            "disabledPct": 12.6,
+            "total": 206
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 183,
+            "disabled": 28,
+            "enabledPct": 86.7,
+            "disabledPct": 13.3,
+            "total": 211
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 163,
+            "disabled": 23,
+            "enabledPct": 87.6,
+            "disabledPct": 12.4,
+            "total": 186
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 135,
+            "disabled": 20,
+            "enabledPct": 87.1,
+            "disabledPct": 12.9,
+            "total": 155
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 167,
+            "disabled": 21,
+            "enabledPct": 88.8,
+            "disabledPct": 11.2,
+            "total": 188
           }
         ]
       },
-      "quickStart": "<ul><li>Open Instagram while logged in</li><li>Go to any reel</li><li>Click on the &quot;Eye&quot; icon</li></ul>",
-      "quickStartHash": "1057269565da83ae"
+      "quickStart": "<ul><li>Open Instagram while logged in</li><li>Go to any reel or account</li><li>Click on the &quot;Eye&quot; icon</li></ul>",
+      "quickStartHash": "e499105a5b30ba3c"
     },
     {
       "slug": "custom-data-gflljmlm",
@@ -10921,7 +10929,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/gflljmlmelkidjlkclhghngmioppkkcd",
       "version": "1.0.021",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Productivity",
       "platform": "Google Chrome",
       "description": {
@@ -10944,7 +10952,7 @@
         "https://lh3.googleusercontent.com/8QM6vYC7xoXQkwNzKXcuAtDhrCxNGhuW8cawSrwa0B1q1k2JguDwN9QgKnFpXGvEvgt7E1kiCHk74_St3zlk_BjV"
       ],
       "analytics": {
-        "totalInstalls": 1049,
+        "totalInstalls": 1208,
         "installations": [
           {
             "date": "17-08-2026",
@@ -11369,37 +11377,33 @@
           {
             "date": "14-12-2026",
             "total": 30
+          },
+          {
+            "date": "15-12-2026",
+            "total": 28
+          },
+          {
+            "date": "16-12-2026",
+            "total": 27
+          },
+          {
+            "date": "17-12-2026",
+            "total": 26
+          },
+          {
+            "date": "18-12-2026",
+            "total": 26
+          },
+          {
+            "date": "19-12-2026",
+            "total": 26
+          },
+          {
+            "date": "20-12-2026",
+            "total": 26
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 23
-          },
-          {
-            "date": "16-11-2026",
-            "total": 24
-          },
-          {
-            "date": "17-11-2026",
-            "total": 23
-          },
-          {
-            "date": "18-11-2026",
-            "total": 24
-          },
-          {
-            "date": "19-11-2026",
-            "total": 26
-          },
-          {
-            "date": "20-11-2026",
-            "total": 24
-          },
-          {
-            "date": "21-11-2026",
-            "total": 26
-          },
           {
             "date": "22-11-2026",
             "total": 27
@@ -11491,21 +11495,42 @@
           {
             "date": "14-12-2026",
             "total": 35
+          },
+          {
+            "date": "15-12-2026",
+            "total": 36
+          },
+          {
+            "date": "16-12-2026",
+            "total": 39
+          },
+          {
+            "date": "17-12-2026",
+            "total": 40
+          },
+          {
+            "date": "18-12-2026",
+            "total": 40
+          },
+          {
+            "date": "19-12-2026",
+            "total": 40
+          },
+          {
+            "date": "20-12-2026",
+            "total": 39
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 40,
-          "BR": 2,
+          "US": 41,
+          "DE": 1,
           "AU": 1,
-          "DE": 1
+          "IN": 1,
+          "BR": 1
         },
-        "uninstalls": 4,
+        "uninstalls": 3,
         "uninstallsOverTime": [
-          {
-            "date": "21-11-2026",
-            "total": 1
-          },
           {
             "date": "11-12-2026",
             "total": 1
@@ -11520,24 +11545,8 @@
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 30,
+        "pageViews": 31,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 1
-          },
-          {
-            "date": "16-11-2026",
-            "total": 4
-          },
-          {
-            "date": "17-11-2026",
-            "total": 1
-          },
-          {
-            "date": "21-11-2026",
-            "total": 3
-          },
           {
             "date": "23-11-2026",
             "total": 1
@@ -11593,42 +11602,34 @@
           {
             "date": "14-12-2026",
             "total": 1
+          },
+          {
+            "date": "15-12-2026",
+            "total": 1
+          },
+          {
+            "date": "16-12-2026",
+            "total": 1
+          },
+          {
+            "date": "17-12-2026",
+            "total": 2
+          },
+          {
+            "date": "18-12-2026",
+            "total": 1
+          },
+          {
+            "date": "20-12-2026",
+            "total": 5
           }
         ],
         "pageViewsBySource": {
-          "app-launcher": 1,
+          "ext_sidebar": 1,
           "bgads1": 1
         },
-        "impressions": 211,
+        "impressions": 197,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 6
-          },
-          {
-            "date": "16-11-2026",
-            "total": 14
-          },
-          {
-            "date": "17-11-2026",
-            "total": 7
-          },
-          {
-            "date": "18-11-2026",
-            "total": 10
-          },
-          {
-            "date": "19-11-2026",
-            "total": 6
-          },
-          {
-            "date": "20-11-2026",
-            "total": 4
-          },
-          {
-            "date": "21-11-2026",
-            "total": 9
-          },
           {
             "date": "22-11-2026",
             "total": 5
@@ -11720,74 +11721,42 @@
           {
             "date": "14-12-2026",
             "total": 8
+          },
+          {
+            "date": "15-12-2026",
+            "total": 6
+          },
+          {
+            "date": "16-12-2026",
+            "total": 7
+          },
+          {
+            "date": "17-12-2026",
+            "total": 10
+          },
+          {
+            "date": "18-12-2026",
+            "total": 7
+          },
+          {
+            "date": "19-12-2026",
+            "total": 3
+          },
+          {
+            "date": "20-12-2026",
+            "total": 9
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 24,
+          "enabled": 21,
           "disabled": 3,
-          "enabledPct": 88.9,
-          "disabledPct": 11.1,
-          "total": 27,
-          "date": "14-12-2026",
+          "enabledPct": 87.5,
+          "disabledPct": 12.5,
+          "total": 24,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 18,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 18
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 18,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 18
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 16,
-            "disabled": 1,
-            "enabledPct": 94.1,
-            "disabledPct": 5.9,
-            "total": 17
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 17,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 17
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 14,
-            "disabled": 1,
-            "enabledPct": 93.3,
-            "disabledPct": 6.7,
-            "total": 15
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 15,
-            "disabled": 1,
-            "enabledPct": 93.8,
-            "disabledPct": 6.3,
-            "total": 16
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 18,
-            "disabled": 1,
-            "enabledPct": 94.7,
-            "disabledPct": 5.3,
-            "total": 19
-          },
           {
             "date": "22-11-2026",
             "enabled": 18,
@@ -11971,6 +11940,54 @@
             "enabledPct": 88.9,
             "disabledPct": 11.1,
             "total": 27
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 23,
+            "disabled": 4,
+            "enabledPct": 85.2,
+            "disabledPct": 14.8,
+            "total": 27
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 26,
+            "disabled": 2,
+            "enabledPct": 92.9,
+            "disabledPct": 7.1,
+            "total": 28
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 23,
+            "disabled": 2,
+            "enabledPct": 92,
+            "disabledPct": 8,
+            "total": 25
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 23,
+            "disabled": 1,
+            "enabledPct": 95.8,
+            "disabledPct": 4.2,
+            "total": 24
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 22,
+            "disabled": 3,
+            "enabledPct": 88,
+            "disabledPct": 12,
+            "total": 25
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 21,
+            "disabled": 3,
+            "enabledPct": 87.5,
+            "disabledPct": 12.5,
+            "total": 24
           }
         ]
       },
@@ -11988,8 +12005,8 @@
       "price": "Free",
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/gnbdcmdhgiaodmipbdnfgobjfnlfnphk",
-      "version": "1.0.103",
-      "lastUpdated": "2026-12-15",
+      "version": "1.0.108",
+      "lastUpdated": "2026-12-22",
       "category": "Productivity",
       "platform": "Google Chrome",
       "description": {
@@ -12013,7 +12030,7 @@
         "https://lh3.googleusercontent.com/IY4qy_gjITLAfg2fb634K2Jh9-uI-M_DDp5-5ftIIcggQ4XL4ktiiMzg5tsc3NAt2Y8nreQiR06J-MmEtR68Qy_FrQ"
       ],
       "analytics": {
-        "totalInstalls": 103,
+        "totalInstalls": 272,
         "installations": [
           {
             "date": "11-12-2026",
@@ -12030,6 +12047,30 @@
           {
             "date": "14-12-2026",
             "total": 33
+          },
+          {
+            "date": "15-12-2026",
+            "total": 27
+          },
+          {
+            "date": "16-12-2026",
+            "total": 31
+          },
+          {
+            "date": "17-12-2026",
+            "total": 27
+          },
+          {
+            "date": "18-12-2026",
+            "total": 28
+          },
+          {
+            "date": "19-12-2026",
+            "total": 30
+          },
+          {
+            "date": "20-12-2026",
+            "total": 26
           }
         ],
         "weeklyUsers": [
@@ -12048,12 +12089,37 @@
           {
             "date": "14-12-2026",
             "total": 3
+          },
+          {
+            "date": "15-12-2026",
+            "total": 4
+          },
+          {
+            "date": "16-12-2026",
+            "total": 5
+          },
+          {
+            "date": "17-12-2026",
+            "total": 7
+          },
+          {
+            "date": "18-12-2026",
+            "total": 6
+          },
+          {
+            "date": "19-12-2026",
+            "total": 6
+          },
+          {
+            "date": "20-12-2026",
+            "total": 7
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 14,
-          "DE": 2
+          "US": 29,
+          "DE": 5,
+          "BR": 1
         },
         "uninstalls": 0,
         "uninstallsOverTime": [
@@ -12072,10 +12138,34 @@
           {
             "date": "14-12-2026",
             "total": 0
+          },
+          {
+            "date": "15-12-2026",
+            "total": 0
+          },
+          {
+            "date": "16-12-2026",
+            "total": 0
+          },
+          {
+            "date": "17-12-2026",
+            "total": 0
+          },
+          {
+            "date": "18-12-2026",
+            "total": 0
+          },
+          {
+            "date": "19-12-2026",
+            "total": 0
+          },
+          {
+            "date": "20-12-2026",
+            "total": 0
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 7,
+        "pageViews": 14,
         "pageViewsOverTime": [
           {
             "date": "11-12-2026",
@@ -12092,12 +12182,28 @@
           {
             "date": "14-12-2026",
             "total": 3
+          },
+          {
+            "date": "15-12-2026",
+            "total": 1
+          },
+          {
+            "date": "16-12-2026",
+            "total": 2
+          },
+          {
+            "date": "17-12-2026",
+            "total": 2
+          },
+          {
+            "date": "18-12-2026",
+            "total": 2
           }
         ],
         "pageViewsBySource": {
           "chatgpt_com": 1
         },
-        "impressions": 16,
+        "impressions": 44,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "11-12-2026",
@@ -12114,15 +12220,39 @@
           {
             "date": "14-12-2026",
             "total": 3
+          },
+          {
+            "date": "15-12-2026",
+            "total": 2
+          },
+          {
+            "date": "16-12-2026",
+            "total": 8
+          },
+          {
+            "date": "17-12-2026",
+            "total": 6
+          },
+          {
+            "date": "18-12-2026",
+            "total": 4
+          },
+          {
+            "date": "19-12-2026",
+            "total": 4
+          },
+          {
+            "date": "20-12-2026",
+            "total": 4
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 1,
+          "enabled": 4,
           "disabled": 0,
           "enabledPct": 100,
           "disabledPct": 0,
-          "total": 1,
-          "date": "14-12-2026",
+          "total": 4,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
@@ -12149,6 +12279,54 @@
             "enabledPct": 100,
             "disabledPct": 0,
             "total": 1
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 2,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 2
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 2,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 2
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 2,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 2
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 4,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 4
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 4,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 4
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 4,
+            "disabled": 0,
+            "enabledPct": 100,
+            "disabledPct": 0,
+            "total": 4
           }
         ]
       },
@@ -12167,7 +12345,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/golankbkfnepjbpcekbcglcfgmbpgnmb",
       "version": "1.0.38",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "AI Assistant",
       "platform": "Google Chrome",
       "description": {
@@ -12650,34 +12828,6 @@
         ],
         "weeklyUsers": [
           {
-            "date": "15-11-2026",
-            "total": 11
-          },
-          {
-            "date": "16-11-2026",
-            "total": 10
-          },
-          {
-            "date": "17-11-2026",
-            "total": 11
-          },
-          {
-            "date": "18-11-2026",
-            "total": 12
-          },
-          {
-            "date": "19-11-2026",
-            "total": 11
-          },
-          {
-            "date": "20-11-2026",
-            "total": 11
-          },
-          {
-            "date": "21-11-2026",
-            "total": 10
-          },
-          {
             "date": "22-11-2026",
             "total": 10
           },
@@ -12768,16 +12918,36 @@
           {
             "date": "14-12-2026",
             "total": 7
+          },
+          {
+            "date": "15-12-2026",
+            "total": 6
+          },
+          {
+            "date": "16-12-2026",
+            "total": 7
+          },
+          {
+            "date": "17-12-2026",
+            "total": 6
+          },
+          {
+            "date": "18-12-2026",
+            "total": 6
+          },
+          {
+            "date": "19-12-2026",
+            "total": 8
+          },
+          {
+            "date": "20-12-2026",
+            "total": 8
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {},
-        "uninstalls": 3,
+        "uninstalls": 1,
         "uninstallsOverTime": [
-          {
-            "date": "17-11-2026",
-            "total": 2
-          },
           {
             "date": "24-11-2026",
             "total": 1
@@ -12790,71 +12960,15 @@
         "impressions": 0,
         "impressionsAcrossChromeWebStore": [],
         "enabledVsDisabled": {
-          "enabled": 3,
+          "enabled": 4,
           "disabled": 1,
-          "enabledPct": 75,
-          "disabledPct": 25,
-          "total": 4,
-          "date": "14-12-2026",
+          "enabledPct": 80,
+          "disabledPct": 20,
+          "total": 5,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 5,
-            "disabled": 1,
-            "enabledPct": 83.3,
-            "disabledPct": 16.7,
-            "total": 6
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 5,
-            "disabled": 1,
-            "enabledPct": 83.3,
-            "disabledPct": 16.7,
-            "total": 6
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 5,
-            "disabled": 1,
-            "enabledPct": 83.3,
-            "disabledPct": 16.7,
-            "total": 6
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 3,
-            "disabled": 1,
-            "enabledPct": 75,
-            "disabledPct": 25,
-            "total": 4
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 3,
-            "disabled": 1,
-            "enabledPct": 75,
-            "disabledPct": 25,
-            "total": 4
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 3,
-            "disabled": 1,
-            "enabledPct": 75,
-            "disabledPct": 25,
-            "total": 4
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 2,
-            "disabled": 1,
-            "enabledPct": 66.7,
-            "disabledPct": 33.3,
-            "total": 3
-          },
           {
             "date": "22-11-2026",
             "enabled": 1,
@@ -13038,6 +13152,54 @@
             "enabledPct": 75,
             "disabledPct": 25,
             "total": 4
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 2,
+            "disabled": 1,
+            "enabledPct": 66.7,
+            "disabledPct": 33.3,
+            "total": 3
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 2,
+            "disabled": 1,
+            "enabledPct": 66.7,
+            "disabledPct": 33.3,
+            "total": 3
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 2,
+            "disabled": 1,
+            "enabledPct": 66.7,
+            "disabledPct": 33.3,
+            "total": 3
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 2,
+            "disabled": 1,
+            "enabledPct": 66.7,
+            "disabledPct": 33.3,
+            "total": 3
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 2,
+            "disabled": 1,
+            "enabledPct": 66.7,
+            "disabledPct": 33.3,
+            "total": 3
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 4,
+            "disabled": 1,
+            "enabledPct": 80,
+            "disabledPct": 20,
+            "total": 5
           }
         ]
       },
@@ -13073,7 +13235,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/hgojieiehkjgjhdnbglfhbcojeeggigi",
       "version": "1.0.446",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Social Media",
       "platform": "Google Chrome",
       "description": {
@@ -13104,7 +13266,7 @@
         "https://lh3.googleusercontent.com/8nUi-UqhiqO4lv675yIH9Yt1SNmWKxUelj9IItLgjo_QU64tgJsKWoKVLszaZ5K0CjjalYJ4otjJgaSNwi4hdbzl"
       ],
       "analytics": {
-        "totalInstalls": 4502,
+        "totalInstalls": 4776,
         "installations": [
           {
             "date": "26-05-2026",
@@ -13873,37 +14035,33 @@
           {
             "date": "14-12-2026",
             "total": 49
+          },
+          {
+            "date": "15-12-2026",
+            "total": 41
+          },
+          {
+            "date": "16-12-2026",
+            "total": 45
+          },
+          {
+            "date": "17-12-2026",
+            "total": 55
+          },
+          {
+            "date": "18-12-2026",
+            "total": 43
+          },
+          {
+            "date": "19-12-2026",
+            "total": 43
+          },
+          {
+            "date": "20-12-2026",
+            "total": 47
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 1770
-          },
-          {
-            "date": "16-11-2026",
-            "total": 1823
-          },
-          {
-            "date": "17-11-2026",
-            "total": 1851
-          },
-          {
-            "date": "18-11-2026",
-            "total": 1863
-          },
-          {
-            "date": "19-11-2026",
-            "total": 1865
-          },
-          {
-            "date": "20-11-2026",
-            "total": 1884
-          },
-          {
-            "date": "21-11-2026",
-            "total": 1898
-          },
           {
             "date": "22-11-2026",
             "total": 1902
@@ -13995,47 +14153,43 @@
           {
             "date": "14-12-2026",
             "total": 2210
+          },
+          {
+            "date": "15-12-2026",
+            "total": 2222
+          },
+          {
+            "date": "16-12-2026",
+            "total": 2243
+          },
+          {
+            "date": "17-12-2026",
+            "total": 2249
+          },
+          {
+            "date": "18-12-2026",
+            "total": 2245
+          },
+          {
+            "date": "19-12-2026",
+            "total": 2255
+          },
+          {
+            "date": "20-12-2026",
+            "total": 2260
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 198,
-          "CA": 48,
-          "IN": 44,
-          "BR": 33,
-          "AU": 30,
-          "other": 48
+          "US": 185,
+          "CA": 43,
+          "BR": 36,
+          "GB": 30,
+          "AU": 26,
+          "other": 25
         },
-        "uninstalls": 388,
+        "uninstalls": 336,
         "uninstallsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 12
-          },
-          {
-            "date": "16-11-2026",
-            "total": 24
-          },
-          {
-            "date": "17-11-2026",
-            "total": 14
-          },
-          {
-            "date": "18-11-2026",
-            "total": 18
-          },
-          {
-            "date": "19-11-2026",
-            "total": 14
-          },
-          {
-            "date": "20-11-2026",
-            "total": 15
-          },
-          {
-            "date": "21-11-2026",
-            "total": 5
-          },
           {
             "date": "22-11-2026",
             "total": 17
@@ -14127,39 +14281,35 @@
           {
             "date": "14-12-2026",
             "total": 10
+          },
+          {
+            "date": "15-12-2026",
+            "total": 10
+          },
+          {
+            "date": "16-12-2026",
+            "total": 4
+          },
+          {
+            "date": "17-12-2026",
+            "total": 12
+          },
+          {
+            "date": "18-12-2026",
+            "total": 9
+          },
+          {
+            "date": "19-12-2026",
+            "total": 8
+          },
+          {
+            "date": "20-12-2026",
+            "total": 7
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 1406,
+        "pageViews": 1166,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 81
-          },
-          {
-            "date": "16-11-2026",
-            "total": 81
-          },
-          {
-            "date": "17-11-2026",
-            "total": 70
-          },
-          {
-            "date": "18-11-2026",
-            "total": 61
-          },
-          {
-            "date": "19-11-2026",
-            "total": 49
-          },
-          {
-            "date": "20-11-2026",
-            "total": 39
-          },
-          {
-            "date": "21-11-2026",
-            "total": 36
-          },
           {
             "date": "22-11-2026",
             "total": 50
@@ -14251,48 +14401,41 @@
           {
             "date": "14-12-2026",
             "total": 25
+          },
+          {
+            "date": "15-12-2026",
+            "total": 19
+          },
+          {
+            "date": "16-12-2026",
+            "total": 30
+          },
+          {
+            "date": "17-12-2026",
+            "total": 45
+          },
+          {
+            "date": "18-12-2026",
+            "total": 26
+          },
+          {
+            "date": "19-12-2026",
+            "total": 22
+          },
+          {
+            "date": "20-12-2026",
+            "total": 35
           }
         ],
         "pageViewsBySource": {
-          "ext_sidebar": 49,
-          "chatgpt_com": 40,
+          "chatgpt_com": 35,
+          "ext_sidebar": 32,
           "ext_extensions_menu": 2,
-          "ext_app_menu": 5,
-          "item-share-cb": 3,
-          "chrome-remove-extension-dialog": 1,
-          "quora-answer": 1,
-          "bgads1": 1
+          "ext_app_menu": 7,
+          "item-share-cb": 2
         },
-        "impressions": 8686,
+        "impressions": 7687,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 431
-          },
-          {
-            "date": "16-11-2026",
-            "total": 390
-          },
-          {
-            "date": "17-11-2026",
-            "total": 417
-          },
-          {
-            "date": "18-11-2026",
-            "total": 331
-          },
-          {
-            "date": "19-11-2026",
-            "total": 320
-          },
-          {
-            "date": "20-11-2026",
-            "total": 240
-          },
-          {
-            "date": "21-11-2026",
-            "total": 262
-          },
           {
             "date": "22-11-2026",
             "total": 262
@@ -14384,74 +14527,42 @@
           {
             "date": "14-12-2026",
             "total": 282
+          },
+          {
+            "date": "15-12-2026",
+            "total": 279
+          },
+          {
+            "date": "16-12-2026",
+            "total": 266
+          },
+          {
+            "date": "17-12-2026",
+            "total": 213
+          },
+          {
+            "date": "18-12-2026",
+            "total": 248
+          },
+          {
+            "date": "19-12-2026",
+            "total": 181
+          },
+          {
+            "date": "20-12-2026",
+            "total": 205
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 1408,
-          "disabled": 251,
-          "enabledPct": 84.9,
-          "disabledPct": 15.1,
-          "total": 1659,
-          "date": "14-12-2026",
+          "enabled": 1356,
+          "disabled": 229,
+          "enabledPct": 85.6,
+          "disabledPct": 14.4,
+          "total": 1585,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 1053,
-            "disabled": 238,
-            "enabledPct": 81.6,
-            "disabledPct": 18.4,
-            "total": 1291
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 1127,
-            "disabled": 255,
-            "enabledPct": 81.5,
-            "disabledPct": 18.5,
-            "total": 1382
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 1115,
-            "disabled": 250,
-            "enabledPct": 81.7,
-            "disabledPct": 18.3,
-            "total": 1365
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 1135,
-            "disabled": 252,
-            "enabledPct": 81.8,
-            "disabledPct": 18.2,
-            "total": 1387
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 1140,
-            "disabled": 252,
-            "enabledPct": 81.9,
-            "disabledPct": 18.1,
-            "total": 1392
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 1117,
-            "disabled": 230,
-            "enabledPct": 82.9,
-            "disabledPct": 17.1,
-            "total": 1347
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 1047,
-            "disabled": 213,
-            "enabledPct": 83.1,
-            "disabledPct": 16.9,
-            "total": 1260
-          },
           {
             "date": "22-11-2026",
             "enabled": 1099,
@@ -14635,6 +14746,54 @@
             "enabledPct": 84.9,
             "disabledPct": 15.1,
             "total": 1659
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 1414,
+            "disabled": 236,
+            "enabledPct": 85.7,
+            "disabledPct": 14.3,
+            "total": 1650
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 1401,
+            "disabled": 240,
+            "enabledPct": 85.4,
+            "disabledPct": 14.6,
+            "total": 1641
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 1417,
+            "disabled": 237,
+            "enabledPct": 85.7,
+            "disabledPct": 14.3,
+            "total": 1654
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 1375,
+            "disabled": 232,
+            "enabledPct": 85.6,
+            "disabledPct": 14.4,
+            "total": 1607
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 1248,
+            "disabled": 228,
+            "enabledPct": 84.6,
+            "disabledPct": 15.4,
+            "total": 1476
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 1356,
+            "disabled": 229,
+            "enabledPct": 85.6,
+            "disabledPct": 14.4,
+            "total": 1585
           }
         ]
       },
@@ -14669,7 +14828,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/ielboamnlillhhdacfhanhgmjgpamgck",
       "version": "1.0.833",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Productivity",
       "platform": "Google Chrome",
       "description": {
@@ -14692,7 +14851,7 @@
         "https://lh3.googleusercontent.com/syHWe2IvhgK6zf02y4qBtO7-bnjrena1Y16ff-6y-yKMDFdDDqhxK9G_YAcqjLA1ejoW2powE-gArWhjGnvxiMHNlA"
       ],
       "analytics": {
-        "totalInstalls": 1483,
+        "totalInstalls": 1667,
         "installations": [
           {
             "date": "04-08-2026",
@@ -15181,37 +15340,33 @@
           {
             "date": "14-12-2026",
             "total": 30
+          },
+          {
+            "date": "15-12-2026",
+            "total": 29
+          },
+          {
+            "date": "16-12-2026",
+            "total": 30
+          },
+          {
+            "date": "17-12-2026",
+            "total": 30
+          },
+          {
+            "date": "18-12-2026",
+            "total": 31
+          },
+          {
+            "date": "19-12-2026",
+            "total": 27
+          },
+          {
+            "date": "20-12-2026",
+            "total": 37
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 163
-          },
-          {
-            "date": "16-11-2026",
-            "total": 169
-          },
-          {
-            "date": "17-11-2026",
-            "total": 172
-          },
-          {
-            "date": "18-11-2026",
-            "total": 177
-          },
-          {
-            "date": "19-11-2026",
-            "total": 174
-          },
-          {
-            "date": "20-11-2026",
-            "total": 178
-          },
-          {
-            "date": "21-11-2026",
-            "total": 179
-          },
           {
             "date": "22-11-2026",
             "total": 182
@@ -15303,47 +15458,43 @@
           {
             "date": "14-12-2026",
             "total": 205
+          },
+          {
+            "date": "15-12-2026",
+            "total": 206
+          },
+          {
+            "date": "16-12-2026",
+            "total": 206
+          },
+          {
+            "date": "17-12-2026",
+            "total": 213
+          },
+          {
+            "date": "18-12-2026",
+            "total": 212
+          },
+          {
+            "date": "19-12-2026",
+            "total": 216
+          },
+          {
+            "date": "20-12-2026",
+            "total": 217
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 54,
-          "DE": 4,
+          "US": 51,
+          "BR": 5,
+          "DE": 5,
           "GB": 3,
-          "BR": 3,
           "IN": 2,
-          "other": 2
+          "other": 3
         },
-        "uninstalls": 64,
+        "uninstalls": 65,
         "uninstallsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 1
-          },
-          {
-            "date": "16-11-2026",
-            "total": 2
-          },
-          {
-            "date": "17-11-2026",
-            "total": 1
-          },
-          {
-            "date": "18-11-2026",
-            "total": 1
-          },
-          {
-            "date": "19-11-2026",
-            "total": 1
-          },
-          {
-            "date": "20-11-2026",
-            "total": 4
-          },
-          {
-            "date": "21-11-2026",
-            "total": 3
-          },
           {
             "date": "22-11-2026",
             "total": 6
@@ -15427,39 +15578,31 @@
           {
             "date": "14-12-2026",
             "total": 1
+          },
+          {
+            "date": "15-12-2026",
+            "total": 3
+          },
+          {
+            "date": "16-12-2026",
+            "total": 1
+          },
+          {
+            "date": "17-12-2026",
+            "total": 3
+          },
+          {
+            "date": "18-12-2026",
+            "total": 5
+          },
+          {
+            "date": "20-12-2026",
+            "total": 2
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 307,
+        "pageViews": 291,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 4
-          },
-          {
-            "date": "16-11-2026",
-            "total": 6
-          },
-          {
-            "date": "17-11-2026",
-            "total": 15
-          },
-          {
-            "date": "18-11-2026",
-            "total": 13
-          },
-          {
-            "date": "19-11-2026",
-            "total": 11
-          },
-          {
-            "date": "20-11-2026",
-            "total": 12
-          },
-          {
-            "date": "21-11-2026",
-            "total": 20
-          },
           {
             "date": "22-11-2026",
             "total": 22
@@ -15551,45 +15694,40 @@
           {
             "date": "14-12-2026",
             "total": 8
+          },
+          {
+            "date": "15-12-2026",
+            "total": 8
+          },
+          {
+            "date": "16-12-2026",
+            "total": 9
+          },
+          {
+            "date": "17-12-2026",
+            "total": 11
+          },
+          {
+            "date": "18-12-2026",
+            "total": 15
+          },
+          {
+            "date": "19-12-2026",
+            "total": 4
+          },
+          {
+            "date": "20-12-2026",
+            "total": 18
           }
         ],
         "pageViewsBySource": {
-          "chatgpt_com": 69,
+          "chatgpt_com": 55,
           "ext_app_menu": 8,
-          "ext_sidebar": 30,
-          "ext_extensions_menu": 2,
-          "bgads1": 1
+          "ext_sidebar": 27,
+          "ext_extensions_menu": 3
         },
-        "impressions": 3073,
+        "impressions": 3241,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 104
-          },
-          {
-            "date": "16-11-2026",
-            "total": 118
-          },
-          {
-            "date": "17-11-2026",
-            "total": 95
-          },
-          {
-            "date": "18-11-2026",
-            "total": 106
-          },
-          {
-            "date": "19-11-2026",
-            "total": 88
-          },
-          {
-            "date": "20-11-2026",
-            "total": 87
-          },
-          {
-            "date": "21-11-2026",
-            "total": 79
-          },
           {
             "date": "22-11-2026",
             "total": 88
@@ -15681,74 +15819,42 @@
           {
             "date": "14-12-2026",
             "total": 156
+          },
+          {
+            "date": "15-12-2026",
+            "total": 241
+          },
+          {
+            "date": "16-12-2026",
+            "total": 140
+          },
+          {
+            "date": "17-12-2026",
+            "total": 150
+          },
+          {
+            "date": "18-12-2026",
+            "total": 120
+          },
+          {
+            "date": "19-12-2026",
+            "total": 86
+          },
+          {
+            "date": "20-12-2026",
+            "total": 108
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 119,
-          "disabled": 30,
-          "enabledPct": 79.9,
-          "disabledPct": 20.1,
-          "total": 149,
-          "date": "14-12-2026",
+          "enabled": 111,
+          "disabled": 29,
+          "enabledPct": 79.3,
+          "disabledPct": 20.7,
+          "total": 140,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 87,
-            "disabled": 34,
-            "enabledPct": 71.9,
-            "disabledPct": 28.1,
-            "total": 121
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 92,
-            "disabled": 33,
-            "enabledPct": 73.6,
-            "disabledPct": 26.4,
-            "total": 125
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 88,
-            "disabled": 31,
-            "enabledPct": 73.9,
-            "disabledPct": 26.1,
-            "total": 119
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 87,
-            "disabled": 32,
-            "enabledPct": 73.1,
-            "disabledPct": 26.9,
-            "total": 119
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 92,
-            "disabled": 29,
-            "enabledPct": 76,
-            "disabledPct": 24,
-            "total": 121
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 94,
-            "disabled": 34,
-            "enabledPct": 73.4,
-            "disabledPct": 26.6,
-            "total": 128
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 87,
-            "disabled": 32,
-            "enabledPct": 73.1,
-            "disabledPct": 26.9,
-            "total": 119
-          },
           {
             "date": "22-11-2026",
             "enabled": 87,
@@ -15932,6 +16038,54 @@
             "enabledPct": 79.9,
             "disabledPct": 20.1,
             "total": 149
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 111,
+            "disabled": 30,
+            "enabledPct": 78.7,
+            "disabledPct": 21.3,
+            "total": 141
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 124,
+            "disabled": 31,
+            "enabledPct": 80,
+            "disabledPct": 20,
+            "total": 155
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 125,
+            "disabled": 28,
+            "enabledPct": 81.7,
+            "disabledPct": 18.3,
+            "total": 153
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 113,
+            "disabled": 31,
+            "enabledPct": 78.5,
+            "disabledPct": 21.5,
+            "total": 144
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 98,
+            "disabled": 28,
+            "enabledPct": 77.8,
+            "disabledPct": 22.2,
+            "total": 126
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 111,
+            "disabled": 29,
+            "enabledPct": 79.3,
+            "disabledPct": 20.7,
+            "total": 140
           }
         ]
       },
@@ -15950,7 +16104,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/ihfiegcghhgbglkooalalegjmpmancfh",
       "version": "1.0.104",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Productivity",
       "platform": "Google Chrome",
       "description": {
@@ -15972,7 +16126,7 @@
         "https://lh3.googleusercontent.com/00-vGVY7TTVK_jgLJGXLa-Dnzw4yGXZAEvzifDY4abrDe-ObtynkcxUWxB-rOkuo26yTq3t3IbMTs7ltmxYuiCPGgCw"
       ],
       "analytics": {
-        "totalInstalls": 940,
+        "totalInstalls": 1098,
         "installations": [
           {
             "date": "24-10-2026",
@@ -16129,37 +16283,33 @@
           {
             "date": "14-12-2026",
             "total": 31
+          },
+          {
+            "date": "15-12-2026",
+            "total": 28
+          },
+          {
+            "date": "16-12-2026",
+            "total": 26
+          },
+          {
+            "date": "17-12-2026",
+            "total": 25
+          },
+          {
+            "date": "18-12-2026",
+            "total": 27
+          },
+          {
+            "date": "19-12-2026",
+            "total": 27
+          },
+          {
+            "date": "20-12-2026",
+            "total": 25
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 21
-          },
-          {
-            "date": "16-11-2026",
-            "total": 21
-          },
-          {
-            "date": "17-11-2026",
-            "total": 22
-          },
-          {
-            "date": "18-11-2026",
-            "total": 20
-          },
-          {
-            "date": "19-11-2026",
-            "total": 19
-          },
-          {
-            "date": "20-11-2026",
-            "total": 21
-          },
-          {
-            "date": "21-11-2026",
-            "total": 21
-          },
           {
             "date": "22-11-2026",
             "total": 22
@@ -16251,17 +16401,40 @@
           {
             "date": "14-12-2026",
             "total": 29
+          },
+          {
+            "date": "15-12-2026",
+            "total": 27
+          },
+          {
+            "date": "16-12-2026",
+            "total": 27
+          },
+          {
+            "date": "17-12-2026",
+            "total": 28
+          },
+          {
+            "date": "18-12-2026",
+            "total": 27
+          },
+          {
+            "date": "19-12-2026",
+            "total": 25
+          },
+          {
+            "date": "20-12-2026",
+            "total": 26
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 37,
+          "US": 38,
+          "BR": 3,
           "DE": 2,
-          "BR": 2,
-          "IN": 1,
-          "AU": 1
+          "IN": 1
         },
-        "uninstalls": 10,
+        "uninstalls": 13,
         "uninstallsOverTime": [
           {
             "date": "27-11-2026",
@@ -16290,35 +16463,23 @@
           {
             "date": "12-12-2026",
             "total": 1
+          },
+          {
+            "date": "15-12-2026",
+            "total": 1
+          },
+          {
+            "date": "17-12-2026",
+            "total": 1
+          },
+          {
+            "date": "18-12-2026",
+            "total": 1
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 82,
+        "pageViews": 71,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 2
-          },
-          {
-            "date": "16-11-2026",
-            "total": 5
-          },
-          {
-            "date": "17-11-2026",
-            "total": 1
-          },
-          {
-            "date": "18-11-2026",
-            "total": 3
-          },
-          {
-            "date": "19-11-2026",
-            "total": 7
-          },
-          {
-            "date": "21-11-2026",
-            "total": 1
-          },
           {
             "date": "22-11-2026",
             "total": 3
@@ -16406,26 +16567,34 @@
           {
             "date": "14-12-2026",
             "total": 2
-          }
-        ],
-        "pageViewsBySource": {
-          "chatgpt_com": 6,
-          "ext_sidebar": 2
-        },
-        "impressions": 92,
-        "impressionsAcrossChromeWebStore": [
+          },
           {
-            "date": "15-11-2026",
+            "date": "15-12-2026",
             "total": 1
           },
           {
-            "date": "16-11-2026",
+            "date": "16-12-2026",
+            "total": 2
+          },
+          {
+            "date": "18-12-2026",
             "total": 3
           },
           {
-            "date": "19-11-2026",
-            "total": 2
+            "date": "19-12-2026",
+            "total": 1
           },
+          {
+            "date": "20-12-2026",
+            "total": 1
+          }
+        ],
+        "pageViewsBySource": {
+          "chatgpt_com": 7,
+          "ext_sidebar": 2
+        },
+        "impressions": 103,
+        "impressionsAcrossChromeWebStore": [
           {
             "date": "23-11-2026",
             "total": 1
@@ -16501,74 +16670,38 @@
           {
             "date": "14-12-2026",
             "total": 3
+          },
+          {
+            "date": "15-12-2026",
+            "total": 2
+          },
+          {
+            "date": "16-12-2026",
+            "total": 2
+          },
+          {
+            "date": "17-12-2026",
+            "total": 2
+          },
+          {
+            "date": "18-12-2026",
+            "total": 7
+          },
+          {
+            "date": "19-12-2026",
+            "total": 4
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 21,
+          "enabled": 17,
           "disabled": 1,
-          "enabledPct": 95.5,
-          "disabledPct": 4.5,
-          "total": 22,
-          "date": "14-12-2026",
+          "enabledPct": 94.4,
+          "disabledPct": 5.6,
+          "total": 18,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 16,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 16
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 18,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 18
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 17,
-            "disabled": 1,
-            "enabledPct": 94.4,
-            "disabledPct": 5.6,
-            "total": 18
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 17,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 17
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 17,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 17
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 17,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 17
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 17,
-            "disabled": 0,
-            "enabledPct": 100,
-            "disabledPct": 0,
-            "total": 17
-          },
           {
             "date": "22-11-2026",
             "enabled": 17,
@@ -16752,6 +16885,54 @@
             "enabledPct": 95.5,
             "disabledPct": 4.5,
             "total": 22
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 20,
+            "disabled": 1,
+            "enabledPct": 95.2,
+            "disabledPct": 4.8,
+            "total": 21
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 17,
+            "disabled": 1,
+            "enabledPct": 94.4,
+            "disabledPct": 5.6,
+            "total": 18
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 18,
+            "disabled": 1,
+            "enabledPct": 94.7,
+            "disabledPct": 5.3,
+            "total": 19
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 17,
+            "disabled": 1,
+            "enabledPct": 94.4,
+            "disabledPct": 5.6,
+            "total": 18
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 18,
+            "disabled": 1,
+            "enabledPct": 94.7,
+            "disabledPct": 5.3,
+            "total": 19
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 17,
+            "disabled": 1,
+            "enabledPct": 94.4,
+            "disabledPct": 5.6,
+            "total": 18
           }
         ]
       },
@@ -16770,7 +16951,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/mljfhcfnjbfibedpiaheeihpbjajfcal",
       "version": "1.0.734",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "AI Assistant",
       "platform": "Google Chrome",
       "description": {
@@ -16804,7 +16985,7 @@
         "https://lh3.googleusercontent.com/sHA-Ktoe5FbTQS1jmsF1oH4aEEAW2SWRiskAtiVZLbQGo5jm4P2qMVRdkWapQk5ac4oSTk4vykVTD-hO86JpXYvW6g"
       ],
       "analytics": {
-        "totalInstalls": 4131,
+        "totalInstalls": 4364,
         "installations": [
           {
             "date": "03-06-2026",
@@ -17541,37 +17722,33 @@
           {
             "date": "14-12-2026",
             "total": 43
+          },
+          {
+            "date": "15-12-2026",
+            "total": 36
+          },
+          {
+            "date": "16-12-2026",
+            "total": 40
+          },
+          {
+            "date": "17-12-2026",
+            "total": 42
+          },
+          {
+            "date": "18-12-2026",
+            "total": 35
+          },
+          {
+            "date": "19-12-2026",
+            "total": 40
+          },
+          {
+            "date": "20-12-2026",
+            "total": 40
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 1767
-          },
-          {
-            "date": "16-11-2026",
-            "total": 1812
-          },
-          {
-            "date": "17-11-2026",
-            "total": 1832
-          },
-          {
-            "date": "18-11-2026",
-            "total": 1840
-          },
-          {
-            "date": "19-11-2026",
-            "total": 1862
-          },
-          {
-            "date": "20-11-2026",
-            "total": 1860
-          },
-          {
-            "date": "21-11-2026",
-            "total": 1866
-          },
           {
             "date": "22-11-2026",
             "total": 1860
@@ -17663,47 +17840,43 @@
           {
             "date": "14-12-2026",
             "total": 2058
+          },
+          {
+            "date": "15-12-2026",
+            "total": 2061
+          },
+          {
+            "date": "16-12-2026",
+            "total": 2045
+          },
+          {
+            "date": "17-12-2026",
+            "total": 2041
+          },
+          {
+            "date": "18-12-2026",
+            "total": 2052
+          },
+          {
+            "date": "19-12-2026",
+            "total": 2058
+          },
+          {
+            "date": "20-12-2026",
+            "total": 2044
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "IN": 187,
-          "US": 53,
+          "IN": 164,
+          "US": 50,
           "BR": 9,
-          "CA": 6,
           "GB": 5,
-          "other": 6
+          "AU": 5,
+          "other": 5
         },
-        "uninstalls": 331,
+        "uninstalls": 287,
         "uninstallsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 12
-          },
-          {
-            "date": "16-11-2026",
-            "total": 10
-          },
-          {
-            "date": "17-11-2026",
-            "total": 9
-          },
-          {
-            "date": "18-11-2026",
-            "total": 19
-          },
-          {
-            "date": "19-11-2026",
-            "total": 12
-          },
-          {
-            "date": "20-11-2026",
-            "total": 9
-          },
-          {
-            "date": "21-11-2026",
-            "total": 8
-          },
           {
             "date": "22-11-2026",
             "total": 7
@@ -17795,39 +17968,35 @@
           {
             "date": "14-12-2026",
             "total": 7
+          },
+          {
+            "date": "15-12-2026",
+            "total": 4
+          },
+          {
+            "date": "16-12-2026",
+            "total": 8
+          },
+          {
+            "date": "17-12-2026",
+            "total": 12
+          },
+          {
+            "date": "18-12-2026",
+            "total": 1
+          },
+          {
+            "date": "19-12-2026",
+            "total": 5
+          },
+          {
+            "date": "20-12-2026",
+            "total": 5
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 1013,
+        "pageViews": 872,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 40
-          },
-          {
-            "date": "16-11-2026",
-            "total": 54
-          },
-          {
-            "date": "17-11-2026",
-            "total": 46
-          },
-          {
-            "date": "18-11-2026",
-            "total": 52
-          },
-          {
-            "date": "19-11-2026",
-            "total": 32
-          },
-          {
-            "date": "20-11-2026",
-            "total": 27
-          },
-          {
-            "date": "21-11-2026",
-            "total": 35
-          },
           {
             "date": "22-11-2026",
             "total": 26
@@ -17919,57 +18088,52 @@
           {
             "date": "14-12-2026",
             "total": 31
+          },
+          {
+            "date": "15-12-2026",
+            "total": 24
+          },
+          {
+            "date": "16-12-2026",
+            "total": 32
+          },
+          {
+            "date": "17-12-2026",
+            "total": 25
+          },
+          {
+            "date": "18-12-2026",
+            "total": 15
+          },
+          {
+            "date": "19-12-2026",
+            "total": 26
+          },
+          {
+            "date": "20-12-2026",
+            "total": 23
           }
         ],
         "pageViewsBySource": {
-          "ext_app_menu": 61,
-          "ext_extensions_menu": 11,
-          "ext_sidebar": 307,
-          "bgads1": 1,
-          "chatgpt_com": 8,
-          "claude-monitor_com": 7,
-          "app-launcher": 7,
-          "youtube": 2,
-          "item-share-cb": 1,
-          "adwords": 1,
+          "chatgpt_com": 4,
           "chrome-remove-extension-dialog": 3,
+          "ext_app_menu": 60,
+          "ext_sidebar": 257,
+          "ext_extensions_menu": 11,
           "google": 3,
-          "campaign1": 1,
           "ext_popup": 1,
           "usagemeter_app": 1,
-          "ext_ntp_promo_1p": 2,
-          "chrome-app-launcher": 1
+          "app-launcher": 4,
+          "ext_ntp_promo_1p": 3,
+          "claude-monitor_com": 7,
+          "bgads1": 1,
+          "bgads": 1,
+          "item-share-cb": 1,
+          "adwords": 1,
+          "campaign1": 1
         },
-        "impressions": 47468,
+        "impressions": 41562,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 1788
-          },
-          {
-            "date": "16-11-2026",
-            "total": 2217
-          },
-          {
-            "date": "17-11-2026",
-            "total": 2162
-          },
-          {
-            "date": "18-11-2026",
-            "total": 2283
-          },
-          {
-            "date": "19-11-2026",
-            "total": 2126
-          },
-          {
-            "date": "20-11-2026",
-            "total": 1523
-          },
-          {
-            "date": "21-11-2026",
-            "total": 1126
-          },
           {
             "date": "22-11-2026",
             "total": 1452
@@ -18061,74 +18225,42 @@
           {
             "date": "14-12-2026",
             "total": 1700
+          },
+          {
+            "date": "15-12-2026",
+            "total": 1474
+          },
+          {
+            "date": "16-12-2026",
+            "total": 1440
+          },
+          {
+            "date": "17-12-2026",
+            "total": 1242
+          },
+          {
+            "date": "18-12-2026",
+            "total": 1103
+          },
+          {
+            "date": "19-12-2026",
+            "total": 1045
+          },
+          {
+            "date": "20-12-2026",
+            "total": 1015
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 1306,
-          "disabled": 110,
-          "enabledPct": 92.2,
-          "disabledPct": 7.8,
-          "total": 1416,
-          "date": "14-12-2026",
+          "enabled": 1156,
+          "disabled": 104,
+          "enabledPct": 91.7,
+          "disabledPct": 8.3,
+          "total": 1260,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 1096,
-            "disabled": 71,
-            "enabledPct": 93.9,
-            "disabledPct": 6.1,
-            "total": 1167
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 1202,
-            "disabled": 92,
-            "enabledPct": 92.9,
-            "disabledPct": 7.1,
-            "total": 1294
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 1218,
-            "disabled": 90,
-            "enabledPct": 93.1,
-            "disabledPct": 6.9,
-            "total": 1308
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 1210,
-            "disabled": 91,
-            "enabledPct": 93,
-            "disabledPct": 7,
-            "total": 1301
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 1257,
-            "disabled": 85,
-            "enabledPct": 93.7,
-            "disabledPct": 6.3,
-            "total": 1342
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 1143,
-            "disabled": 84,
-            "enabledPct": 93.2,
-            "disabledPct": 6.8,
-            "total": 1227
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 982,
-            "disabled": 71,
-            "enabledPct": 93.3,
-            "disabledPct": 6.7,
-            "total": 1053
-          },
           {
             "date": "22-11-2026",
             "enabled": 1154,
@@ -18312,6 +18444,54 @@
             "enabledPct": 92.2,
             "disabledPct": 7.8,
             "total": 1416
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 1277,
+            "disabled": 113,
+            "enabledPct": 91.9,
+            "disabledPct": 8.1,
+            "total": 1390
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 1238,
+            "disabled": 109,
+            "enabledPct": 91.9,
+            "disabledPct": 8.1,
+            "total": 1347
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 1249,
+            "disabled": 109,
+            "enabledPct": 92,
+            "disabledPct": 8,
+            "total": 1358
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 1191,
+            "disabled": 109,
+            "enabledPct": 91.6,
+            "disabledPct": 8.4,
+            "total": 1300
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 1035,
+            "disabled": 97,
+            "enabledPct": 91.4,
+            "disabledPct": 8.6,
+            "total": 1132
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 1156,
+            "disabled": 104,
+            "enabledPct": 91.7,
+            "disabledPct": 8.3,
+            "total": 1260
           }
         ]
       },
@@ -18345,7 +18525,7 @@
       "revenue": "$0",
       "chromeStoreUrl": "https://chromewebstore.google.com/detail/pniolepdakiocafjiibgiabkcdhgkfep",
       "version": "1.0.07",
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-22",
       "category": "Social Media",
       "platform": "Google Chrome",
       "description": {
@@ -18378,7 +18558,7 @@
         "https://lh3.googleusercontent.com/oh--Cj76kNhHplIm7ubiPx_SO2eVlgCNDfFYwjgra_N8guL3NW1-7J0MhDyx6DtfnGnlPSCUwnfu0g1KZlPjip0KVg"
       ],
       "analytics": {
-        "totalInstalls": 1148,
+        "totalInstalls": 1308,
         "installations": [
           {
             "date": "22-06-2026",
@@ -19023,37 +19203,33 @@
           {
             "date": "14-12-2026",
             "total": 28
+          },
+          {
+            "date": "15-12-2026",
+            "total": 28
+          },
+          {
+            "date": "16-12-2026",
+            "total": 28
+          },
+          {
+            "date": "17-12-2026",
+            "total": 26
+          },
+          {
+            "date": "18-12-2026",
+            "total": 26
+          },
+          {
+            "date": "19-12-2026",
+            "total": 25
+          },
+          {
+            "date": "20-12-2026",
+            "total": 27
           }
         ],
         "weeklyUsers": [
-          {
-            "date": "15-11-2026",
-            "total": 40
-          },
-          {
-            "date": "16-11-2026",
-            "total": 40
-          },
-          {
-            "date": "17-11-2026",
-            "total": 38
-          },
-          {
-            "date": "18-11-2026",
-            "total": 39
-          },
-          {
-            "date": "19-11-2026",
-            "total": 41
-          },
-          {
-            "date": "20-11-2026",
-            "total": 39
-          },
-          {
-            "date": "21-11-2026",
-            "total": 39
-          },
           {
             "date": "22-11-2026",
             "total": 40
@@ -19145,17 +19321,42 @@
           {
             "date": "14-12-2026",
             "total": 54
+          },
+          {
+            "date": "15-12-2026",
+            "total": 56
+          },
+          {
+            "date": "16-12-2026",
+            "total": 60
+          },
+          {
+            "date": "17-12-2026",
+            "total": 57
+          },
+          {
+            "date": "18-12-2026",
+            "total": 60
+          },
+          {
+            "date": "19-12-2026",
+            "total": 60
+          },
+          {
+            "date": "20-12-2026",
+            "total": 61
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 38,
+          "US": 39,
           "AU": 3,
-          "BR": 1,
-          "CA": 1,
-          "DE": 1
+          "BR": 2,
+          "DE": 1,
+          "IN": 1,
+          "other": 1
         },
-        "uninstalls": 13,
+        "uninstalls": 15,
         "uninstallsOverTime": [
           {
             "date": "24-11-2026",
@@ -19188,39 +19389,19 @@
           {
             "date": "13-12-2026",
             "total": 2
+          },
+          {
+            "date": "16-12-2026",
+            "total": 1
+          },
+          {
+            "date": "18-12-2026",
+            "total": 1
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 90,
+        "pageViews": 86,
         "pageViewsOverTime": [
-          {
-            "date": "15-11-2026",
-            "total": 7
-          },
-          {
-            "date": "16-11-2026",
-            "total": 2
-          },
-          {
-            "date": "17-11-2026",
-            "total": 2
-          },
-          {
-            "date": "18-11-2026",
-            "total": 2
-          },
-          {
-            "date": "19-11-2026",
-            "total": 3
-          },
-          {
-            "date": "20-11-2026",
-            "total": 1
-          },
-          {
-            "date": "21-11-2026",
-            "total": 1
-          },
           {
             "date": "22-11-2026",
             "total": 1
@@ -19308,44 +19489,40 @@
           {
             "date": "14-12-2026",
             "total": 2
+          },
+          {
+            "date": "15-12-2026",
+            "total": 2
+          },
+          {
+            "date": "16-12-2026",
+            "total": 6
+          },
+          {
+            "date": "17-12-2026",
+            "total": 1
+          },
+          {
+            "date": "18-12-2026",
+            "total": 2
+          },
+          {
+            "date": "19-12-2026",
+            "total": 1
+          },
+          {
+            "date": "20-12-2026",
+            "total": 2
           }
         ],
         "pageViewsBySource": {
+          "ext_app_menu": 3,
           "ext_sidebar": 7,
-          "ext_app_menu": 4,
-          "chatgpt_com": 5,
-          "app-launcher": 2
+          "app-launcher": 2,
+          "chatgpt_com": 3
         },
-        "impressions": 989,
+        "impressions": 766,
         "impressionsAcrossChromeWebStore": [
-          {
-            "date": "15-11-2026",
-            "total": 36
-          },
-          {
-            "date": "16-11-2026",
-            "total": 29
-          },
-          {
-            "date": "17-11-2026",
-            "total": 62
-          },
-          {
-            "date": "18-11-2026",
-            "total": 64
-          },
-          {
-            "date": "19-11-2026",
-            "total": 61
-          },
-          {
-            "date": "20-11-2026",
-            "total": 45
-          },
-          {
-            "date": "21-11-2026",
-            "total": 26
-          },
           {
             "date": "22-11-2026",
             "total": 44
@@ -19437,74 +19614,42 @@
           {
             "date": "14-12-2026",
             "total": 20
+          },
+          {
+            "date": "15-12-2026",
+            "total": 24
+          },
+          {
+            "date": "16-12-2026",
+            "total": 24
+          },
+          {
+            "date": "17-12-2026",
+            "total": 17
+          },
+          {
+            "date": "18-12-2026",
+            "total": 10
+          },
+          {
+            "date": "19-12-2026",
+            "total": 16
+          },
+          {
+            "date": "20-12-2026",
+            "total": 9
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 44,
+          "enabled": 34,
           "disabled": 4,
-          "enabledPct": 91.7,
-          "disabledPct": 8.3,
-          "total": 48,
-          "date": "14-12-2026",
+          "enabledPct": 89.5,
+          "disabledPct": 10.5,
+          "total": 38,
+          "date": "20-12-2026",
           "slices": []
         },
         "enabledVsDisabledOverTime": [
-          {
-            "date": "15-11-2026",
-            "enabled": 24,
-            "disabled": 3,
-            "enabledPct": 88.9,
-            "disabledPct": 11.1,
-            "total": 27
-          },
-          {
-            "date": "16-11-2026",
-            "enabled": 29,
-            "disabled": 3,
-            "enabledPct": 90.6,
-            "disabledPct": 9.4,
-            "total": 32
-          },
-          {
-            "date": "17-11-2026",
-            "enabled": 33,
-            "disabled": 3,
-            "enabledPct": 91.7,
-            "disabledPct": 8.3,
-            "total": 36
-          },
-          {
-            "date": "18-11-2026",
-            "enabled": 30,
-            "disabled": 2,
-            "enabledPct": 93.8,
-            "disabledPct": 6.3,
-            "total": 32
-          },
-          {
-            "date": "19-11-2026",
-            "enabled": 28,
-            "disabled": 3,
-            "enabledPct": 90.3,
-            "disabledPct": 9.7,
-            "total": 31
-          },
-          {
-            "date": "20-11-2026",
-            "enabled": 28,
-            "disabled": 2,
-            "enabledPct": 93.3,
-            "disabledPct": 6.7,
-            "total": 30
-          },
-          {
-            "date": "21-11-2026",
-            "enabled": 18,
-            "disabled": 3,
-            "enabledPct": 85.7,
-            "disabledPct": 14.3,
-            "total": 21
-          },
           {
             "date": "22-11-2026",
             "enabled": 26,
@@ -19688,6 +19833,54 @@
             "enabledPct": 91.7,
             "disabledPct": 8.3,
             "total": 48
+          },
+          {
+            "date": "15-12-2026",
+            "enabled": 44,
+            "disabled": 3,
+            "enabledPct": 93.6,
+            "disabledPct": 6.4,
+            "total": 47
+          },
+          {
+            "date": "16-12-2026",
+            "enabled": 39,
+            "disabled": 3,
+            "enabledPct": 92.9,
+            "disabledPct": 7.1,
+            "total": 42
+          },
+          {
+            "date": "17-12-2026",
+            "enabled": 43,
+            "disabled": 2,
+            "enabledPct": 95.6,
+            "disabledPct": 4.4,
+            "total": 45
+          },
+          {
+            "date": "18-12-2026",
+            "enabled": 43,
+            "disabled": 3,
+            "enabledPct": 93.5,
+            "disabledPct": 6.5,
+            "total": 46
+          },
+          {
+            "date": "19-12-2026",
+            "enabled": 32,
+            "disabled": 3,
+            "enabledPct": 91.4,
+            "disabledPct": 8.6,
+            "total": 35
+          },
+          {
+            "date": "20-12-2026",
+            "enabled": 34,
+            "disabled": 4,
+            "enabledPct": 89.5,
+            "disabledPct": 10.5,
+            "total": 38
           }
         ]
       },
@@ -19712,52 +19905,52 @@
     }
   ],
   "portfolioStats": {
-    "totalActiveUsers": 8939,
-    "activeUsersDelta7d": 145,
-    "baselineDate": "2026-12-12",
-    "baselineTotalActiveUsers": 8794,
+    "totalActiveUsers": 9103,
+    "activeUsersDelta7d": 148,
+    "baselineDate": "2026-12-15",
+    "baselineTotalActiveUsers": 8955,
     "byApp": [
       {
         "slug": "hide-reposts-for-bluesky",
         "chromeExtensionId": "amcnbfpogccggckogifbdjekbammlahl",
         "now": 8,
-        "baseline": 7,
-        "delta": 1
+        "baseline": 8,
+        "delta": 0
       },
       {
         "slug": "gmail-to-pdf",
         "chromeExtensionId": "bhagkmlelgbjbklgafgdjeebkdhlibjf",
-        "now": 216,
-        "baseline": 207,
-        "delta": 9
+        "now": 224,
+        "baseline": 218,
+        "delta": 6
       },
       {
         "slug": "dex",
         "chromeExtensionId": "cdagimhkcpohhjipcnpaaebppnmgegjo",
-        "now": 193,
-        "baseline": 186,
-        "delta": 7
+        "now": 182,
+        "baseline": 185,
+        "delta": -3
       },
       {
         "slug": "youtube-filter-pro",
         "chromeExtensionId": "dbkkcbfafkckhmefkpgnelikibobcabb",
-        "now": 3354,
-        "baseline": 3291,
-        "delta": 63
+        "now": 3447,
+        "baseline": 3357,
+        "delta": 90
       },
       {
         "slug": "claude-deep-search",
         "chromeExtensionId": "dfkkbbcdbjaecgnaocgfonoodmfmkmmm",
-        "now": 79,
-        "baseline": 82,
-        "delta": -3
+        "now": 70,
+        "baseline": 77,
+        "delta": -7
       },
       {
         "slug": "instagram-comments-exporter",
         "chromeExtensionId": "dpfdehgiffggecppcbkdacbifbljeiii",
-        "now": 202,
-        "baseline": 197,
-        "delta": 5
+        "now": 210,
+        "baseline": 202,
+        "delta": 8
       },
       {
         "slug": "youtube-comments-exporter",
@@ -19769,70 +19962,70 @@
       {
         "slug": "custom-data-flgffomd",
         "chromeExtensionId": "flgffomdohbmbdcofkpoladpilbmohfj",
-        "now": 253,
-        "baseline": 235,
-        "delta": 18
+        "now": 267,
+        "baseline": 257,
+        "delta": 10
       },
       {
         "slug": "custom-data-gflljmlm",
         "chromeExtensionId": "gflljmlmelkidjlkclhghngmioppkkcd",
-        "now": 35,
-        "baseline": 32,
+        "now": 39,
+        "baseline": 36,
         "delta": 3
       },
       {
         "slug": "custom-data-gnbdcmdh",
         "chromeExtensionId": "gnbdcmdhgiaodmipbdnfgobjfnlfnphk",
-        "now": 3,
-        "baseline": 2,
-        "delta": 1
+        "now": 7,
+        "baseline": 4,
+        "delta": 3
       },
       {
         "slug": "ai-bookmark",
         "chromeExtensionId": "golankbkfnepjbpcekbcglcfgmbpgnmb",
-        "now": 7,
-        "baseline": 7,
-        "delta": 0
+        "now": 8,
+        "baseline": 6,
+        "delta": 2
       },
       {
         "slug": "instagram-dm-exporter",
         "chromeExtensionId": "hgojieiehkjgjhdnbglfhbcojeeggigi",
-        "now": 2210,
-        "baseline": 2197,
-        "delta": 13
+        "now": 2260,
+        "baseline": 2222,
+        "delta": 38
       },
       {
         "slug": "custom-data",
         "chromeExtensionId": "ielboamnlillhhdacfhanhgmjgpamgck",
-        "now": 205,
-        "baseline": 207,
-        "delta": -2
+        "now": 217,
+        "baseline": 206,
+        "delta": 11
       },
       {
         "slug": "custom-data-ihfiegcg",
         "chromeExtensionId": "ihfiegcghhgbglkooalalegjmpmancfh",
-        "now": 29,
-        "baseline": 26,
-        "delta": 3
+        "now": 26,
+        "baseline": 27,
+        "delta": -1
       },
       {
         "slug": "claude-limit-monitor",
         "chromeExtensionId": "mljfhcfnjbfibedpiaheeihpbjajfcal",
-        "now": 2058,
-        "baseline": 2030,
-        "delta": 28
+        "now": 2044,
+        "baseline": 2061,
+        "delta": -17
       },
       {
         "slug": "youtube-keyword-alert",
         "chromeExtensionId": "pniolepdakiocafjiibgiabkcdhgkfep",
-        "now": 54,
-        "baseline": 55,
-        "delta": -1
+        "now": 61,
+        "baseline": 56,
+        "delta": 5
       }
     ],
-    "totalInstalls": 29342,
-    "installsDelta7d": 999,
-    "baselineTotalInstalls": 28343,
-    "computedAt": "2026-12-19"
+    "totalInstalls": 32034,
+    "installsDelta7d": 2247,
+    "baselineTotalInstalls": 29787,
+    "computedAt": "2026-12-22"
   }
 }
