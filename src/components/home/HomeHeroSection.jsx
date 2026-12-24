@@ -12,7 +12,7 @@ export default function HomeHeroSection() {
           <span className="CC__hero__tag-text">Privacy friendly, no AI-slop.</span>
         </div>
         <h1 className="CC__home-hero__title">
-          I build Chrome extensions that make your life easier.
+          I build Chrome extensions for social media.
         </h1>
         <p className="CC__home-hero__lede">
           If you&apos;re on social media - whether professionally or just for fun - I have tools that

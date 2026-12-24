@@ -1542,6 +1542,15 @@ button.CC__ext-cta--visible {
   margin-bottom: var(--CC__space-md);
 }
 
+.CC__about-text a {
+  color: var(--CC__color-primary);
+  text-decoration: none;
+}
+
+.CC__about-text a:hover {
+  text-decoration: underline;
+}
+
 .CC__about-signature {
   font-family: var(--CC__font-display);
   color: var(--CC__color-primary);
@@ -1576,6 +1585,17 @@ button.CC__ext-cta--visible {
   width: 100%;
   display: block;
   filter: grayscale(20%);
+}
+
+.CC__about-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 var(--CC__space-md);
+  border-radius: var(--CC__radius-lg);
+  border: 1px solid var(--CC__color-border);
+  background: var(--CC__color-bg-surface);
+  object-fit: contain;
 }
 
 .CC__about-image-frame--empty {
