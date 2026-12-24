@@ -44,7 +44,7 @@ export default function HomeWebToolsSection() {
               <div className="CC__home-featured__card-media">
                 {imageSrc ? (
                   <img
-                    className="CC__home-featured__card-thumb"
+                    className="CC__home-featured__card-thumb CC__home-featured__card-thumb--top"
                     src={imageSrc}
                     alt=""
                     loading="lazy"

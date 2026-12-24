@@ -19,7 +19,11 @@ export default function HomeInstagramReelsSection() {
       aria-label="Instagram reels"
     >
       <div className="CC__home-instagram__head">
-        <h2 className="CC__home-featured__subsection-title">On Instagram</h2>
+        <h2 className="CC__home-featured__subsection-title CC__home-instagram__title">
+          6k+ followers on{' '}
+          <span className="CC__home-instagram__brand">Instagram</span>, 2k+ daily users across all
+          extensions
+        </h2>
         <a
           className="CC__home-instagram__profile-link"
           href={profileUrl}

@@ -158,6 +158,26 @@
   background: var(--CC__color-bg-base);
 }
 
+.CC__home-featured__card-users {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 2;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.5rem;
+  border-radius: var(--CC__radius-pill);
+  font-size: 0.7rem;
+  font-weight: var(--CC__weight-semibold);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: rgba(9, 11, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+}
+
 .CC__home-featured__card-media::after {
   content: '';
   position: absolute;
@@ -232,6 +252,10 @@
   object-fit: cover;
   display: block;
   pointer-events: none;
+}
+
+.CC__home-featured__card-thumb--top {
+  object-position: top center;
 }
 
 .CC__home-featured__card-media > .CC__home-featured__card-thumb,
