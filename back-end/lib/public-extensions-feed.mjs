@@ -224,7 +224,7 @@ function buildPublicExtensionRecord(app, { customApps, blogPosts, siteUrl }) {
     version: app.version ?? null,
     lastUpdated: app.lastUpdated ?? null,
     category: normalizeCategory(custom?.category ?? app.category),
-    homeCategory: resolveHomeExtensionCategory(app.slug, tags),
+    homeCategory: resolveHomeExtensionCategory(app.slug, tags, app.name ?? app.slug),
     tags,
     platform: app.platform ?? 'Google Chrome',
     urls: {

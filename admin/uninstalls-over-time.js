@@ -1,7 +1,7 @@
 window.CC_ADMIN_UNINSTALLS = {
   "source": "src/data/portfolio-analytics.json",
-  "updatedAt": "2026-12-24",
-  "extractedAt": "2026-12-24T06:41:59.949Z",
+  "updatedAt": "2026-12-25",
+  "extractedAt": "2026-12-25T04:07:15.532Z",
   "daily": [
     {
       "date": "2026-05-19",
@@ -822,6 +822,10 @@ window.CC_ADMIN_UNINSTALLS = {
     {
       "date": "2026-12-22",
       "total": 54
+    },
+    {
+      "date": "2026-12-23",
+      "total": 43
     }
   ]
 };

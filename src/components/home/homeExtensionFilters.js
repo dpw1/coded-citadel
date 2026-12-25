@@ -1,7 +1,6 @@
 import {
   HOME_CATALOG_FILTERS,
   HOME_HIDDEN_EXTENSION_SLUGS,
-  homeExtensionCategoryBySlug,
   isHomeCatalogExtensionVisible as isHomeCatalogSlugVisible,
   resolveHomeExtensionCategory,
 } from '../../constants/homeExtensionCatalog'
@@ -16,13 +15,21 @@ export function isHomeCatalogExtensionVisible(app) {
 }
 
 export function homeExtensionCategory(app) {
-  return homeExtensionCategoryBySlug(app?.slug)
+  return resolveHomeExtensionCategory(
+    app?.slug,
+    app?.tags ?? [],
+    app?.name ?? app?.title ?? '',
+  )
 }
 
 /** Pill label on homepage extension cards — matches catalog filter names. */
 export function homeExtensionCardTag(app, tags = []) {
   const tagList = tags.length ? tags : app?.tags ?? []
-  return resolveHomeExtensionCategory(app?.slug, tagList)
+  return resolveHomeExtensionCategory(
+    app?.slug,
+    tagList,
+    app?.name ?? app?.title ?? '',
+  )
 }
 
 /** @param {*} app */

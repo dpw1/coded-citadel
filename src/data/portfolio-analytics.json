@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24",
-  "extractedAt": "2026-12-24T06:41:59.949Z",
+  "updatedAt": "2026-12-25",
+  "extractedAt": "2026-12-25T04:07:15.532Z",
   "appCount": 16,
   "apps": [
     {
@@ -1079,6 +1079,10 @@
           {
             "date": "22-12-2026",
             "total": 9
+          },
+          {
+            "date": "23-12-2026",
+            "total": 8
           }
         ],
         "weeklyUsersByRegion": {},
@@ -1984,7 +1988,7 @@
           "enabledPct": 100,
           "disabledPct": 0,
           "total": 4,
-          "date": "22-12-2026"
+          "date": "23-12-2026"
         }
       }
     },
@@ -1993,7 +1997,7 @@
       "slug": "gmail-to-pdf",
       "name": "Gmail to PDF: Save Emails as PDF, HTML, TXT",
       "analytics": {
-        "totalInstalls": 1658,
+        "totalInstalls": 1686,
         "installations": [
           {
             "date": "14-06-2026",
@@ -2714,6 +2718,10 @@
           {
             "date": "22-12-2026",
             "total": 22
+          },
+          {
+            "date": "23-12-2026",
+            "total": 28
           }
         ],
         "weeklyUsers": [
@@ -3432,11 +3440,15 @@
           {
             "date": "22-12-2026",
             "total": 216
+          },
+          {
+            "date": "23-12-2026",
+            "total": 211
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 44,
+          "US": 45,
           "IN": 6,
           "AU": 4,
           "BR": 2,
@@ -3864,10 +3876,14 @@
           {
             "date": "22-12-2026",
             "total": 1
+          },
+          {
+            "date": "23-12-2026",
+            "total": 1
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 138,
+        "pageViews": 137,
         "pageViewsOverTime": [
           {
             "date": "14-06-2026",
@@ -4540,14 +4556,18 @@
           {
             "date": "22-12-2026",
             "total": 2
+          },
+          {
+            "date": "23-12-2026",
+            "total": 5
           }
         ],
         "pageViewsBySource": {
-          "chatgpt_com": 10,
+          "ext_sidebar": 6,
           "ext_app_menu": 3,
-          "ext_sidebar": 6
+          "chatgpt_com": 9
         },
-        "impressions": 1267,
+        "impressions": 1242,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "14-06-2026",
@@ -5268,15 +5288,19 @@
           {
             "date": "22-12-2026",
             "total": 46
+          },
+          {
+            "date": "23-12-2026",
+            "total": 27
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 124,
-          "disabled": 26,
-          "enabledPct": 82.7,
-          "disabledPct": 17.3,
-          "total": 150,
-          "date": "22-12-2026"
+          "enabled": 126,
+          "disabled": 29,
+          "enabledPct": 81.3,
+          "disabledPct": 18.7,
+          "total": 155,
+          "date": "23-12-2026"
         }
       }
     },
@@ -5285,7 +5309,7 @@
       "slug": "dex",
       "name": "DEX: Export Discord messages, channels & attachments",
       "analytics": {
-        "totalInstalls": 1553,
+        "totalInstalls": 1579,
         "installations": [
           {
             "date": "02-07-2026",
@@ -5938,6 +5962,10 @@
           {
             "date": "22-12-2026",
             "total": 23
+          },
+          {
+            "date": "23-12-2026",
+            "total": 26
           }
         ],
         "weeklyUsers": [
@@ -6588,18 +6616,22 @@
           {
             "date": "22-12-2026",
             "total": 184
+          },
+          {
+            "date": "23-12-2026",
+            "total": 184
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
           "US": 77,
-          "AU": 3,
+          "AU": 2,
           "DE": 2,
           "IN": 2,
-          "BR": 1,
+          "CA": 1,
           "other": 2
         },
-        "uninstalls": 19,
+        "uninstalls": 20,
         "uninstallsOverTime": [
           {
             "date": "02-07-2026",
@@ -7012,10 +7044,14 @@
           {
             "date": "22-12-2026",
             "total": 2
+          },
+          {
+            "date": "23-12-2026",
+            "total": 1
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 114,
+        "pageViews": 111,
         "pageViewsOverTime": [
           {
             "date": "02-07-2026",
@@ -7548,16 +7584,20 @@
           {
             "date": "22-12-2026",
             "total": 10
+          },
+          {
+            "date": "23-12-2026",
+            "total": 2
           }
         ],
         "pageViewsBySource": {
+          "chatgpt_com": 30,
           "ext_sidebar": 6,
-          "chatgpt_com": 32,
+          "perplexity": 2,
           "app-launcher": 1,
-          "item-share-cb": 1,
-          "perplexity": 2
+          "item-share-cb": 1
         },
-        "impressions": 551,
+        "impressions": 548,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "02-07-2026",
@@ -8210,15 +8250,19 @@
           {
             "date": "22-12-2026",
             "total": 13
+          },
+          {
+            "date": "23-12-2026",
+            "total": 25
           }
         ],
         "enabledVsDisabled": {
           "enabled": 119,
-          "disabled": 16,
-          "enabledPct": 88.1,
-          "disabledPct": 11.9,
-          "total": 135,
-          "date": "22-12-2026"
+          "disabled": 18,
+          "enabledPct": 86.9,
+          "disabledPct": 13.1,
+          "total": 137,
+          "date": "23-12-2026"
         }
       }
     },
@@ -8227,7 +8271,7 @@
       "slug": "youtube-filter-pro",
       "name": "YT Filter Pro: filter by views, duration, date, and more",
       "analytics": {
-        "totalInstalls": 7975,
+        "totalInstalls": 8030,
         "installations": [
           {
             "date": "18-05-2026",
@@ -9060,6 +9104,10 @@
           {
             "date": "22-12-2026",
             "total": 62
+          },
+          {
+            "date": "23-12-2026",
+            "total": 55
           }
         ],
         "weeklyUsers": [
@@ -9886,18 +9934,22 @@
           {
             "date": "22-12-2026",
             "total": 3472
+          },
+          {
+            "date": "23-12-2026",
+            "total": 3470
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 235,
-          "IN": 109,
-          "BR": 76,
-          "DE": 44,
-          "GB": 22,
+          "US": 239,
+          "IN": 106,
+          "BR": 73,
+          "DE": 45,
+          "GB": 23,
           "other": 28
         },
-        "uninstalls": 589,
+        "uninstalls": 584,
         "uninstallsOverTime": [
           {
             "date": "19-05-2026",
@@ -10678,10 +10730,14 @@
           {
             "date": "22-12-2026",
             "total": 31
+          },
+          {
+            "date": "23-12-2026",
+            "total": 15
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 2757,
+        "pageViews": 2719,
         "pageViewsOverTime": [
           {
             "date": "18-05-2026",
@@ -11514,24 +11570,28 @@
           {
             "date": "22-12-2026",
             "total": 96
+          },
+          {
+            "date": "23-12-2026",
+            "total": 72
           }
         ],
         "pageViewsBySource": {
-          "chatgpt_com": 132,
-          "ext_sidebar": 104,
-          "app-launcher": 8,
-          "ext_app_menu": 50,
-          "ext_extensions_menu": 10,
           "bgads": 1,
+          "chatgpt_com": 130,
+          "ext_app_menu": 49,
+          "ext_sidebar": 101,
+          "app-launcher": 8,
+          "bgads1": 2,
           "chrome-app-launcher": 1,
           "item-share-cb": 2,
           "item-share-whatsapp": 1,
-          "perplexity": 1,
+          "ext_extensions_menu": 10,
           "google": 2,
           "ext_ntp_promo_1p": 2,
-          "bgads1": 1
+          "perplexity": 1
         },
-        "impressions": 22477,
+        "impressions": 22077,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "19-05-2026",
@@ -12360,15 +12420,19 @@
           {
             "date": "22-12-2026",
             "total": 840
+          },
+          {
+            "date": "23-12-2026",
+            "total": 670
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 2171,
-          "disabled": 478,
-          "enabledPct": 82,
-          "disabledPct": 18,
-          "total": 2649,
-          "date": "22-12-2026"
+          "enabled": 2124,
+          "disabled": 489,
+          "enabledPct": 81.3,
+          "disabledPct": 18.7,
+          "total": 2613,
+          "date": "23-12-2026"
         }
       }
     },
@@ -12377,7 +12441,7 @@
       "slug": "claude-deep-search",
       "name": "Claude Message Search: Search Across All Your Past Conversations",
       "analytics": {
-        "totalInstalls": 1583,
+        "totalInstalls": 1609,
         "installations": [
           {
             "date": "22-05-2026",
@@ -13178,6 +13242,10 @@
           {
             "date": "22-12-2026",
             "total": 21
+          },
+          {
+            "date": "23-12-2026",
+            "total": 26
           }
         ],
         "weeklyUsers": [
@@ -13996,11 +14064,15 @@
           {
             "date": "22-12-2026",
             "total": 71
+          },
+          {
+            "date": "23-12-2026",
+            "total": 72
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 64,
+          "US": 63,
           "AU": 1
         },
         "uninstalls": 5,
@@ -14827,7 +14899,7 @@
           }
         ],
         "pageViewsBySource": {},
-        "impressions": 235,
+        "impressions": 233,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "22-05-2026",
@@ -15576,15 +15648,19 @@
           {
             "date": "22-12-2026",
             "total": 8
+          },
+          {
+            "date": "23-12-2026",
+            "total": 7
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 48,
+          "enabled": 53,
           "disabled": 5,
-          "enabledPct": 90.6,
-          "disabledPct": 9.4,
-          "total": 53,
-          "date": "22-12-2026"
+          "enabledPct": 91.4,
+          "disabledPct": 8.6,
+          "total": 58,
+          "date": "23-12-2026"
         }
       }
     },
@@ -15593,7 +15669,7 @@
       "slug": "instagram-comments-exporter",
       "name": "Comments Exporter for Instagram: Export comments to CSV, JSON, XLSX, or TXT",
       "analytics": {
-        "totalInstalls": 1635,
+        "totalInstalls": 1668,
         "installations": [
           {
             "date": "19-06-2026",
@@ -16294,6 +16370,10 @@
           {
             "date": "22-12-2026",
             "total": 23
+          },
+          {
+            "date": "23-12-2026",
+            "total": 33
           }
         ],
         "weeklyUsers": [
@@ -16924,18 +17004,22 @@
           {
             "date": "22-12-2026",
             "total": 210
+          },
+          {
+            "date": "23-12-2026",
+            "total": 210
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
           "US": 71,
           "IN": 12,
-          "BR": 5,
           "GB": 5,
+          "BR": 4,
           "AU": 3,
           "other": 2
         },
-        "uninstalls": 39,
+        "uninstalls": 38,
         "uninstallsOverTime": [
           {
             "date": "19-06-2026",
@@ -17248,10 +17332,14 @@
           {
             "date": "22-12-2026",
             "total": 2
+          },
+          {
+            "date": "23-12-2026",
+            "total": 4
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 271,
+        "pageViews": 269,
         "pageViewsOverTime": [
           {
             "date": "19-06-2026",
@@ -17832,18 +17920,21 @@
           {
             "date": "22-12-2026",
             "total": 5
+          },
+          {
+            "date": "23-12-2026",
+            "total": 20
           }
         ],
         "pageViewsBySource": {
-          "ext_sidebar": 15,
-          "ext_app_menu": 12,
-          "chatgpt_com": 10,
+          "chatgpt_com": 8,
+          "ext_app_menu": 9,
+          "ext_sidebar": 14,
           "ext_extensions_menu": 1,
-          "app-launcher": 2,
           "commentgrid": 1,
           "item-share-cb": 1
         },
-        "impressions": 450,
+        "impressions": 437,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "19-06-2026",
@@ -18500,15 +18591,19 @@
           {
             "date": "22-12-2026",
             "total": 7
+          },
+          {
+            "date": "23-12-2026",
+            "total": 40
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 135,
-          "disabled": 16,
-          "enabledPct": 89.4,
-          "disabledPct": 10.6,
-          "total": 151,
-          "date": "22-12-2026"
+          "enabled": 117,
+          "disabled": 15,
+          "enabledPct": 88.6,
+          "disabledPct": 11.4,
+          "total": 132,
+          "date": "23-12-2026"
         }
       }
     },
@@ -18517,7 +18612,7 @@
       "slug": "youtube-comments-exporter",
       "name": "YT Comments Search & Download",
       "analytics": {
-        "totalInstalls": 1398,
+        "totalInstalls": 1424,
         "installations": [
           {
             "date": "14-05-2026",
@@ -19350,6 +19445,10 @@
           {
             "date": "22-12-2026",
             "total": 23
+          },
+          {
+            "date": "23-12-2026",
+            "total": 26
           }
         ],
         "weeklyUsers": [
@@ -20011,6 +20110,10 @@
           },
           {
             "date": "22-12-2026",
+            "total": 37
+          },
+          {
+            "date": "23-12-2026",
             "total": 37
           }
         ],
@@ -20785,10 +20888,14 @@
           {
             "date": "22-12-2026",
             "total": 3
+          },
+          {
+            "date": "23-12-2026",
+            "total": 1
           }
         ],
         "pageViewsBySource": {},
-        "impressions": 81,
+        "impressions": 75,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "15-05-2026",
@@ -21465,15 +21572,19 @@
           {
             "date": "22-12-2026",
             "total": 2
+          },
+          {
+            "date": "23-12-2026",
+            "total": 1
           }
         ],
         "enabledVsDisabled": {
           "enabled": 25,
-          "disabled": 3,
-          "enabledPct": 89.3,
-          "disabledPct": 10.7,
-          "total": 28,
-          "date": "22-12-2026"
+          "disabled": 4,
+          "enabledPct": 86.2,
+          "disabledPct": 13.8,
+          "total": 29,
+          "date": "23-12-2026"
         }
       }
     },
@@ -21482,7 +21593,7 @@
       "slug": "custom-data-flgffomd",
       "name": "IG Reels Insight: View Performance & Engagement Analytics",
       "analytics": {
-        "totalInstalls": 1684,
+        "totalInstalls": 1716,
         "installations": [
           {
             "date": "14-09-2026",
@@ -21839,6 +21950,10 @@
           {
             "date": "22-12-2026",
             "total": 38
+          },
+          {
+            "date": "23-12-2026",
+            "total": 32
           }
         ],
         "weeklyUsers": [
@@ -22201,18 +22316,22 @@
           {
             "date": "22-12-2026",
             "total": 278
+          },
+          {
+            "date": "23-12-2026",
+            "total": 279
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 84,
-          "BR": 54,
+          "US": 83,
+          "BR": 53,
+          "GB": 5,
           "AU": 4,
-          "GB": 4,
-          "DE": 4,
+          "DE": 3,
           "other": 3
         },
-        "uninstalls": 164,
+        "uninstalls": 162,
         "uninstallsOverTime": [
           {
             "date": "14-09-2026",
@@ -22521,10 +22640,14 @@
           {
             "date": "22-12-2026",
             "total": 10
+          },
+          {
+            "date": "23-12-2026",
+            "total": 5
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 910,
+        "pageViews": 899,
         "pageViewsOverTime": [
           {
             "date": "13-09-2026",
@@ -22885,15 +23008,19 @@
           {
             "date": "22-12-2026",
             "total": 47
+          },
+          {
+            "date": "23-12-2026",
+            "total": 34
           }
         ],
         "pageViewsBySource": {
-          "ext_sidebar": 31,
-          "chatgpt_com": 52,
+          "chatgpt_com": 49,
+          "ext_sidebar": 30,
           "ext_extensions_menu": 1,
           "ext_app_menu": 1
         },
-        "impressions": 483,
+        "impressions": 496,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "13-09-2026",
@@ -23254,15 +23381,19 @@
           {
             "date": "22-12-2026",
             "total": 34
+          },
+          {
+            "date": "23-12-2026",
+            "total": 26
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 205,
-          "disabled": 27,
-          "enabledPct": 88.4,
-          "disabledPct": 11.6,
-          "total": 232,
-          "date": "22-12-2026"
+          "enabled": 189,
+          "disabled": 25,
+          "enabledPct": 88.3,
+          "disabledPct": 11.7,
+          "total": 214,
+          "date": "23-12-2026"
         }
       }
     },
@@ -23271,7 +23402,7 @@
       "slug": "custom-data-gflljmlm",
       "name": "YouTube AI Summary on Hover: Preview Any Video Before Watching",
       "analytics": {
-        "totalInstalls": 1258,
+        "totalInstalls": 1284,
         "installations": [
           {
             "date": "17-08-2026",
@@ -23728,6 +23859,10 @@
           {
             "date": "22-12-2026",
             "total": 23
+          },
+          {
+            "date": "23-12-2026",
+            "total": 26
           }
         ],
         "weeklyUsers": [
@@ -24198,13 +24333,17 @@
           {
             "date": "22-12-2026",
             "total": 40
+          },
+          {
+            "date": "23-12-2026",
+            "total": 38
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
           "US": 38,
-          "IN": 1,
-          "AU": 1
+          "AU": 1,
+          "IN": 1
         },
         "uninstalls": 3,
         "uninstallsOverTime": [
@@ -24266,7 +24405,7 @@
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 32,
+        "pageViews": 33,
         "pageViewsOverTime": [
           {
             "date": "17-08-2026",
@@ -24555,14 +24694,18 @@
           {
             "date": "21-12-2026",
             "total": 2
+          },
+          {
+            "date": "23-12-2026",
+            "total": 1
           }
         ],
         "pageViewsBySource": {
-          "chatgpt_com": 1,
+          "bgads1": 1,
           "ext_sidebar": 1,
-          "bgads1": 1
+          "chatgpt_com": 1
         },
-        "impressions": 192,
+        "impressions": 194,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "17-08-2026",
@@ -25027,15 +25170,19 @@
           {
             "date": "22-12-2026",
             "total": 4
+          },
+          {
+            "date": "23-12-2026",
+            "total": 4
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 26,
+          "enabled": 25,
           "disabled": 3,
-          "enabledPct": 89.7,
-          "disabledPct": 10.3,
-          "total": 29,
-          "date": "22-12-2026"
+          "enabledPct": 89.3,
+          "disabledPct": 10.7,
+          "total": 28,
+          "date": "23-12-2026"
         }
       }
     },
@@ -25044,7 +25191,7 @@
       "slug": "custom-data-gnbdcmdh",
       "name": "Search YT Audio as Text & Export",
       "analytics": {
-        "totalInstalls": 320,
+        "totalInstalls": 353,
         "installations": [
           {
             "date": "11-12-2026",
@@ -25093,6 +25240,10 @@
           {
             "date": "22-12-2026",
             "total": 22
+          },
+          {
+            "date": "23-12-2026",
+            "total": 33
           }
         ],
         "weeklyUsers": [
@@ -25143,15 +25294,19 @@
           {
             "date": "22-12-2026",
             "total": 7
+          },
+          {
+            "date": "23-12-2026",
+            "total": 8
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 32,
-          "DE": 5,
+          "US": 39,
+          "DE": 6,
           "BR": 1
         },
-        "uninstalls": 0,
+        "uninstalls": 1,
         "uninstallsOverTime": [
           {
             "date": "11-12-2026",
@@ -25200,10 +25355,14 @@
           {
             "date": "22-12-2026",
             "total": 0
+          },
+          {
+            "date": "23-12-2026",
+            "total": 1
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 21,
+        "pageViews": 42,
         "pageViewsOverTime": [
           {
             "date": "11-12-2026",
@@ -25244,12 +25403,16 @@
           {
             "date": "22-12-2026",
             "total": 2
+          },
+          {
+            "date": "23-12-2026",
+            "total": 21
           }
         ],
         "pageViewsBySource": {
-          "chatgpt_com": 1
+          "chatgpt_com": 2
         },
-        "impressions": 57,
+        "impressions": 60,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "11-12-2026",
@@ -25298,15 +25461,19 @@
           {
             "date": "22-12-2026",
             "total": 9
+          },
+          {
+            "date": "23-12-2026",
+            "total": 3
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 3,
+          "enabled": 4,
           "disabled": 0,
           "enabledPct": 100,
           "disabledPct": 0,
-          "total": 3,
-          "date": "22-12-2026"
+          "total": 4,
+          "date": "23-12-2026"
         }
       }
     },
@@ -26450,11 +26617,15 @@
           {
             "date": "22-12-2026",
             "total": 8
+          },
+          {
+            "date": "23-12-2026",
+            "total": 7
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {},
-        "uninstalls": 1,
+        "uninstalls": 0,
         "uninstallsOverTime": [
           {
             "date": "12-06-2026",
@@ -27311,7 +27482,7 @@
           "enabledPct": 66.7,
           "disabledPct": 33.3,
           "total": 3,
-          "date": "22-12-2026"
+          "date": "23-12-2026"
         }
       }
     },
@@ -27320,7 +27491,7 @@
       "slug": "instagram-dm-exporter",
       "name": "IG DM Exporter",
       "analytics": {
-        "totalInstalls": 4858,
+        "totalInstalls": 4901,
         "installations": [
           {
             "date": "26-05-2026",
@@ -28121,6 +28292,10 @@
           {
             "date": "22-12-2026",
             "total": 40
+          },
+          {
+            "date": "23-12-2026",
+            "total": 43
           }
         ],
         "weeklyUsers": [
@@ -28915,18 +29090,22 @@
           {
             "date": "22-12-2026",
             "total": 2267
+          },
+          {
+            "date": "23-12-2026",
+            "total": 2280
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "US": 180,
-          "CA": 41,
+          "US": 178,
+          "CA": 40,
           "BR": 31,
-          "GB": 28,
+          "GB": 27,
           "AU": 25,
-          "other": 22
+          "other": 23
         },
-        "uninstalls": 314,
+        "uninstalls": 311,
         "uninstallsOverTime": [
           {
             "date": "04-06-2026",
@@ -29635,10 +29814,14 @@
           {
             "date": "22-12-2026",
             "total": 4
+          },
+          {
+            "date": "23-12-2026",
+            "total": 8
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 1126,
+        "pageViews": 1118,
         "pageViewsOverTime": [
           {
             "date": "26-05-2026",
@@ -30435,16 +30618,20 @@
           {
             "date": "22-12-2026",
             "total": 27
+          },
+          {
+            "date": "23-12-2026",
+            "total": 29
           }
         ],
         "pageViewsBySource": {
-          "chatgpt_com": 36,
-          "ext_sidebar": 27,
-          "ext_extensions_menu": 2,
           "ext_app_menu": 6,
+          "ext_sidebar": 25,
+          "chatgpt_com": 35,
+          "ext_extensions_menu": 2,
           "item-share-cb": 2
         },
-        "impressions": 7618,
+        "impressions": 7655,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "26-05-2026",
@@ -31237,15 +31424,19 @@
           {
             "date": "22-12-2026",
             "total": 238
+          },
+          {
+            "date": "23-12-2026",
+            "total": 271
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 1397,
-          "disabled": 237,
-          "enabledPct": 85.5,
-          "disabledPct": 14.5,
-          "total": 1634,
-          "date": "22-12-2026"
+          "enabled": 1376,
+          "disabled": 227,
+          "enabledPct": 85.8,
+          "disabledPct": 14.2,
+          "total": 1603,
+          "date": "23-12-2026"
         }
       }
     },
@@ -31254,7 +31445,7 @@
       "slug": "custom-data",
       "name": "Saved Posts Exporter for IG",
       "analytics": {
-        "totalInstalls": 1720,
+        "totalInstalls": 1746,
         "installations": [
           {
             "date": "04-08-2026",
@@ -31775,6 +31966,10 @@
           {
             "date": "22-12-2026",
             "total": 26
+          },
+          {
+            "date": "23-12-2026",
+            "total": 26
           }
         ],
         "weeklyUsers": [
@@ -32293,18 +32488,22 @@
           {
             "date": "22-12-2026",
             "total": 228
+          },
+          {
+            "date": "23-12-2026",
+            "total": 229
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
           "US": 50,
-          "DE": 5,
+          "GB": 4,
           "BR": 4,
-          "GB": 3,
+          "DE": 4,
           "IN": 2,
           "other": 2
         },
-        "uninstalls": 57,
+        "uninstalls": 55,
         "uninstallsOverTime": [
           {
             "date": "04-08-2026",
@@ -32724,7 +32923,7 @@
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 277,
+        "pageViews": 269,
         "pageViewsOverTime": [
           {
             "date": "04-08-2026",
@@ -33245,16 +33444,20 @@
           {
             "date": "22-12-2026",
             "total": 8
+          },
+          {
+            "date": "23-12-2026",
+            "total": 6
           }
         ],
         "pageViewsBySource": {
-          "ext_sidebar": 29,
-          "chatgpt_com": 53,
-          "ext_app_menu": 3,
+          "ext_sidebar": 30,
+          "chatgpt_com": 49,
           "ext_extensions_menu": 3,
+          "ext_app_menu": 3,
           "ext_ntp_promo_1p": 1
         },
-        "impressions": 3393,
+        "impressions": 3444,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "04-08-2026",
@@ -33775,15 +33978,19 @@
           {
             "date": "22-12-2026",
             "total": 165
+          },
+          {
+            "date": "23-12-2026",
+            "total": 137
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 121,
+          "enabled": 118,
           "disabled": 29,
-          "enabledPct": 80.7,
-          "disabledPct": 19.3,
-          "total": 150,
-          "date": "22-12-2026"
+          "enabledPct": 80.3,
+          "disabledPct": 19.7,
+          "total": 147,
+          "date": "23-12-2026"
         }
       }
     },
@@ -33792,7 +33999,7 @@
       "slug": "custom-data-ihfiegcg",
       "name": "YT Search Tools: pesquise vídeos curtidos, comentários e mais",
       "analytics": {
-        "totalInstalls": 1147,
+        "totalInstalls": 1172,
         "installations": [
           {
             "date": "24-10-2026",
@@ -33981,6 +34188,10 @@
           {
             "date": "22-12-2026",
             "total": 23
+          },
+          {
+            "date": "23-12-2026",
+            "total": 25
           }
         ],
         "weeklyUsers": [
@@ -34167,6 +34378,10 @@
           {
             "date": "22-12-2026",
             "total": 24
+          },
+          {
+            "date": "23-12-2026",
+            "total": 25
           }
         ],
         "weeklyUsersByRegion": {},
@@ -34248,7 +34463,7 @@
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 77,
+        "pageViews": 75,
         "pageViewsOverTime": [
           {
             "date": "23-10-2026",
@@ -34433,11 +34648,15 @@
           {
             "date": "22-12-2026",
             "total": 1
+          },
+          {
+            "date": "23-12-2026",
+            "total": 2
           }
         ],
         "pageViewsBySource": {
           "chatgpt_com": 7,
-          "ext_sidebar": 2
+          "ext_sidebar": 1
         },
         "impressions": 119,
         "impressionsAcrossChromeWebStore": [
@@ -34596,15 +34815,19 @@
           {
             "date": "22-12-2026",
             "total": 2
+          },
+          {
+            "date": "23-12-2026",
+            "total": 3
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 16,
+          "enabled": 15,
           "disabled": 1,
-          "enabledPct": 94.1,
-          "disabledPct": 5.9,
-          "total": 17,
-          "date": "22-12-2026"
+          "enabledPct": 93.8,
+          "disabledPct": 6.3,
+          "total": 16,
+          "date": "23-12-2026"
         }
       }
     },
@@ -34613,7 +34836,7 @@
       "slug": "claude-limit-monitor",
       "name": "Claude Limit Monitor: Track Free Usage & When Limit Resets",
       "analytics": {
-        "totalInstalls": 4441,
+        "totalInstalls": 4477,
         "installations": [
           {
             "date": "03-06-2026",
@@ -35382,6 +35605,10 @@
           {
             "date": "22-12-2026",
             "total": 37
+          },
+          {
+            "date": "23-12-2026",
+            "total": 36
           }
         ],
         "weeklyUsers": [
@@ -36152,18 +36379,22 @@
           {
             "date": "22-12-2026",
             "total": 2018
+          },
+          {
+            "date": "23-12-2026",
+            "total": 2041
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
-          "IN": 164,
+          "IN": 161,
           "US": 48,
           "BR": 10,
           "GB": 5,
-          "AU": 5,
+          "CA": 4,
           "other": 7
         },
-        "uninstalls": 281,
+        "uninstalls": 280,
         "uninstallsOverTime": [
           {
             "date": "07-06-2026",
@@ -36876,10 +37107,14 @@
           {
             "date": "22-12-2026",
             "total": 3
+          },
+          {
+            "date": "23-12-2026",
+            "total": 8
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 871,
+        "pageViews": 857,
         "pageViewsOverTime": [
           {
             "date": "03-06-2026",
@@ -37648,18 +37883,22 @@
           {
             "date": "22-12-2026",
             "total": 26
+          },
+          {
+            "date": "23-12-2026",
+            "total": 25
           }
         ],
         "pageViewsBySource": {
-          "chatgpt_com": 3,
+          "chatgpt_com": 4,
           "chrome-remove-extension-dialog": 4,
           "ext_app_menu": 60,
-          "ext_sidebar": 251,
+          "ext_sidebar": 244,
           "ext_extensions_menu": 11,
           "ext_review_extensions_page": 1,
+          "app-launcher": 5,
           "ext_popup": 1,
           "usagemeter_app": 1,
-          "app-launcher": 4,
           "ext_ntp_promo_1p": 3,
           "claude-monitor_com": 7,
           "bgads1": 1,
@@ -37669,7 +37908,7 @@
           "adwords": 1,
           "campaign1": 1
         },
-        "impressions": 41247,
+        "impressions": 40809,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "03-06-2026",
@@ -38438,15 +38677,19 @@
           {
             "date": "22-12-2026",
             "total": 1191
+          },
+          {
+            "date": "23-12-2026",
+            "total": 1197
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 1232,
-          "disabled": 112,
-          "enabledPct": 91.7,
-          "disabledPct": 8.3,
-          "total": 1344,
-          "date": "22-12-2026"
+          "enabled": 1243,
+          "disabled": 111,
+          "enabledPct": 91.8,
+          "disabledPct": 8.2,
+          "total": 1354,
+          "date": "23-12-2026"
         }
       }
     },
@@ -38455,7 +38698,7 @@
       "slug": "youtube-keyword-alert",
       "name": "YouTube Keyword Alert: Get Notified When a Video Appears on YouTube",
       "analytics": {
-        "totalInstalls": 1357,
+        "totalInstalls": 1382,
         "installations": [
           {
             "date": "22-06-2026",
@@ -39132,6 +39375,10 @@
           {
             "date": "22-12-2026",
             "total": 23
+          },
+          {
+            "date": "23-12-2026",
+            "total": 25
           }
         ],
         "weeklyUsers": [
@@ -39794,18 +40041,21 @@
           {
             "date": "22-12-2026",
             "total": 62
+          },
+          {
+            "date": "23-12-2026",
+            "total": 61
           }
         ],
         "weeklyUsersByRegion": {},
         "installsByRegion": {
           "US": 39,
-          "AU": 4,
+          "AU": 3,
           "BR": 2,
-          "DE": 1,
           "IN": 1,
-          "other": 1
+          "CA": 1
         },
-        "uninstalls": 15,
+        "uninstalls": 14,
         "uninstallsOverTime": [
           {
             "date": "22-06-2026",
@@ -40009,7 +40259,7 @@
           }
         ],
         "uninstallsByRegion": {},
-        "pageViews": 89,
+        "pageViews": 87,
         "pageViewsOverTime": [
           {
             "date": "22-06-2026",
@@ -40606,15 +40856,19 @@
           {
             "date": "22-12-2026",
             "total": 4
+          },
+          {
+            "date": "23-12-2026",
+            "total": 1
           }
         ],
         "pageViewsBySource": {
-          "app-launcher": 2,
-          "chatgpt_com": 3,
+          "ext_app_menu": 3,
           "ext_sidebar": 7,
-          "ext_app_menu": 4
+          "app-launcher": 2,
+          "chatgpt_com": 3
         },
-        "impressions": 700,
+        "impressions": 666,
         "impressionsAcrossChromeWebStore": [
           {
             "date": "22-06-2026",
@@ -41307,21 +41561,25 @@
           {
             "date": "22-12-2026",
             "total": 19
+          },
+          {
+            "date": "23-12-2026",
+            "total": 8
           }
         ],
         "enabledVsDisabled": {
-          "enabled": 42,
-          "disabled": 4,
-          "enabledPct": 91.3,
-          "disabledPct": 8.7,
-          "total": 46,
-          "date": "22-12-2026"
+          "enabled": 38,
+          "disabled": 3,
+          "enabledPct": 92.7,
+          "disabledPct": 7.3,
+          "total": 41,
+          "date": "23-12-2026"
         }
       }
     }
   ],
   "analytics": {
-    "totalInstalls": 32910,
+    "totalInstalls": 33350,
     "installations": [
       {
         "date": "14-05-2026",
@@ -42170,6 +42428,10 @@
       {
         "date": "22-12-2026",
         "total": 406
+      },
+      {
+        "date": "23-12-2026",
+        "total": 440
       }
     ],
     "weeklyUsers": [
@@ -42996,6 +43258,10 @@
       {
         "date": "22-12-2026",
         "total": 9131
+      },
+      {
+        "date": "23-12-2026",
+        "total": 9160
       }
     ],
     "uninstallsOverTime": [
@@ -43818,22 +44084,26 @@
       {
         "date": "22-12-2026",
         "total": 54
+      },
+      {
+        "date": "23-12-2026",
+        "total": 43
       }
     ],
     "weeklyUsersByRegion": {},
     "installsByRegion": {
-      "US": 1035,
-      "IN": 298,
-      "AU": 51,
-      "BR": 189,
-      "CA": 42,
+      "US": 1043,
+      "IN": 292,
+      "AU": 44,
+      "BR": 183,
+      "CA": 47,
       "other": 69,
-      "DE": 63,
-      "GB": 67
+      "DE": 62,
+      "GB": 69
     },
-    "uninstalls": 1537,
+    "uninstalls": 1523,
     "uninstallsByRegion": {},
-    "pageViews": 6738,
+    "pageViews": 6671,
     "pageViewsOverTime": [
       {
         "date": "14-05-2026",
@@ -44682,22 +44952,26 @@
       {
         "date": "22-12-2026",
         "total": 233
+      },
+      {
+        "date": "23-12-2026",
+        "total": 219
       }
     ],
     "pageViewsBySource": {
-      "chatgpt_com": 340,
-      "ext_app_menu": 139,
-      "ext_sidebar": 479,
-      "app-launcher": 17,
-      "item-share-cb": 7,
+      "ext_sidebar": 465,
+      "ext_app_menu": 134,
+      "chatgpt_com": 327,
       "perplexity": 3,
-      "ext_extensions_menu": 28,
+      "app-launcher": 16,
+      "item-share-cb": 7,
       "bgads": 2,
+      "bgads1": 4,
       "chrome-app-launcher": 1,
       "item-share-whatsapp": 1,
+      "ext_extensions_menu": 28,
       "google": 4,
       "ext_ntp_promo_1p": 6,
-      "bgads1": 3,
       "commentgrid": 1,
       "chrome-remove-extension-dialog": 4,
       "ext_review_extensions_page": 1,
@@ -44707,7 +44981,7 @@
       "adwords": 1,
       "campaign1": 1
     },
-    "impressions": 78870,
+    "impressions": 78055,
     "impressionsAcrossChromeWebStore": [
       {
         "date": "15-05-2026",
@@ -45552,11 +45826,15 @@
       {
         "date": "22-12-2026",
         "total": 2578
+      },
+      {
+        "date": "23-12-2026",
+        "total": 2419
       }
     ],
     "enabledVsDisabled": {
-      "enabled": 5670,
-      "disabled": 958
+      "enabled": 5578,
+      "disabled": 960
     }
   }
 }

@@ -21,8 +21,7 @@ export default function HomeInstagramReelsSection() {
       <div className="CC__home-instagram__head">
         <h2 className="CC__home-featured__subsection-title CC__home-instagram__title">
           6k+ followers on{' '}
-          <span className="CC__home-instagram__brand">Instagram</span>, 2k+ daily users across all
-          extensions
+          <span className="CC__home-instagram__brand">Instagram</span>
         </h2>
         <a
           className="CC__home-instagram__profile-link"

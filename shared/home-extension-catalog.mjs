@@ -43,10 +43,21 @@ export function homeExtensionCategoryBySlug(slug) {
   return CATEGORY_BY_SLUG[slug] ?? null
 }
 
-/** Homepage filter pill / JSON homeCategory — slug map, then tags. */
-export function resolveHomeExtensionCategory(slug, tags = []) {
+/** YT / IG abbreviations in the Chrome Web Store title (not full “YouTube” / “Instagram”). */
+export function homeCategoryFromExtensionTitle(title) {
+  if (!title || typeof title !== 'string') return null
+  if (/\bYT\b/i.test(title)) return 'YouTube'
+  if (/\bIG\b/i.test(title)) return 'Instagram'
+  return null
+}
+
+/** Homepage filter pill / JSON homeCategory — slug map, title, then tags. */
+export function resolveHomeExtensionCategory(slug, tags = [], title = '') {
   const fromSlug = homeExtensionCategoryBySlug(slug)
   if (fromSlug) return fromSlug
+
+  const fromTitle = homeCategoryFromExtensionTitle(title)
+  if (fromTitle) return fromTitle
 
   for (const raw of tags) {
     const tag = String(raw).toLowerCase()
@@ -59,11 +70,16 @@ export function resolveHomeExtensionCategory(slug, tags = []) {
   return null
 }
 
-/** Same as homepage filter buttons (slug-only mapping). */
-export function matchesHomeCatalogFilter(slug, filter) {
+/** Same rules as homepage filter buttons and card tags. */
+export function matchesHomeCatalogFilter(entry, filter) {
+  const slug = typeof entry === 'string' ? entry : entry?.slug
+  const tags = typeof entry === 'object' && entry !== null ? entry.tags ?? [] : []
+  const title =
+    typeof entry === 'object' && entry !== null ? entry.title ?? entry.name ?? '' : ''
+
   if (!slug || HOME_HIDDEN_EXTENSION_SLUGS.has(slug)) return false
   if (filter === 'All') return true
-  return homeExtensionCategoryBySlug(slug) === filter
+  return resolveHomeExtensionCategory(slug, tags, title) === filter
 }
 
 export function isHomeCatalogExtensionVisible(slug) {
@@ -79,7 +95,7 @@ export function countHomeCatalogOnFeed(extensions, filter) {
       isHomeCatalogExtensionVisible(ext.slug),
   )
   if (filter === 'All') return pool.length
-  return pool.filter((ext) => homeExtensionCategoryBySlug(ext.slug) === filter).length
+  return pool.filter((ext) => matchesHomeCatalogFilter(ext, filter)).length
 }
 
 export function buildHomeCatalogFilterCounts(extensions) {

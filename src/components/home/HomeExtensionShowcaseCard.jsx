@@ -8,7 +8,7 @@ import {
 } from '../../utils/apps'
 import HomeExtensionCategoryIcon from './HomeExtensionCategoryIcon'
 import { homeExtensionCardTag } from './homeExtensionFilters'
-import { cardThumbUrl, formatHomeCardDailyUsers, resolveYoutubeVideoId } from './homeExtensionShowcaseUtils'
+import { cardThumbUrl, formatHomeCardActiveUsers, resolveYoutubeVideoId } from './homeExtensionShowcaseUtils'
 
 /* Video playback disabled for now — thumbnails only.
 const PLAY_ICON = (
@@ -45,7 +45,7 @@ export default function HomeExtensionShowcaseCard({
   const ctaHref = storeUrl ?? '#email'
   const ctaExternal = Boolean(storeUrl)
   const ctaLabel = storeUrl ? 'View on Chrome Web Store' : 'Send to my computer'
-  const dailyUsersLabel = formatHomeCardDailyUsers(app)
+  const activeUsersLabel = formatHomeCardActiveUsers(app)
   const ctaClassName = [
     'CC__btn',
     'CC__btn--primary',
@@ -94,8 +94,8 @@ export default function HomeExtensionShowcaseCard({
             )}
           </div>
         )}
-        {dailyUsersLabel ? (
-          <span className="CC__home-featured__card-users">{dailyUsersLabel}</span>
+        {activeUsersLabel ? (
+          <span className="CC__home-featured__card-users">{activeUsersLabel}</span>
         ) : null}
       </div>
 
