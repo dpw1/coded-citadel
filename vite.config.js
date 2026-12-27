@@ -31,6 +31,7 @@ const PRIVACY_POLICY_SLUGS = [
   'bluesky-hide-repost',
   'youtube-captions-downloader',
   'steam-price-tracker',
+  'threads-poster',
 ]
 
 const TERMS_OF_SERVICE_SLUGS = ['save-to-drive-chrome-extension', 'youtube-filter-pro']

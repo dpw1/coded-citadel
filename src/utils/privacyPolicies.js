@@ -13,6 +13,7 @@ import BlueskyHideRepostPrivacyContent from '../content/privacy/bluesky-hide-rep
 import YoutubeCommentsPrivacyContent from '../content/privacy/youtube-comments'
 import YoutubeCaptionsDownloaderPrivacyContent from '../content/privacy/youtube-captions-downloader'
 import SteamPriceTrackerPrivacyContent from '../content/privacy/steam-price-tracker'
+import ThreadsPosterPrivacyContent from '../content/privacy/threads-poster'
 
 const PRIVACY_POLICIES = {
   'ai-bookmark': {
@@ -116,6 +117,12 @@ const PRIVACY_POLICIES = {
     lastUpdated: 'December 13, 2026',
     contact: 'CodedCitadel@gmail.com',
     Content: SteamPriceTrackerPrivacyContent,
+  },
+  'threads-poster': {
+    appName: 'Threads Schedule',
+    lastUpdated: 'December 27, 2026',
+    contact: 'CodedCitadel@gmail.com',
+    Content: ThreadsPosterPrivacyContent,
   },
 }
 

@@ -34,6 +34,7 @@ const PRIVACY_POLICY_SLUGS = new Set([
   'youtube-comments',
   'youtube-comments-exporter',
   'youtube-captions-downloader',
+  'threads-poster',
 ])
 
 /** `shortDescription` in the public feed — Chrome Web Store tagline (not `description.short`). */

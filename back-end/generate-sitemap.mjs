@@ -38,6 +38,7 @@ const PRIVACY_POLICY_SLUGS = [
   'youtube-comments-exporter',
   'youtube-captions-downloader',
   'steam-price-tracker',
+  'threads-poster',
 ]
 
 /** Keep in sync with src/utils/termsOfService.js */
