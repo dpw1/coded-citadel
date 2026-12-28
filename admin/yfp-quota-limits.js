@@ -7,5 +7,5 @@ window.YFP_FREE_TIER_LIMITS = {
   "lifetimeAiChatCap": 9999,
   "lifetimeQuickViewCap": 9999,
   "source": "youtube-search-filters/src/shared/freeTierQuota.json",
-  "syncedAt": "2026-12-01T02:07:16.079Z"
+  "syncedAt": "2026-12-26T05:12:58.186Z"
 };

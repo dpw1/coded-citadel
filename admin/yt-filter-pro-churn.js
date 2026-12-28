@@ -2,10 +2,10 @@ window.CC_ADMIN_YT_FILTER_CHURN = {
   "source": "src/data/portfolio-analytics.json",
   "slug": "youtube-filter-pro",
   "name": "YT Filter Pro: filter by views, duration, date, and more",
-  "updatedAt": "2026-12-25",
-  "extractedAt": "2026-12-25T04:07:15.532Z",
-  "totalInstalls": 8030,
-  "uninstallsTotal": 584,
+  "updatedAt": "2026-12-28",
+  "extractedAt": "2026-12-28T06:01:35.974Z",
+  "totalInstalls": 8234,
+  "uninstallsTotal": 604,
   "installs": [
     {
       "date": "2026-05-18",
@@ -842,6 +842,18 @@ window.CC_ADMIN_YT_FILTER_CHURN = {
     {
       "date": "2026-12-23",
       "total": 55
+    },
+    {
+      "date": "2026-12-24",
+      "total": 60
+    },
+    {
+      "date": "2026-12-25",
+      "total": 81
+    },
+    {
+      "date": "2026-12-26",
+      "total": 63
     }
   ],
   "uninstalls": [
@@ -1628,6 +1640,18 @@ window.CC_ADMIN_YT_FILTER_CHURN = {
     {
       "date": "2026-12-23",
       "total": 15
+    },
+    {
+      "date": "2026-12-24",
+      "total": 20
+    },
+    {
+      "date": "2026-12-25",
+      "total": 24
+    },
+    {
+      "date": "2026-12-26",
+      "total": 37
     }
   ]
 };

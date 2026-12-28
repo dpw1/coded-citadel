@@ -1,6 +1,6 @@
 {
   "available": true,
-  "updatedAt": "2026-12-25T04:07:39.395Z",
+  "updatedAt": "2026-12-28T06:02:16.876Z",
   "message": null,
   "apps": [
     {
@@ -304,6 +304,24 @@
       "githubPublic": false,
       "defaultBranch": "main",
       "commits": [
+        {
+          "sha": "d1d6203f85fc58d2cf741af51bf885ef19c06bee",
+          "shortSha": "d1d6203",
+          "message": "Replace text close button with SVG icon and increase MFR popover height",
+          "date": "2026-12-26T05:31:35Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/youtube-filter-pro/commit/d1d6203f85fc58d2cf741af51bf885ef19c06bee",
+          "version": "2.0.192"
+        },
+        {
+          "sha": "e34e1b60110924eb7a79e981fd55d5d09cefaed3",
+          "shortSha": "e34e1b6",
+          "message": "Add AI Mode and natural language filter setup via Groq, MFR AI Summary features, and Shorts search support",
+          "date": "2026-12-26T05:27:27Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/youtube-filter-pro/commit/e34e1b60110924eb7a79e981fd55d5d09cefaed3",
+          "version": "2.0.192"
+        },
         {
           "sha": "637147f8ac9e7daf145a843e1be95db8ffa313d9",
           "shortSha": "637147f",
@@ -735,24 +753,6 @@
           "author": "dpw1",
           "url": "https://github.com/dpw1/youtube-filter-pro/commit/cb6d721196a54d999eb4ab56cce344299974ea16",
           "version": "2.0.14"
-        },
-        {
-          "sha": "3f465b1fdc88c690eb0830b4026f204d9ebec464",
-          "shortSha": "3f465b1",
-          "message": "Update version to 2.0.12, add comments read telemetry, and enhance original video title handling.",
-          "date": "2026-09-07T06:24:55Z",
-          "author": "dpw1",
-          "url": "https://github.com/dpw1/youtube-filter-pro/commit/3f465b1fdc88c690eb0830b4026f204d9ebec464",
-          "version": "2.0.12"
-        },
-        {
-          "sha": "305f88c09f2c42d18d83ff4221578ac5e3744572",
-          "shortSha": "305f88c",
-          "message": "Update version to 2.0.11, enhance localization for captions, and improve user feedback prompts.",
-          "date": "2026-09-06T07:42:56Z",
-          "author": "dpw1",
-          "url": "https://github.com/dpw1/youtube-filter-pro/commit/305f88c09f2c42d18d83ff4221578ac5e3744572",
-          "version": "2.0.11"
         }
       ]
     },
@@ -1134,6 +1134,15 @@
       "defaultBranch": "main",
       "commits": [
         {
+          "sha": "1bf76e7d60a9f8f83abe845b084b3546e87bd37e",
+          "shortSha": "1bf76e7",
+          "message": "Update free export limit from 3 per week to 5 per 30-day rolling period, update quota reset logic, refresh translations, and bump manifest version to 1.0.447",
+          "date": "2026-12-27T02:51:36Z",
+          "author": "dpw1",
+          "url": "https://github.com/dpw1/instagram-dm-exporter/commit/1bf76e7d60a9f8f83abe845b084b3546e87bd37e",
+          "version": "1.0.447"
+        },
+        {
           "sha": "6e15df93f09131773e27af3a33bdf706e1ba2db9",
           "shortSha": "6e15df9",
           "message": "Update manifest version to 1.0.445, enhance export progress indicators in the UI, and improve bulk export functionality with new progress tracking elements. Refactor CSS for better visibility of disabled buttons and modal states. Update paywall UI to synchronize license key input across overlays.",
@@ -1284,7 +1293,7 @@
           "date": "2026-05-25T20:18:09Z",
           "author": "dpw1",
           "url": "https://github.com/dpw1/instagram-dm-exporter/commit/96721ee79bae5412b79898e32c4b99114abc28d3",
-          "version": "1.0.446"
+          "version": "1.0.447"
         }
       ]
     },
